@@ -2,6 +2,10 @@
 
 Several nodes listen for the same device and record its signal strength and their own GPS position. With three or more nodes that have a GPS fix, the mesh estimates where the device is.
 
+<p align="center">
+  <img width="880" alt="Triangulation results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/triangulation.jpg" />
+</p>
+
 ## How it works
 
 Signal strength falls off with distance. Each node that hears the target reports how strong the signal was and where the node was standing. From several of those readings, the mesh works out the most likely position of the target and how uncertain that estimate is.
