@@ -39,6 +39,6 @@ One node works on its own. Several nodes on the same mesh share scans and, with 
 
 **Capture and respond:** [packet capture](Packet-capture), [attack response](Attack-response), [scheduled scans](Scheduled-scans), [campaigns](Campaigns), [secure wipe](Secure-wipe).
 
-## Mark beta and experimental features
+## Beta and experimental features
 
 Features labeled **(Beta)** run only in the Beta firmware. Features labeled **(experimental)** may give wrong results. Both are noted on their pages.
