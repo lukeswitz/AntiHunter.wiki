@@ -10,6 +10,8 @@ Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to
 
 A device that randomizes its MAC still gives itself away in the parts of its traffic that do not change with the address. The tracer builds a signature for each device from several of those parts and scores how well a new session matches a device it already knows. When the score passes a threshold, it links the new address to that device.
 
+A link needs device evidence: a matching fingerprint, sequence numbers that continue, a shared address prefix, or a leaked global address. Signal strength and timing add to the score but never link two addresses on their own. The tracer never links two different global addresses, because each one belongs to a different radio. The fingerprint score counts only the fields a device actually sends, so a device that sends few fields can still match itself after an address change.
+
 The signals it scores, and the published research each one comes from:
 
 | Signal | What it compares | Research |
@@ -22,7 +24,7 @@ The signals it scores, and the published research each one comes from:
 | Rotation timing | How often the device changes its address | Fenske et al., PoPETs 2021 |
 | Bluetooth payload | Identifiers in the advertisement that change out of step with the Bluetooth address | Becker et al., PoPETs 2019 |
 
-Signal strength distribution and address-prefix similarity add weight, as heuristics without a single source.
+Signal strength distribution adds weight as a heuristic without a single source. Address-prefix similarity counts as device evidence.
 
 ## Start
 
@@ -38,6 +40,10 @@ A device block shows the track ID, the vendor, the linked addresses, the confide
 ## If it links the wrong devices
 
 Lower the number of devices in range, or shorten the trace. Two devices from the same vendor in the same spot, both idle, give the tracer little to tell them apart. A device that never leaks its real address and rotates on a long schedule is the hardest to link.
+
+## If the trace replies FAILED
+
+The node replies `RANDOMIZATION_ACK:FAILED` after `STARTED` when the trace cannot run. The node ran out of memory, a radio the trace needs did not start, or a previous scan was still sending results over the mesh. Wait for the other scan to finish, then start the trace again. In mode `2` (Wi-Fi and Bluetooth) the trace stops when Bluetooth does not start. It does not fall back to Wi-Fi only.
 
 ## References
 

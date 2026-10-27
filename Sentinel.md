@@ -50,7 +50,7 @@ Three cards on the Sentinel tab show what the node is seeing right now:
 
 ### Marking a radio as known
 
-Your own Meshtastic and MeshCore radios will show up in **Mesh Radios Nearby**. Mark them known so they stop raising alerts.
+The radios attached to your nodes are skipped without any setup. Each node learns a peer's radio name from the peer's mesh messages and tells the peer its own radio name with `FLEET_RADIO`. A node keeps what it learned across reboots. Other radios of yours still show up in **Mesh Radios Nearby**, and so does a node's own radio when it runs with no peer. Mark those known so they stop raising alerts.
 
 | Command | Alias | What it does |
 |---|---|---|
@@ -64,14 +64,18 @@ A radio with a fixed address is matched by its MAC. A radio that rotates its add
 
 - **Attack response** triangulates, captures packets, or starts a scan after a confirmed attack. See [Attack response](Attack-response).
 - **Karma bait** sends one probe request every 8 seconds to lure fake access points. It is the only detector that transmits.
-- **Meshtastic / MeshCore** detection adds a Bluetooth scan. It also finds your own radios, so mark them known.
+- **Meshtastic / MeshCore** detection adds a Bluetooth scan. It skips the radios of your nodes. Mark any other radio of yours known.
 - **Interference baseline** alerts when a busy channel suddenly goes silent in `defend` mode.
 
 **Wi-Fi interference** is on by default. It alerts when a channel's noise level jumps. If you move the node, turn it off and on so it relearns the noise level.
 
 ## If Sentinel alerts on your own gear
 
-Mark your own radios known (above), and add your own access points and devices to the [allowlist](Target-scan). In `defend` mode on a busy channel, the interference baseline can fire when the channel goes quiet; turn it off if that is normal for your site.
+Full nodes announce their access point MAC to the other nodes with `FLEET_AP`, about 10 seconds after boot and every 10 minutes. A second Full node on the same network name is therefore not reported as an evil twin. A new access point with your network name is reported only after the node has seen it for 60 seconds, which covers a peer that rebooted a moment ago.
+
+Mark radios that are not attached to a node as known (above). The [allowlist](Target-scan) keeps your own devices out of scan results, baseline alerts, and mesh radio alerts. It does not change evil twin alerts.
+
+In `defend` mode on a busy channel, the interference baseline can fire when the channel goes quiet. Turn it off if that is normal for your site.
 
 ## Reference
 
