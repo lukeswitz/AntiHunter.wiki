@@ -90,7 +90,7 @@ An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<r
 
 ## If Sentinel alerts on your own gear
 
-Full nodes announce their access point MAC to the other nodes with `FLEET_AP`, about 10 seconds after boot and every 10 minutes. A second Full node on the same network name is therefore not reported as an evil twin. A new access point with your network name is reported only after the node has seen it for 60 seconds, which covers a peer that rebooted a moment ago.
+Full nodes announce their access point MAC to the other nodes with `FLEET_AP`, about 10 seconds after boot and every 10 minutes. They also announce it within 30 seconds of hearing a new node or a changed MAC address from a known node. A second Full node on the same network name is therefore not reported as an evil twin. A new access point with your network name is reported only after the node has seen it for 60 seconds, which covers a peer that rebooted a moment ago.
 
 Mark radios that are not attached to a node as known (above). The [allowlist](Target-scan) keeps your own devices out of scan results, baseline alerts, and mesh radio alerts. It does not change evil twin alerts.
 
