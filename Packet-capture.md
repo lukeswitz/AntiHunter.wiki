@@ -16,12 +16,32 @@ The node saves Wi-Fi or Bluetooth traffic to the SD card as a pcap file that Wir
 | Band | `0` 2.4 GHz, `1` 5 GHz, `2` both. 5 GHz needs the [C5 board](DIGI-C5) |
 | Channels | Optional, such as `CH1,6,11` |
 
+## What the file holds
+
+Each Wi-Fi packet carries a radiotap header. For HT frames, the header also carries the MCS field. A Bluetooth capture uses its own link type.
+
 ## Getting the file
 
 The file lands on the SD card. Download it from the Results tab in the web UI, or pull the card and open the `.pcap` in Wireshark.
 
 > [!WARNING]
 > Stop a capture before you cut power, or the end of the file may be lost.
+
+## Storage limits
+
+A capture stops by itself when its file reaches the file size limit. The node also refuses to start a capture when the SD card has less free space than the free-space floor, or less than 32 MB, whichever is larger.
+
+Some captures start without you. [Attack response](Attack-response) starts one after Sentinel confirms an attack, and a vibration scan set to packet capture starts one when the node is moved. The node marks these files `auto` in the file list and puts `auto_` in the file name. Before it starts an automatic capture, it deletes the oldest automatic captures until they fit the budget and the card has the free space the floor asks for. It never deletes a capture you started yourself.
+
+| Setting | What it does | Default | Range | How to change |
+|---|---|---|---|---|
+| File size limit | Largest size of one capture file | 100 MB | 8 to 300 MB | Sentinel tab → **Attack response** → **Max capture file**, or `@ALL PCAP_LIMITS:150` |
+| Auto-capture budget | Total space that automatic captures may use | 512 MB | 16 to 262144 MB | Sentinel tab → **Attack response** → **Auto-capture budget**, or `@AH01 PCAP_AUTO:512,256` |
+| Keep free | Free space the node leaves on the card | 256 MB | 0 to 262144 MB | Sentinel tab → **Attack response** → **Keep free**, or the second number in `PCAP_AUTO` |
+
+Send `PCAP_LIMITS` or `PCAP_AUTO` with no value to read the current setting. The node replies `PCAP_LIMITS_ACK:MAXFILE=<n>MB` or `PCAP_AUTO_ACK:BUDGET=<n>MB FLOOR=<n>MB`. A value outside the range gets `PCAP_LIMITS_ACK:INVALID`. A `PCAP_AUTO` value with no comma gets `PCAP_AUTO_ACK:INVALID`, and a budget or floor outside its range is moved to the nearest limit. The node saves the values.
+
+The Results tab lists every capture on the card, with a download button and a delete button for each. The delete button is missing while a file is still recording.
 
 ## If the capture is empty or short
 

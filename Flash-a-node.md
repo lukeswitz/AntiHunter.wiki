@@ -20,6 +20,8 @@ chmod +x flashAntihunter.sh
 
 To build and flash from source, see [Build from source](Build-from-source).
 
+The flash script and `pio run -t upload` also wait up to 90 seconds after flashing for the node to report its erase key, and print it. A normal reflash, without **Erase device**, keeps the key the node already has. If it is a key you set yourself, the script prints that the node keeps it and does not show it.
+
 ## After flashing
 
 Set the LoRa region, or the radio never transmits. See [Meshtastic radio setup](Meshtastic-radio-setup). Then [lock down the defaults](First-setup) before you deploy.

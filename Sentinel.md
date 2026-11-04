@@ -39,6 +39,25 @@ A Pwnagotchi is found by its advertisement and logged. Because a Pwnagotchi deau
 | `@ALL SENTINEL_MODE:scan` | Watches all channels. `defend` watches only the node's own channel. Headless defaults to `scan` on boot |
 | `@ALL GROUP:recon:on` | Turns a detector group on or off: `dos`, `rogue`, `recon`, `physical`, `mesh`, `devices`, or `all` |
 | `@AH01 DETECT_CFG:{"meshradio":true}` | Changes one detector setting |
+| `@AH01 SENTINEL_STATUS` | Reports `en=1` when you switched Sentinel on and `run=1` when the detectors are running now. A scan pauses the detectors, so `run` can be `0` while `en` stays `1` |
+
+`SENTINEL_MODE` replies `SENTINEL_MODE_ACK:FAIL` for any value other than `scan` or `defend`.
+
+### Reading and clearing results over the mesh
+
+Two of these commands answer with a length and print the data on the node's USB serial port, because the data is too long for a mesh message. `DETECT_COUNTS` answers on the mesh.
+
+| Command | What it does |
+|---|---|
+| `@AH01 DETECT_COUNTS` | Reports the tracker counts. `karmaCand` and `karmaConf` are the Karma candidates and confirmed ones, `pwna` the Pwnagotchi, `meshradio` the mesh radios, `tsf` the access points seen on two channels, `pg` the probe graph entries, `tof` the peers tracked for mesh link timing, `hunts` the attacker hunts, `hshk` the handshakes, `peers` the mesh peers, and `arPending` a waiting [attack response](Attack-response) |
+| `@AH01 DETECT_CFG_GET` | Prints every detector setting on USB serial |
+| `@AH01 INCIDENTS:50` | Prints the most recent incidents on USB serial. The number is 1 to 200, and the default is 20 |
+| `@AH01 INCIDENTS_CLEAR` | Deletes the incident log |
+| `@AH01 DETECT_CLEAR` | Clears all detector state and deletes the detector logs on the SD card, including the incident log |
+
+## Clearing results
+
+On the Sentinel tab, **Clear Session** marks the current line count of each detector log on the SD card, so the page counts only what happens after the mark. It keeps the logs. **Clear All State** clears the detector state and deletes the detector logs on the SD card, the same as `DETECT_CLEAR`.
 
 ## Activity cards
 
@@ -58,16 +77,16 @@ The radios attached to your nodes are skipped without any setup. Each node learn
 | `@AH01 RADIO_KNOWN_DEL:AA:BB:CC:DD:EE:FF` | `RKD` | Removes one radio |
 | `@AH01 RADIO_KNOWN_CLEAR` | `RKX` | Clears the known list |
 
-A radio with a fixed address is matched by its MAC. A radio that rotates its address is matched by its type and advertised name. The list holds up to 32 radios.
+An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<rssi>:<name>` on the mesh, at most once every 10 minutes for each radio. On a Full node, `/api/meshradio` lists the radios. A radio with a fixed address is matched by its MAC. A radio that rotates its address is matched by its type and advertised name. The list holds up to 32 radios.
 
 ## Options that are off until you turn them on
 
 - **Attack response** triangulates, captures packets, or starts a scan after a confirmed attack. See [Attack response](Attack-response).
-- **Karma bait** sends one probe request every 8 seconds to lure fake access points. It is the only detector that transmits.
+- **Karma bait** sends one probe request every 8 seconds to lure fake access points. It is the only detector that transmits. Each probe uses a new random source address and a new random network name of 8 to 16 characters, so a probe does not carry the node ID or the node's own address.
 - **Meshtastic / MeshCore** detection adds a Bluetooth scan. It skips the radios of your nodes. Mark any other radio of yours known.
-- **Interference baseline** alerts when a busy channel suddenly goes silent in `defend` mode.
+- **Interference baseline** alerts when a busy channel suddenly goes silent in `defend` mode. Turn it on with `DETECT_CFG:{"jam_baseline":true}`. The alert is `JAMMING_BASELINE:<ch>:silence:<fps>`, where `fps` is the channel's usual number of frames per second.
 
-**Wi-Fi interference** is on by default. It alerts when a channel's noise level jumps. If you move the node, turn it off and on so it relearns the noise level.
+**Wi-Fi interference** is on by default. It alerts when a channel's noise level jumps. The alert is `JAMMING:<ch>:noise_rise:<db>`, where `db` is how far the noise level rose above the level the node learned. It watches channels 1 to 13. The rise that raises an alert is 8 dB by default. Change it with `DETECT_CFG:{"jam_nf_db":10}`, from 3 to 30. If you move the node, turn it off and on so it relearns the noise level.
 
 ## If Sentinel alerts on your own gear
 

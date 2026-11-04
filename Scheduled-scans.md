@@ -8,11 +8,11 @@ The node can run a scan at a set time, once or every day, even with the web page
 | Value | Meaning |
 |---|---|
 | `2026-10-07T21:00` | First start, in the node's local time |
-| `86400` | Seconds between runs. `0` runs once. Minimum 600 |
+| `86400` | Seconds between runs. `0` runs once. Minimum 600, maximum 2678400 (31 days) |
 | `/scan` | `/scan` target scan, `/sniffer` device discovery, `/drone` drone detection |
 | `mode=2&secs=600` | Radio (`0` Wi-Fi, `1` Bluetooth, `2` both) and run length |
 
-`@AH01 SCHED_LIST` lists the schedule, and `@AH01 SCHED_DEL:1` deletes entry 1.
+`@AH01 SCHED_LIST` replies `SCHED_LIST:<n>` with the number of entries and prints the entries on the node's USB serial port. `@AH01 SCHED_DEL:1` deletes entry 1 and replies `SCHED_ACK:DELETED`, or `SCHED_ACK:NOT_FOUND`. `SCHED_ADD` replies `SCHED_ACK:OK`, or `SCHED_ACK:ERR` with the reason, such as `Schedule full` when the node already holds eight entries.
 
 ## The clock
 

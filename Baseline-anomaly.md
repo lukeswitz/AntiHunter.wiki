@@ -15,11 +15,17 @@ The scan has two phases. First it learns: for a set time it records every device
 
 Once learning ends, the **Compare from now** button (or `@ALL BASELINE_WATCH`) splits the results at the moment you press it. Devices heard only after are **New**, devices heard only before are **Gone**, and devices whose signal changed by the variation threshold are **Moving**.
 
+The node replies `BASELINE_ACK:WATCHING` to `BASELINE_WATCH`, or `BASELINE_ACK:NOT_RUNNING` if no baseline scan is monitoring. If you marked a moment, the node sends a summary to the mesh when the baseline scan ends: `BASELINE_WATCH: New=<n> Gone=<n> Moved=<n> Both=<n>`.
+
+## Start over
+
+To delete the learned baseline from the node's memory and from the SD card, press **Reset** on the Scan tab, or send `@AH01 BASELINE_RESET`. The node replies `BASELINE_RESET_ACK:OK`, or `BASELINE_RESET_ACK:BUSY` while a scan runs.
+
 ## Settings
 
 | Setting | What it does | Default | Range |
 |---|---|---|---|
-| RSSI | Ignores devices weaker than this | −70 dBm | −40 to −80 |
+| RSSI | Ignores devices weaker than this | −60 dBm | −40 to −80 |
 | Baseline | How long it learns | 5 min | 5, 10, 15 min |
 | Marked Absent | Seconds unseen before a device counts as gone | 120 | 30 to 600 |
 | Seen Reappear | Seconds after going missing that a return is reported | 300 | 60 to 1800 |

@@ -25,6 +25,10 @@ python3 scripts/meshtastic_config.py --serial on --region US
 
 Make your own encrypted Meshtastic channel the primary one and turn off the public channel, so your commands and alerts are not open to everyone. Keep the radio's short name different from the node ID.
 
+## Command format
+
+Send a text message that starts with the target: `@AH01 STATUS` for one node, or `@ALL STATUS` for every node. The node ignores any line that does not start with its own ID or `@ALL`, including a line typed on its USB serial port. Node IDs and command names are not case sensitive. A line can be at most 230 characters. Most commands also have a short alias. The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md) lists them.
+
 ## Other clients
 
 Commands and alerts are ordinary Meshtastic text messages, so any client works, including [ATAK](https://meshtastic.org/docs/software/integrations/integrations-atak-plugin/) and [MQTT](https://meshtastic.org/docs/software/integrations/mqtt/).

@@ -5,13 +5,14 @@ Every unit comes with the same published defaults. Change them before you deploy
 1. **Flash the firmware.** See [Flash a node](Flash-a-node).
 2. **Set the LoRa region.** Without it, the radio never transmits. See [Meshtastic radio setup](Meshtastic-radio-setup).
 3. **Connect.** For Full, join the `Antihunter` Wi-Fi network (password `antihunt3r123`), open `http://192.168.4.1`, and log in as `admin` with the same password. For Headless, open a serial monitor at 115200 baud.
+   The first time you open the web UI, it shows the terms of use. Select the accept button once you have read them. The node saves your acceptance in the settings file on its SD card, so it does not ask again after its built-in memory is erased.
 4. **Lock it down** (below).
 5. **Run a scan**, only where you have permission.
 
 ## Lock down the defaults
 
 - **Access point name and password:** System → Settings → **Access point**.
-- **Web login:** change the `admin` password in the same place.
+- **Web login:** the web UI asks for a login with the user name `admin`. The password is the access point password until you set a web password under **Access point** → **Web login**, from 8 to 63 characters with no `:`. **Require login** turns the login on or off. Changing either needs the current web password. You cannot change them over the mesh. Only a Full node has a web UI.
 - **Node ID:** set it in the web UI, or with `@ALL CONFIG_NODEID:AH02`. Node IDs are 2 to 5 letters or digits.
 - **Mesh channel:** make your own encrypted channel primary and turn off the public one. See [Meshtastic radio setup](Meshtastic-radio-setup).
 - **Erase key:** write down the key the flasher showed, and change it under System → Settings → **Danger zone**. See [Secure wipe](Secure-wipe).

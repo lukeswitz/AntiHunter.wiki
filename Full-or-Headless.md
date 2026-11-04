@@ -7,6 +7,8 @@ AntiHunter comes in two builds. Both run the same detectors. They differ in how 
 | Scheduled scans | Yes | Yes, once the clock is set |
 | Radio footprint | Access point beacons, unless hidden | None |
 
+Both builds set a new random Wi-Fi station address, Wi-Fi access point address, and Bluetooth address every time they start, before the radios turn on. The node's own scans and probes therefore do not send the addresses burned into the chip.
+
 ## Which to flash
 
 Flash **Full** when you want the web UI and the HTTP API, and you can reach the node's Wi-Fi access point. It is the easiest to set up and to read.

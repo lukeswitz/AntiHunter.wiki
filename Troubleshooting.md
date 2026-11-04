@@ -4,9 +4,11 @@ Common problems and what to check. Each feature page also has an "if it misbehav
 
 The web UI is on the Full build only. Join the `Antihunter` Wi-Fi network (password `antihunt3r123`) and open `http://192.168.4.1`. If you changed the access point name or password, use the new ones. A Headless node has no web UI; use serial or the mesh.
 
+If the page says `Forbidden`, open it by the node's IP address, such as `http://192.168.4.1`. The node refuses a request when the address in your browser is not its own IP address, when the request comes from another website, or when its origin does not match. If the browser asks for a login, use the user name `admin` and your web password. Until you set one, the password is the access point password.
+
 ## The node does not answer over the mesh
 
-The most common cause is a missing LoRa region, which stops the radio transmitting. Confirm the region is set on the Meshtastic radio, that the Serial module is on in TEXTMSG mode at 115200 baud, and that the RX/TX pins match your board. Make sure your radio is on the same channel as the node. See [Meshtastic radio setup](Meshtastic-radio-setup).
+The most common cause is a missing LoRa region, which stops the radio transmitting. Confirm the region is set on the Meshtastic radio, that the Serial module is on in TEXTMSG mode at 115200 baud, and that the RX/TX pins match your board. Make sure your radio is on the same channel as the node. Start each command with the node ID or `@ALL`, as in `@AH01 STATUS`. The node ignores a line that does not start that way, and it ignores a misspelled command without a reply. See [Meshtastic radio setup](Meshtastic-radio-setup).
 
 ## The web flasher does not see the node
 
@@ -26,7 +28,7 @@ Use a regulated 5 V supply. Unregulated batteries cause voltage instability that
 
 ## The SD card will not mount
 
-Use a FAT32 card. Check SD status under System → Settings → **Storage**, which can also repair a card.
+Use a FAT32 card. Check SD status under System → Settings → **Storage**, which can also repair a card. **Repair now** remounts the card and erases it only if every mount attempt fails. The **Rebuild an unmountable card** switch is off by default. When it is on, the node reformats a card that will not mount at start, which erases it. Over the mesh, `@AH01 SD_REPAIR:NOW` does the same as **Repair now**, and `SD_REPAIR:ON` and `SD_REPAIR:OFF` set the switch.
 
 ## More help
 
