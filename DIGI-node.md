@@ -2,7 +2,7 @@ The DIGI node is the standard AntiHunter node. It is a Seeed XIAO ESP32-S3 on th
 
 ## What it runs
 
-Every detector in this wiki runs on the DIGI node: [target scan](Target-scan), [device discovery](Device-discovery), [probe requests](Probe-requests), the [randomized MAC tracer](Randomized-MAC-tracer), [drone Remote ID](Drone-Remote-ID), [triangulation](Triangulation), [baseline anomaly](Baseline-anomaly), [Sentinel](Sentinel), [deauth detection](Deauth-detection), and [packet capture](Packet-capture). [CSI motion](CSI-motion) runs on the Beta build.
+Every detector in this wiki runs on the DIGI node. [CSI motion](CSI-motion) needs the Beta build. The full list is under [What it detects](Home#what-it-detects).
 
 ## Pinout (XIAO ESP32-S3)
 

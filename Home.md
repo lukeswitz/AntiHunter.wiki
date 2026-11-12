@@ -32,13 +32,42 @@ One node works on its own. Several nodes on the same mesh share scans and, with 
 
 ## What it detects
 
-**Find devices:** [target scan](Target-scan), [device discovery](Device-discovery), [device classifier](Device-classifier), [probe requests](Probe-requests), [randomized MAC tracer](Randomized-MAC-tracer), [drone Remote ID](Drone-Remote-ID), [triangulation](Triangulation).
+### Find devices
 
-**Watch an area:** [baseline anomaly](Baseline-anomaly), [CSI motion](CSI-motion), [vibration and tamper](Vibration-and-tamper).
+| Feature | What it does |
+|---|---|
+| [Target scan](Target-scan) | Alerts when it hears a MAC, vendor, or network name on your watchlist. |
+| [Device discovery](Device-discovery) | Lists nearby Wi-Fi access points and Bluetooth devices. |
+| [Device classifier](Device-classifier) | Reads each Bluetooth advertisement and labels the device, such as AirPods, a Tile tag, a drone, or a tire-pressure sensor. |
+| [Probe requests](Probe-requests) | Shows which network names each phone or laptop is looking for. |
+| [Randomized MAC tracer](Randomized-MAC-tracer) | Links a phone's changing MAC addresses back to one device. |
+| [Drone Remote ID](Drone-Remote-ID) | Reads a drone's ID, position, flight data, and the operator's location. |
+| [Triangulation](Triangulation) | Three or more nodes with GPS estimate where a device is. |
 
-**Detect attacks:** [Sentinel](Sentinel), [deauth detection](Deauth-detection).
+### Watch an area
 
-**Capture and respond:** [packet capture](Packet-capture), [attack response](Attack-response), [scheduled scans](Scheduled-scans), [campaigns](Campaigns), [secure wipe](Secure-wipe).
+| Feature | What it does |
+|---|---|
+| [Baseline anomaly](Baseline-anomaly) | Learns which devices belong, then reports new, missing, returning, and moving ones. |
+| [CSI motion](CSI-motion) (Beta) | Detects people moving nearby, even through walls, from changes in Wi-Fi signals. |
+| [Vibration and tamper](Vibration-and-tamper) | When the node is moved, it alerts you and can start a scan or packet capture on its own. |
+
+### Detect attacks
+
+| Feature | What it does |
+|---|---|
+| [Sentinel](Sentinel) | Reports Wi-Fi attacks in the background, such as deauth floods, evil twins, and handshake capture. It names the attack tool when it recognizes one. |
+| [Deauth detection](Deauth-detection) | Logs every deauth frame and flags floods. |
+
+### Capture and respond
+
+| Feature | What it does |
+|---|---|
+| [Packet capture](Packet-capture) | Saves Wi-Fi or Bluetooth traffic to SD as a file Wireshark opens. |
+| [Attack response](Attack-response) | Starts a triangulation, a capture, or a scan when Sentinel confirms an attack. Off until you turn it on. |
+| [Scheduled scans](Scheduled-scans) | Runs a scan at a set time, once or every day. |
+| [Campaigns](Campaigns) | Tags every log line with a campaign name between a start and a stop. |
+| [Secure wipe](Secure-wipe) | Erases the node's data on command, or on its own if someone tampers with it. |
 
 ## Beta and experimental features
 
