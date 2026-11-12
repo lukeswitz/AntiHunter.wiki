@@ -1,0 +1,95 @@
+Several nodes on one encrypted channel can share a scan, show up together on the Command Center map, and locate a device by triangulation. This guide puts the nodes on one channel, gives each a unique ID, splits a scan across them, and covers running more than one Command Center.
+
+## What you need
+
+- Two or more flashed nodes with the LoRa region set. See [Meshtastic radio setup](Meshtastic-radio-setup).
+- For triangulation: three or more nodes, each with a GPS fix.
+- For the map: the [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) with a Meshtastic radio on its USB port.
+
+## 1. Put every node on one encrypted channel
+
+Meshtastic starts on a public channel with a well-known key. Anyone in range running stock firmware can read your commands, detections, and coordinates on it.
+
+1. In the Meshtastic app, create a new channel with a generated key and a name of your own.
+2. Make it the primary channel.
+3. Turn off the public default channel.
+4. Share the channel to every node's radio and to your phone by QR code or channel URL. Every node must carry the same channel.
+
+Nodes between you and a distant node relay your messages, 3 hops by default. Run one firmware version across the mesh, because message formats can differ between versions.
+
+## 2. Give each node a unique ID
+
+A node picks a random ID from `AH10` to `AH99` the first time it starts, so two nodes can share one. Set each ID yourself. An ID is 2 to 5 letters or digits.
+
+- **Web UI:** System tab → **Settings** → **Node & mesh** → **Node ID** → **Update**.
+- **Over mesh:** `@AH41 CONFIG_NODEID:AH02`. The node replies `CONFIG_ACK:NODE_ID:OK`.
+
+Address the command to one node by its current ID. `@ALL CONFIG_NODEID:AH02` would give every node the same ID. Do not give a Meshtastic radio a short name that matches a node ID, because the node ignores a message whose sender name equals its own ID.
+
+## 3. Check that every node answers
+
+Send `@ALL STATUS`. Each node replies with its own ID, as in `AH01: STATUS: Mode:WiFi+BLE Scan:IDLE Hits:0 ...`.
+
+On a Full node, System tab → **Fleet** lists the nodes heard on the channel. **Ping Nodes** sends `@ALL STATUS` for you.
+
+## 4. See every node in the Command Center
+
+1. Plug a Meshtastic radio into the Command Center computer. Close every other program that holds the port.
+2. Config → **Serial Connection** → **Device Path** → **Select detected port**. Leave the baud at `115200` and **Send Mode** at `protobuf`.
+3. Open **Console** and send `@ALL STATUS`. Each node replies.
+4. Open **Map** for the live nodes, and **Nodes** for each node's status, site, last seen, location, and temperature.
+
+One Command Center install has one local radio. Its radio must be on the same channel as the nodes.
+
+## 5. Split one scan across nodes
+
+On a Full node: Scan tab → **Device Discovery** → **Split across nodes**.
+
+1. Click **Ping Nodes** on the System tab → **Fleet** first, so the list holds the nodes that are up.
+2. Check the nodes to use. **This node** is in the list. Check at least two.
+3. Set **Split by**:
+
+| Choice | What each node does |
+|---|---|
+| **Radio** | Nodes take turns: the first scans Wi-Fi, the second Bluetooth, the third Wi-Fi, and so on. |
+| **Channel** | Each node scans its own share of the channel list. The list is **Wi-Fi channels** under System tab → **Settings** → **Scanning** (`1..11` by default). The scan needs at least as many channels as nodes. |
+
+4. Set **Duration (min)**, 1 to 1440, then click **Start split scan**.
+
+Over the mesh, send each node its own share. This splits channels 1 to 11 across three nodes for 10 minutes:
+
+```
+@AH01 DEVICE_SCAN_START:0:600:CH1,2,3,4
+@AH02 DEVICE_SCAN_START:0:600:CH5,6,7,8
+@AH03 DEVICE_SCAN_START:0:600:CH9,10,11
+```
+
+`0` is Wi-Fi only and `600` is the run time in seconds. Only one scan runs on a node at a time. A node that is busy replies `DEVICE_SCAN_ACK:BUSY`. Send `@ALL STOP` first.
+
+## 6. Locate a device with triangulation
+
+Triangulation needs three or more nodes with a GPS fix. With fewer than three GPS nodes the coordinating node sends no final fix. Use the same antenna and mount height on every node. Send the hunt to one node, which runs it with every other node:
+
+```
+@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60
+@AH01 TRIANGULATE_RESULTS
+```
+
+In the Command Center, open **Targets**, find the target, and click **Triangulate**. Set **Duration (seconds)** (20 to 300), **RF Environment**, and the **WiFi Power Multiplier** and **BLE Power Multiplier**, then click **Start Triangulation**. **Track** runs a coordinated tracking session of 10 to 600 seconds. See [Locate a device with three nodes](How-to-locate-a-device) and [Triangulation](Triangulation).
+
+## 7. Run more than one Command Center
+
+Each Command Center install needs its own `SITE_ID`. The Command Center uses it to tell which site an event came from. The default is `default`.
+
+1. Set `SITE_ID` (and optionally `SITE_NAME`) before the first start, for example `SITE_ID=alpha` on one install and `SITE_ID=bravo` on the other. For Docker, use the `.env` in the repository root. For a native install, use `apps/backend/.env`.
+2. Restart the backend after you change it.
+3. To share data between the sites, open Config → **MQTT Federation** on each one. Give each its own **Client ID** and the same **Broker URL**. The default **Client ID** is `command-center-<siteId>`.
+
+The [Command Center README](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO/blob/feat/meshcore/README.md) covers the broker settings under "MQTT Configuration Cheat Sheet".
+
+## If a node is missing
+
+- If it does not answer `@ALL STATUS`, check that its radio has a LoRa region and carries the same channel and key as the others.
+- If two nodes both answer `@AH01`, they share an ID. Change one over USB serial or from its web UI.
+- If **Split across nodes** lists no other node, click **Ping Nodes**.
+- If it says "More nodes than channels", check fewer nodes or widen **Wi-Fi channels**.
