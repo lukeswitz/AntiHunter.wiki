@@ -32,6 +32,8 @@ Send `@ALL STATUS`. Each node replies with its own ID, as in `AH01: STATUS: Mode
 
 On a Full node, System tab → **Fleet** lists the nodes heard on the channel. **Ping Nodes** sends `@ALL STATUS` for you.
 
+On a Full or Headless node, type `FLEET` in a USB serial monitor. The node prints one JSON line listing itself, then each node and other radio it heard on the channel in the last 15 minutes, up to 48. An entry heard in the last 2 minutes shows `"alive":true`.
+
 ## 4. See every node in the Command Center
 
 1. Plug a Meshtastic radio into the Command Center computer. Close every other program that holds the port.
