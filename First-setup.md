@@ -22,6 +22,8 @@ Every unit comes with the same published defaults. Change them before you deploy
 - The node ignores devices weaker than −95 dBm. Change it with `@ALL CONFIG_RSSI:-80`.
 - Scans that hop channels use channels 1 to 11. Change them with `@ALL CONFIG_CHANNELS:1,6,11`.
 
+Both are described under [Settings](Settings).
+
 ## If you cannot reach the node
 
 For Full, confirm you joined the `Antihunter` network and opened `http://192.168.4.1`. For the mesh, the radio needs its LoRa region set. See [Troubleshooting](Troubleshooting).

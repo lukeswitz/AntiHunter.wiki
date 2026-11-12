@@ -2,7 +2,7 @@ A campaign tags everything the node logs between a start and a stop with a name,
 
 ## How it works
 
-When you start a campaign, every log line the node writes carries the campaign name until you stop it. This lets you keep one survey's results separate from another's on the same card.
+When you start a campaign, every log line the node writes carries the campaign name until you stop it. One survey's results stay separate from another's on the same card.
 
 While a campaign runs, each line the node writes to its SD log starts with `[C:<name>]`, and each record in its `.jsonl` log files carries a `campaign` field. The node writes the start and stop times to `/campaigns.csv` on the SD card. A campaign that is running when the node reboots keeps running afterwards. A mesh `STATUS` reply adds `Camp:<name>` while a campaign runs.
 

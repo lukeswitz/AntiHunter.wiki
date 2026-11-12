@@ -1,6 +1,6 @@
 > **Experimental.** The tracer may link the wrong devices or miss a link. Treat its results as leads, not proof.
 
-Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to avoid being tracked. The randomized MAC tracer links those changing addresses back to one device and gives it a stable ID, such as `T-00A3`. You can then use that ID in a [target scan](Target-scan) or [triangulation](Triangulation) the same way you would use a real MAC. It tracks up to 256 devices at once.
+Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to avoid tracking. The randomized MAC tracer links those addresses back to one device and gives it a stable ID, such as `T-00A3`. Use that ID in a [target scan](Target-scan) or [triangulation](Triangulation) like a real MAC. It tracks up to 256 devices at once.
 
 <p align="center">
   <img width="880" alt="Randomized MAC tracer results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/randomization.jpg" />
@@ -8,7 +8,7 @@ Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to
 
 ## How it works
 
-A device that randomizes its MAC still gives itself away in the parts of its traffic that do not change with the address. The tracer builds a signature for each device from several of those parts and scores how well a new session matches a device it already knows. When the score passes a threshold, it links the new address to that device.
+The tracer builds a signature for each device from the parts of its traffic that do not change with the address. It scores how well a new session matches a known device and links the new address when the score passes a threshold.
 
 A link needs device evidence: a matching fingerprint, sequence numbers that continue, a shared address prefix, or a leaked global address. Signal strength and timing add to the score but never link two addresses on their own. The tracer never links two different global addresses, because each one belongs to a different radio. The fingerprint score counts only the fields a device actually sends, so a device that sends few fields can still match itself after an address change.
 
@@ -35,11 +35,11 @@ Each linked device gets an ID of the form `T-xxxx`. `@ALL RANDOMIZATION_RESET` c
 
 ## Reading the results
 
-A device block shows the track ID, the vendor, the linked addresses, the confidence score, and which signatures matched. A higher confidence means more signals agreed. A device the tracer has seen only briefly links with lower confidence than one it has watched rotate its address several times.
+A device block shows the track ID, vendor, linked addresses, confidence score, and matched signatures. Higher confidence means more signals agreed. A device seen only briefly links with lower confidence than one seen rotating its address several times.
 
 ## If it links the wrong devices
 
-Lower the number of devices in range, or shorten the trace. Two devices from the same vendor in the same spot, both idle, give the tracer little to tell them apart. A device that never leaks its real address and rotates on a long schedule is the hardest to link.
+Reduce the number of devices in range, or shorten the trace. Two idle devices from the same vendor in the same spot look alike to the tracer. A device that never leaks its real address and rotates on a long schedule is the hardest to link.
 
 ## If the trace replies FAILED
 

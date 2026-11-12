@@ -1,4 +1,4 @@
-The node's settings are under the System tab. This page covers the ones that change how scans behave. Feature-specific settings are on each feature's page.
+Settings control how a node scans, talks to the mesh, and uses power. They are under the System tab in the web UI. Feature settings are on each feature's page.
 
 ## Scan presets
 
@@ -21,7 +21,7 @@ Relaxed saves power and misses brief signals. Aggressive hears more and uses mor
 ## Mesh settings
 
 - **Heartbeat:** the node sends a periodic status to the mesh. Set the interval or turn it off under **Node & mesh**, or with `@AH01 HB_OFF`, `@AH01 HB_ON`, and `@AH01 HB_INTERVAL:10`. The interval is 1 to 60 minutes.
-- **Cross-scan dedup:** to save airtime, the node does not resend a device it sent in the last 5 minutes. Change it with `@ALL CONFIG_DEDUP_TTL:<seconds>` (0 to 3600). Alerts are always sent.
+- **Cross-scan dedup:** the node does not resend a device it sent in the last 5 minutes. Change it with `@ALL CONFIG_DEDUP_TTL:<seconds>` (0 to 3600). Alerts are always sent.
 - **Session dedup:** when you turn it on with `@ALL CONFIG_SESSION_DEDUP:1`, the node sends each device once and does not send it again until you clear its memory, however much time passes. It is off by default, and it needs the cross-scan dedup time to be above 0. `@ALL CONFIG_SESSION_DEDUP:0` turns it off.
 - **Clear the dedup memory:** `@ALL MESH_DEDUP_CLEAR` empties the list of devices the node has sent, so it reports known devices again.
 - **Cancel queued messages:** `@ALL MESH_TX_CANCEL` drops the messages waiting to be sent, except triangulation messages. A running scan continues. The node replies `MESH_TX_CANCEL_ACK:EMPTY` if nothing is queued.

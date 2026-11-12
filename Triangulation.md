@@ -8,7 +8,7 @@ Several nodes listen for the same device and record its signal strength and thei
 
 ## How it works
 
-Signal strength falls off with distance. Each node that hears the target reports how strong the signal was and where the node was standing. From several of those readings, the mesh works out the most likely position of the target and how uncertain that estimate is.
+Signal strength falls with distance. Each node that hears the target reports the signal strength and its own position. The mesh combines the readings into a position estimate and its error.
 
 ## Start
 
@@ -38,4 +38,4 @@ The node listens for 30 seconds. It needs at least 10 readings from the device, 
 
 ## If the estimate is far off
 
-You need three or more nodes with a GPS fix, spread around the target rather than in a line. Pick the environment that matches the site. Calibrate each node at a known distance. A target that only transmits now and then gives few readings; run the hunt longer.
+Use three or more nodes with a GPS fix, spread around the target and not in a line. Pick the environment that matches the site, and calibrate each node at a known distance. A target that transmits rarely gives few readings, so run the hunt longer.

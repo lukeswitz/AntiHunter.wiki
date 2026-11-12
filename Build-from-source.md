@@ -1,8 +1,8 @@
-Most people flash from the [Web Flasher](https://lukeswitz.github.io/AntiHunter/). Build from source when you want to change the firmware or build a branch.
+Flash from the [Web Flasher](https://lukeswitz.github.io/AntiHunter/) unless you want to change the firmware or build a branch. For those, build from source.
 
 ## What you need
 
-PlatformIO, Git, and a USB cable.
+PlatformIO, Git, and a USB cable. The C5 builds need PlatformIO Core 6.2.0 or later.
 
 ## Build and flash
 
@@ -14,13 +14,13 @@ pio run -e AntiHunter-headless -t upload    # Headless: serial and mesh only
 pio device monitor -e AntiHunter-full       # serial output
 ```
 
-The first build downloads about 6 GB of tools.
+The first build downloads the tools and takes a few minutes.
 
 ## Branches
 
 - `main` — the stable S3 build.
-- `beta` — adds [CSI motion](CSI-motion).
-- `feat/c5` — the [ESP32-C5](DIGI-C5) builds. Use the `AntiHunter-c5-full` and `AntiHunter-c5-headless` environments.
+- `beta` — adds [CSI motion](CSI-motion) and the [MeshCore radio](MeshCore-radio-setup) link.
+- `feat/c5` — the [ESP32-C5](DIGI-C5) builds. Run `git checkout feat/c5`, then use the `AntiHunter-c5-full` and `AntiHunter-c5-headless` environments.
 
 ## Checks before a pull request
 

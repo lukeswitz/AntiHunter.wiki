@@ -1,4 +1,4 @@
-Common problems and what to check. Each feature page also has an "if it misbehaves" section for that feature.
+Each entry is a problem and what to check, in setup order. Each feature page also has an "if it misbehaves" section for that feature.
 
 ## I cannot reach the web UI
 
@@ -8,7 +8,7 @@ If the page says `Forbidden`, open it by the node's IP address, such as `http://
 
 ## The node does not answer over the mesh
 
-The most common cause is a missing LoRa region, which stops the radio transmitting. Confirm the region is set on the Meshtastic radio, that the Serial module is on in TEXTMSG mode at 115200 baud, and that the RX/TX pins match your board. Make sure your radio is on the same channel as the node. Start each command with the node ID or `@ALL`, as in `@AH01 STATUS`. The node ignores a line that does not start that way, and it ignores a misspelled command without a reply. See [Meshtastic radio setup](Meshtastic-radio-setup).
+Check the radio settings on [Meshtastic radio setup](Meshtastic-radio-setup): the LoRa region, the Serial module in TEXTMSG mode at 115200 baud, the RX/TX pins, and the channel. Start each command with the node ID or `@ALL`, as in `@AH01 STATUS`. The node ignores a line that does not start that way, and it ignores a misspelled command without a reply.
 
 ## The web flasher does not see the node
 
@@ -24,11 +24,11 @@ A Headless node runs schedules only once its clock is set, from GPS or over the 
 
 ## The node resets or behaves oddly on battery
 
-Use a regulated 5 V supply. Unregulated batteries cause voltage instability that can reset the node mid-scan.
+Unregulated batteries cause voltage instability that can reset the node mid-scan. Use a regulated 5 V supply, as described on [Hardware and BOM](Hardware-and-BOM).
 
 ## The SD card will not mount
 
-Use a FAT32 card. Check SD status under System → Settings → **Storage**, which can also repair a card. **Repair now** remounts the card and erases it only if every mount attempt fails. The **Rebuild an unmountable card** switch is off by default. When it is on, the node reformats a card that will not mount at start, which erases it. Over the mesh, `@AH01 SD_REPAIR:NOW` does the same as **Repair now**, and `SD_REPAIR:ON` and `SD_REPAIR:OFF` set the switch.
+Use a FAT32 card (see [Hardware and BOM](Hardware-and-BOM)). Check SD status under System → Settings → **Storage**, which can also repair a card. **Repair now** remounts the card and erases it only if every mount attempt fails. The **Rebuild an unmountable card** switch is off by default. When it is on, the node reformats a card that will not mount at start, which erases it. Over the mesh, `@AH01 SD_REPAIR:NOW` does the same as **Repair now**, and `SD_REPAIR:ON` and `SD_REPAIR:OFF` set the switch.
 
 ## More help
 

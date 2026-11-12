@@ -10,7 +10,7 @@ A detection carries the target's distance, speed, angle, direction, and class, p
 
 ## Alarm
 
-The node raises an alarm when a target moves in the set direction, is within the alarm distance, moves at or above the alarm speed, is within the alarm angle of straight ahead, and matches the alarm class. Angle and class default to open, so by default only distance and speed decide.
+The node raises an alarm when a target moves in the set direction, within the alarm distance and the alarm angle of straight ahead, at or above the alarm speed, and matches the alarm class. Angle and class default to open, so only distance and speed decide by default.
 
 ## Hardware
 

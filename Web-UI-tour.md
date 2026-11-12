@@ -1,4 +1,4 @@
-The web UI is the page the Full build serves on the node's own Wi-Fi access point. Join the `Antihunter` network, open `http://192.168.4.1`, and log in as `admin`. It has five tabs.
+The web UI is the page the Full build serves on the node's own Wi-Fi access point. Join the `Antihunter` network (default password `antihunt3r123`), open `http://192.168.4.1`, and log in as `admin` with the same password. It has five tabs.
 
 <p align="center">
   <img width="880" alt="Scan tab" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/scan-tab.jpg" />
@@ -18,7 +18,7 @@ The web UI is the page the Full build serves on the node's own Wi-Fi access poin
 |---|---|
 | **Diagnostics** | Uptime, memory, SD, GPS, clock, and sensors. Under **Hardware**, **Set RTC from this browser's clock** sets the node's clock from the device you browse with |
 | **Fleet** | Nodes and mesh radios heard on the mesh |
-| Settings → **Scanning** | Signal filter, RF environment, scan profile, channels |
+| Settings → **Scanning** | Signal filter, RF environment, scan profile, channels, Wi-Fi band (C5) |
 | Settings → **Node & mesh** | Node ID, mesh, heartbeat, repeat filter |
 | Settings → **Access point** | Network name, password, web login |
 | Settings → **Sensors & power** | Vibration alert and scan, Battery Saver |

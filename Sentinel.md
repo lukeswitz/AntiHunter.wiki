@@ -1,4 +1,4 @@
-Sentinel watches for Wi-Fi attacks in the background while no other scan is running. It reports deauth floods, evil twins, handshake and PMKID capture, beacon and probe floods, jamming, and disruption of your own mesh channel. It also finds other Meshtastic and MeshCore radios nearby and lists the devices that join the node's own access point. When it recognizes the tool behind a deauth frame or a forged beacon, it names it.
+Sentinel watches for Wi-Fi attacks in the background while no other scan is running. It reports deauth floods, evil twins, handshake and PMKID capture, beacon and probe floods, jamming, and disruption of your own mesh channel. It also finds nearby Meshtastic and MeshCore radios and lists the devices that join the node's own access point. It names the tool behind a deauth frame or forged beacon when it recognizes one.
 
 <p align="center">
   <img width="880" alt="Sentinel attack detection" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/sentinel.jpg" />
@@ -6,7 +6,7 @@ Sentinel watches for Wi-Fi attacks in the background while no other scan is runn
 
 ## How it works
 
-Sentinel listens on Wi-Fi and matches each frame against a set of detectors. Each detector looks for one attack pattern, such as a burst of deauth frames from one source, or two access points claiming the same network name on different channels. A detection is written to the incident log on SD and, for most detectors, sent to the mesh. Every detection records what triggered it, on the serial console and in the log, so you can check it.
+Sentinel listens on Wi-Fi and matches each frame against a set of detectors. Each detector looks for one attack pattern, such as a burst of deauth frames from one source, or two access points claiming the same network name on different channels. A detection goes to the incident log on SD and, for most detectors, to the mesh. The serial console and the log record what triggered it.
 
 The detectors are grouped. You turn a whole group on or off with one command.
 
@@ -23,9 +23,13 @@ Deauth flood, deauth forge, beacon flood, and auth flood run alongside these.
 
 ## Tool attribution
 
-For a deauth frame, Sentinel names the tool it recognizes: **Marauder** and a Michael TKIP attack by their frame fingerprint, and **MDK4**, an **ESP Deauther**, **aireplay-ng**, and **bettercap** by their behavior. For a forged beacon, it names the pattern, such as a Karma or Bruce beacon.
+For a deauth frame, Sentinel names the tool it recognizes: **Marauder** and a Michael TKIP attack by their frame fingerprint, and **MDK4**, an **ESP Deauther**, **aireplay-ng**, and **bettercap** by their behavior. For a forged beacon, it names the pattern, such as a Karma or Bruce beacon. For a PMKID capture attempt, it names **hcxdumptool** by its handshake replay counter.
 
-A Pwnagotchi is found by its advertisement and logged. Because a Pwnagotchi deauthenticates clients and captures handshakes, a sighting counts toward the **Deauth** and **PMKID** totals rather than a counter of its own. Its sightings are listed in the Recon card.
+- **Confirmed on hardware:** deauth flood, deauth forge, AP-targeted deauth, beacon flood, auth flood, assoc-sleep, SAE DoS, karma, evil twin, probe flood, forced handshake, Meshtastic radios.
+- **Experimental:** OWE abuse, PMKID harvest, FragAttacks, two-channel twin, Wi-Fi interference, interference baseline, mesh disruption, MeshCore radios.
+- **Tested against:** airgeddon, aireplay-ng, bettercap, wifite, mdk4, angryoxide, eaphammer, hostapd-mana, wifipumpkin3, hcxdumptool, and common ESP32 attack firmware.
+
+Sentinel finds a Pwnagotchi by its advertisement and logs it. A sighting counts toward the **Deauth** and **PMKID** totals, not a counter of its own, and appears in the Recon card.
 
 ## Start
 

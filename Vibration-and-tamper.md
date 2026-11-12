@@ -1,4 +1,4 @@
-The node has a vibration sensor. When the node is moved, it can send an alert over the mesh, start a scan on its own, or wipe its data. These are the actions that make a node useful when it is left unattended.
+The node has a vibration sensor. When the node is moved, it can send an alert over the mesh, start a scan on its own, or wipe its data.
 
 ## Mesh alert on vibration
 
@@ -30,4 +30,4 @@ Wipes the node's settings and SD files if it is moved while auto-erase is on. It
 
 ## If a scan starts on its own too often
 
-Raise the cooldown so a bumpy ride or a breeze does not trigger a scan every few seconds. The vibration sensor has no sensitivity dial; the cooldown is how you control how often it acts.
+Raise the cooldown so a bumpy ride or a breeze does not start a scan every few seconds. The node has no software sensitivity setting. The cooldown sets how often it acts, and the trimpot on the sensor sets how hard a knock it needs. The [Operator's Guide](https://github.com/lukeswitz/AntiHunter/blob/main/docs/AntiHunter-Operators-Guide.pdf) §12.2 covers the trimpot.

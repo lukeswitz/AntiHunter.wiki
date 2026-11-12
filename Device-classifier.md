@@ -1,4 +1,4 @@
-The device classifier labels each Bluetooth device by what it is, such as AirPods, a Tile tag, a DJI drone, or a tire-pressure sensor. It reads the label from the device's own advertisement, so it is passive and never connects to anything. It works on Bluetooth Low Energy advertisements only.
+The device classifier labels each Bluetooth device by what it is, such as AirPods, a Tile tag, a DJI drone, or a tire-pressure sensor. It reads the device's own advertisement. It is passive and never connects to anything. It works on Bluetooth Low Energy advertisements only.
 
 <p align="center">
   <img width="880" alt="Device classifier results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/mesh-screenshot.jpg" />
@@ -8,7 +8,7 @@ The device classifier labels each Bluetooth device by what it is, such as AirPod
 
 Every Bluetooth Low Energy device broadcasts an advertisement that can carry a manufacturer ID, service UUIDs, service data, and an appearance code. The classifier reads those fields and works out what the device is.
 
-It decodes the continuity and pairing protocols of the four biggest vendors: Apple (AirDrop, AirPods, Handoff, FindMy, and the Nearby state such as locked or active), Microsoft (Connected Devices and Swift Pair), Google (Fast Pair), and Samsung (Buds and SmartTag). Apple labels include `AirPlay-Target`, `AirPlay-Source`, `Tethering-Target`, `Tethering-Source`, and `Nearby-<state>`, such as `Nearby-Locked` or `Nearby-Active`. Microsoft labels carry the device type of a Connected Devices beacon, such as `CDP-WinDesktop` or `CDP-iPhone`, and the mode of a Swift Pair beacon: `SwiftPair-LE`, `SwiftPair-BREDR`, or `SwiftPair-Dual`. Fast Pair shows as `FastPair`. For everything else, it matches the advertisement against a built-in table of 178 device labels, then falls back to the device's advertised appearance.
+It decodes the continuity and pairing protocols of Apple (AirDrop, AirPods, Handoff, FindMy, and the Nearby state such as locked or active), Microsoft (Connected Devices and Swift Pair), Google (Fast Pair), and Samsung (Buds and SmartTag). Apple labels include `AirPlay-Target`, `AirPlay-Source`, `Tethering-Target`, `Tethering-Source`, and `Nearby-<state>`, such as `Nearby-Locked` or `Nearby-Active`. Microsoft labels carry the device type of a Connected Devices beacon, such as `CDP-WinDesktop` or `CDP-iPhone`, and the mode of a Swift Pair beacon: `SwiftPair-LE`, `SwiftPair-BREDR`, or `SwiftPair-Dual`. Fast Pair shows as `FastPair`. For other devices it matches the advertisement against a built-in table of 178 device labels, then uses the advertised appearance.
 
 The labels fall into 15 groups: Phone, Tag, Audio, Wearable, Vehicle, Drone, Camera, Radio, Glasses, Health, Lock, Home, Computer, Input, and Beacon. A device scan shows a count for each group it heard, and each device row carries its label.
 

@@ -2,7 +2,7 @@ Attack response makes the node act on its own after [Sentinel](Sentinel) confirm
 
 ## How it works
 
-When Sentinel confirms an attack, attack response can start one or more follow-up actions automatically: triangulate the attacker, capture packets, or run a scan. You choose which actions run and how long each one lasts. This turns a detection into a record of what happened without you being there.
+When Sentinel confirms an attack, attack response can start one or more follow-up actions automatically: triangulate the attacker, capture packets, or run a scan. You choose which actions run and how long each one lasts.
 
 ## What it can do
 

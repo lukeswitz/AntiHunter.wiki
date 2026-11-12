@@ -13,7 +13,7 @@ Start a [baseline anomaly](Baseline-anomaly) scan so the node learns which devic
 @ALL BASELINE_START:0:FOREVER
 ```
 
-This learns for the **Baseline** setting's length, then monitors until you stop it, so it runs all night. A plain `BASELINE_START:600` monitors for only 600 seconds after learning. After learning, the node reports devices that are new, gone, or moving. New devices overnight are what you want to see.
+This learns for the length of the **Baseline** setting, then monitors until you stop it. A plain `BASELINE_START:600` monitors for only 600 seconds after learning. The node then reports devices that are new, gone, or moving.
 
 ## 2. Turn on Sentinel
 

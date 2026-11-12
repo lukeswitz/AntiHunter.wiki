@@ -1,11 +1,22 @@
 **[Home](Home)**
 
 **Start**
-- [First setup](First-setup)
 - [Choose your hardware](Choose-your-hardware)
+- [Hardware and BOM](Hardware-and-BOM)
+- [Full or Headless](Full-or-Headless)
 - [Flash a node](Flash-a-node)
 - [Meshtastic radio setup](Meshtastic-radio-setup)
-- [Full or Headless](Full-or-Headless)
+- [MeshCore radio setup](MeshCore-radio-setup)
+- [First setup](First-setup)
+- [Web UI tour](Web-UI-tour)
+
+**Documents (PDF)**
+- [Operator's Guide](https://github.com/lukeswitz/AntiHunter/blob/main/docs/AntiHunter-Operators-Guide.pdf)
+- [Assembly Manual](https://github.com/lukeswitz/AntiHunter/blob/main/hw/Prototype_STL_Files/Antihunter-DIGINODE-AssemblyManual.pdf)
+- [Tier 1 Assembled](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier1-assembled.pdf)
+- [Tier 2 Parts Kit](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier2-parts-kit.pdf)
+- [Tier 3 Populated PCB](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier3-populated-pcb.pdf)
+- [Tier 4 Bare PCB](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier4-bare-pcb.pdf)
 
 **Nodes**
 - [DIGI node](DIGI-node)
@@ -46,12 +57,10 @@
 **Reference**
 - [Mesh commands](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md)
 - [HTTP API](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md)
-- [Web UI tour](Web-UI-tour)
 - [Settings](Settings)
 - [Troubleshooting](Troubleshooting)
 
 **Build**
-- [Hardware and BOM](Hardware-and-BOM)
 - [Build from source](Build-from-source)
 - [Contributing](https://github.com/lukeswitz/AntiHunter/blob/main/CONTRIBUTING.md)
 - [Security policy](https://github.com/lukeswitz/AntiHunter/blob/main/SECURITY.md)

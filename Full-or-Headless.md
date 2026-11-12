@@ -11,7 +11,7 @@ Both builds set a new random Wi-Fi station address, Wi-Fi access point address, 
 
 ## Which to flash
 
-Flash **Full** when you want the web UI and the HTTP API, and you can reach the node's Wi-Fi access point. It is the easiest to set up and to read.
+Flash **Full** for the web UI and the HTTP API, if you can reach the node's Wi-Fi access point.
 
 Flash **Headless** when you want the smallest radio footprint, so the node has no access point to find. You control it over the mesh or over USB serial. Set its clock from GPS or over the mesh before scheduled scans will run.
 

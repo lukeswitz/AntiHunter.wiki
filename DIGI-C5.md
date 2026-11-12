@@ -1,6 +1,6 @@
 > **Testing.** Breadboard the C5 and test it before you solder anything. A C5 soldered into a PCB can go back to the stable S3 firmware only by desoldering it and fitting an ESP32-S3.
 
-The DIGI C5 replaces the XIAO ESP32-S3 with a XIAO ESP32-C5 on the same PCB, with the same footprint, peripherals, and mesh. Its radio covers Wi-Fi and Bluetooth on 2.4 GHz **and** 5 GHz. The S3 radio is 2.4 GHz only. It runs every DIGI feature; this page covers what differs.
+The DIGI C5 puts a XIAO ESP32-C5 on the same PCB in place of the XIAO ESP32-S3, with the same footprint, peripherals, and mesh. Its radio covers Wi-Fi and Bluetooth on 2.4 GHz and 5 GHz. The S3 radio covers 2.4 GHz only. The C5 runs every DIGI feature, and this page covers the differences.
 
 ## Bands and channels
 

@@ -14,7 +14,7 @@ On each node, check System → Diagnostics for a GPS fix, or send `@ALL STATUS` 
 
 ## 2. Set the environment
 
-Pick the environment that matches the site so the distance estimate is right. For an open area send nothing extra; indoors, add the environment number (see the [triangulation](Triangulation) table).
+Pick the environment that matches the site and add its number after the duration. The default is `2`, indoor. See the [triangulation](Triangulation) table.
 
 ## 3. Start the hunt
 

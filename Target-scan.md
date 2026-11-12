@@ -6,7 +6,7 @@ The node alerts, in the web UI and over the mesh, when it hears a device on your
 
 ## How it works
 
-You give the node a watchlist. During a target scan it listens on the channels you set and compares every device it hears against that list. A match raises an alert. The scan skips any device on the [allowlist](#allowlist).
+During a target scan the node listens on the channels you set and compares every device it hears against your watchlist. A match raises an alert. The scan skips any device on the [allowlist](#allowlist).
 
 ## Start
 

@@ -50,7 +50,7 @@ After a settings reset, the node makes a new erase key at its next start, so rea
 
 ## Auto-erase on tamper
 
-Auto-erase wipes the node if it is moved while armed. It is off by default. Turn it on under System → Settings → **Danger zone** → **Auto-erase on tampering**, or with `AUTOERASE_ENABLE`. Use it when a node is left where it must not fall into someone else's hands. See [Vibration and tamper](Vibration-and-tamper).
+Auto-erase wipes the node if it is moved while armed. It is off by default. Turn it on under System → Settings → **Danger zone** → **Auto-erase on tampering**, or with `AUTOERASE_ENABLE`. See [Vibration and tamper](Vibration-and-tamper).
 
 After you turn it on, the node waits for the setup period before it arms. When it then counts enough vibrations inside the detection window, it sends `TAMPER_DETECTED` and starts the erase countdown. Press **Abort tamper countdown** or send `ERASE_CANCEL` before the countdown ends to stop the wipe.
 
@@ -66,7 +66,7 @@ To set all five over the mesh, put them before the answer: `@AH01 AUTOERASE_ENAB
 
 ## If an erase command is refused
 
-The node refuses erase commands until an erase key is set. Set one under **Danger zone**. Over the mesh, the token expires after 5 minutes, so request a fresh one if you are too slow, and wait out the 10-minute lock after five wrong answers.
+The node refuses erase commands until an erase key is set. Set one under **Danger zone**. Over the mesh, the token expires after 5 minutes. Request a new one if it expired, and wait out the 10-minute lock after five wrong answers.
 
 ## Reference
 

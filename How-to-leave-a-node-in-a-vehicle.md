@@ -1,10 +1,10 @@
-A node left in a parked car can tell you when someone disturbs it and record what is nearby at that moment. The vibration sensor triggers on movement; the node then sends you an alert over the mesh and runs a scan you chose in advance, such as a packet capture or a device scan.
+A node left in a parked car alerts you over the mesh when someone moves it, and runs a scan you chose in advance, such as a packet capture or a device scan. The vibration sensor detects the movement.
 
 This guide sets that up. It assumes the node is flashed, the LoRa region is set, and you can reach it from the web UI or over the mesh.
 
 ## 1. Power the node
 
-Use a regulated 5 V supply wired to the car, or a battery pack sized for how long you will leave it. A node runs on battery with no internet. If you want the smallest radio footprint, flash the Headless build so the node has no Wi-Fi access point; you then control it over the mesh. See [Full or Headless](Full-or-Headless).
+Use a regulated 5 V supply wired to the car, or a battery pack sized for how long you will leave it. The node needs no internet. For the smallest radio footprint, flash the Headless build. It has no Wi-Fi access point, and you control it over the mesh. See [Full or Headless](Full-or-Headless).
 
 ## 2. Confirm the vibration alert
 

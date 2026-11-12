@@ -1,17 +1,14 @@
-AntiHunter is a perimeter defense platform. You place small detection nodes around an area. Each node watches Wi-Fi, Bluetooth, and its own vibration sensor, reports what it finds over a LoRa radio mesh, and logs everything to an SD card. A node needs no internet and runs on battery.
+AntiHunter is a perimeter defense platform built from nodes. A **node** is an ESP32 board with a Meshtastic LoRa radio, running AntiHunter firmware. You place nodes around an area. Each node watches Wi-Fi, Bluetooth, and its own vibration sensor, reports what it finds over the LoRa radio mesh, and logs everything to an SD card. A node needs no internet and runs on battery.
 
-This wiki breaks down every feature: what it does, how it works, how to start it from the web UI or over the mesh, its settings, and what to do when it misbehaves.
+The Start pages, in order, take you from choosing hardware to a working node. Each feature page covers what the feature does, how to start it, its settings, and fixes.
 
-## How the pieces fit together
+## Where to start
 
-A **node** is an ESP32 board with a Meshtastic LoRa radio, running AntiHunter firmware. You control it in any of these ways:
-
-- **Web UI** — a web page the node serves on its own Wi-Fi access point. Full builds only.
-- **Mesh commands** — text messages sent from any Meshtastic radio on the node's channel. Full and Headless builds.
-- **USB serial** — a serial monitor at 115200 baud.
-- **Command Center** — a server that draws a whole fleet of nodes on one map and automates their scans. See the [Command Center repository](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO).
-
-One node works on its own. Several nodes on the same mesh share scans and, with GPS, triangulate a device's position.
+1. [Choose your hardware](Choose-your-hardware) — buy a node, or pick the parts to build one.
+2. [Full or Headless](Full-or-Headless) — pick the build to flash.
+3. [Flash a node](Flash-a-node) — from your browser, with no tools to install.
+4. [Meshtastic radio setup](Meshtastic-radio-setup) — set the LoRa region, or the radio never transmits.
+5. [First setup](First-setup) — change the default passwords and keys before you deploy.
 
 ## Node types
 
@@ -22,12 +19,16 @@ One node works on its own. Several nodes on the same mesh share scans and, with 
 | [RadarNode](RadarNode) | ESP32-C5 | 24 GHz radar, then a Wi-Fi and Bluetooth sweep | Experimental |
 | SDR node | ESP32-S3 | Wideband radio capture | In development |
 
-## Where to start
+## How the pieces fit together
 
-1. [Choose your hardware](Choose-your-hardware) — buy a node, or pick the parts to build one.
-2. [Flash a node](Flash-a-node) — from your browser, with no tools to install.
-3. [Meshtastic radio setup](Meshtastic-radio-setup) — set the LoRa region, or the radio never transmits.
-4. [First setup](First-setup) — change the default passwords and keys before you deploy.
+You control a node in any of these ways:
+
+- **Web UI** — a web page the node serves on its own Wi-Fi access point. Full builds only.
+- **Mesh commands** — text messages sent from any Meshtastic radio on the node's channel. Full and Headless builds.
+- **USB serial** — a serial monitor at 115200 baud.
+- **Command Center** — a server that draws a whole fleet of nodes on one map and automates their scans. See the [Command Center repository](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO).
+
+One node works on its own. Several nodes on the same mesh share scans and, with GPS, triangulate a device's position.
 
 ## What it detects
 
@@ -41,4 +42,4 @@ One node works on its own. Several nodes on the same mesh share scans and, with 
 
 ## Beta and experimental features
 
-Features labeled **(Beta)** run only in the Beta firmware. Features labeled **(experimental)** may give wrong results. Both are noted on their pages.
+Features labeled **(Beta)** run only in the Beta firmware. Features labeled **(experimental)** may give wrong results.

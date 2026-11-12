@@ -19,4 +19,4 @@ Each device row shows the networks it probed for. A device that probes for a hom
 
 ## If no names appear
 
-Modern phones probe less often and strip network names when the screen is off. Wake the target device, or run the scan longer. Names that come back with a `~` were probed for but not answered by any nearby network.
+Modern phones probe less often and strip network names when the screen is off. Wake the target device, or run the scan longer.

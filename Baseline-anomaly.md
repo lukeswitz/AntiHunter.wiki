@@ -6,7 +6,7 @@ The node learns which devices are normally around, then reports devices that are
 
 ## How it works
 
-The scan has two phases. First it learns: for a set time it records every device it hears and builds a baseline of what belongs. Then it monitors: it compares what it hears now against that baseline and flags anything that does not fit. With an SD card, the baseline survives a reboot.
+The scan learns first: for a set time it records every device it hears as the baseline. It then monitors and flags anything that does not fit the baseline. With an SD card, the baseline survives a reboot.
 
 ## Start
 
@@ -33,4 +33,4 @@ To delete the learned baseline from the node's memory and from the SD card, pres
 
 ## If everything shows as new
 
-The baseline was still learning, or it was cleared. Let the learning phase finish before you press **Compare from now**. On a busy site, raise the RSSI filter so the baseline holds only the devices that are reliably present.
+The baseline was still learning, or it was cleared. Let the learning phase finish before you press **Compare from now**. On a busy site, raise the RSSI filter to keep only devices that are reliably present.

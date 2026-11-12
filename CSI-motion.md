@@ -8,7 +8,7 @@ The node alerts when something moves nearby, even through a wall. It reads the c
 
 ## How it works
 
-Wi-Fi signals bounce around a room off walls, furniture, and people. A person moving through the room changes how those signals arrive at the node. The node measures that change on the Wi-Fi frames it already hears and raises an alert when the change is large enough for long enough. It does not transmit, so it is passive.
+A person moving through a room changes how Wi-Fi signals reach the node. The node measures that change on the Wi-Fi frames it already hears and alerts when the change is large enough for long enough. It is passive and does not transmit. Each link is scored by the lag-one autocorrelation of its CSI power, the statistic from [WiDetect](https://doi.org/10.1145/3351280) (ACM IMWUT 3(3), 2019).
 
 ## Start
 
@@ -20,8 +20,8 @@ Wi-Fi signals bounce around a room off walls, furniture, and people. A person mo
 | Sensitivity | Behavior |
 |---|---|
 | **Low** (default) | Fewest false alarms. Two transmitters must agree |
-| **Medium** | One transmitter is enough |
-| **High** | One transmitter, with a lower trigger and shorter dwell. Alerts sooner, expect false alarms |
+| **Medium** | Two transmitters, or one with a very strong change (4× the trigger) |
+| **High** | Like Medium, with a lower trigger and shorter dwell. Alerts sooner, expect false alarms |
 
 Set it with `@AH01 CSI_CFG:SENSITIVITY=LOW` (or `MEDIUM`, `HIGH`, or a number). `@AH01 CSI_RECAL` returns to the default.
 
@@ -30,8 +30,8 @@ Set it with `@AH01 CSI_CFG:SENSITIVITY=LOW` (or `MEDIUM`, `HIGH`, or a number). 
 Turn on **Per-packet score to serial**, note the highest `sig` value with the room empty, and set the trigger level slightly above it. If the empty-room and walking scores overlap, move the node.
 
 > [!WARNING]
-> If you turn off **Listen only, never transmit**, the node sends Wi-Fi probe requests when traffic is low. Anyone nearby can see them.
+> If you turn off **Listen only, never transmit**, the node sends Wi-Fi probe requests when traffic is low. A C5 also sends null-data frames to stations on its access point and to tracked links. Anyone nearby can see them.
 
 ## On a C5 board
 
-A C5 separates movement from background less cleanly than an S3, and its trigger scale is different. Do not copy a trigger value between the two boards. See [DIGI C5](DIGI-C5) for how to set the trigger on a C5.
+A C5 separates movement from background less cleanly than an S3, and its trigger scale is different. Do not copy a trigger value between the two boards. See [DIGI C5](DIGI-C5).
