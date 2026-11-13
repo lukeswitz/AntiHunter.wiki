@@ -15,6 +15,20 @@ It listens for Wi-Fi Remote ID on channel 6. It reads Bluetooth 4 broadcasts. Wi
 - **Web UI:** Scan tab → **Drone RID Detection** → **Start Scan**.
 - **Over mesh:** `@ALL DRONE_START:300` listens for 300 seconds.
 
+## Choosing a scan mode
+
+The node has one 2.4 GHz radio. When it listens for Wi-Fi and Bluetooth together, the two take turns on that radio, so each gets part of the listening time.
+
+| Scan Mode | What the node listens to | Use it when |
+|---|---|---|
+| **Wi-Fi Only** | Wi-Fi channel 6, all of the time | The drones you expect send Wi-Fi Remote ID |
+| **Wi-Fi + BLE** (default) | Wi-Fi channel 6 and Bluetooth, taking turns | You don't know which kind the drones send |
+| **BLE Only** | Bluetooth, all of the time | The drones you expect send Bluetooth Remote ID |
+
+A drone scan started over mesh always uses **Wi-Fi + BLE**.
+
+**BLE long range** splits the Bluetooth time again, between ordinary Bluetooth and Bluetooth 5 long range. In a bench test, an S3 heard about 25 ordinary Bluetooth devices per scan window with it on and 31 with it off. It has no effect in **Wi-Fi Only**. Turn it on only if you expect drones that broadcast Bluetooth 5 long range. Set it with the switch at the top of the Scan tab, or with `@ALL BLE_LONGRANGE:1`.
+
 ## Reading the results
 
 Each drone shows its UAV ID, type, signal strength, altitude, speed, heading, and the operator's location when the drone broadcasts it. A drone that broadcasts no position shows `n/a` for location but still reports its ID and flight data.
@@ -24,4 +38,4 @@ Each drone shows its UAV ID, type, signal strength, altitude, speed, heading, an
 
 ## If no drones appear
 
-The node reads Wi-Fi Remote ID only on channel 6. It hears Bluetooth 5 long range only with **BLE long range** on: Scan tab switch, or `@ALL BLE_LONGRANGE:1`. A drone with Remote ID turned off, or one older than the requirement, broadcasts nothing.
+The node reads Wi-Fi Remote ID only on channel 6. It hears Bluetooth 5 long range only with **BLE long range** on. See [Choosing a scan mode](#choosing-a-scan-mode). A drone with Remote ID turned off, or one older than the requirement, broadcasts nothing.

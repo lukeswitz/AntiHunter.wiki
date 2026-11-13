@@ -1,4 +1,4 @@
-Several nodes on one encrypted channel can share a scan, show up together on the Command Center map, and locate a device by triangulation. This guide puts the nodes on one channel, gives each a unique ID, splits a scan across them, and covers running more than one Command Center.
+Several nodes on one encrypted channel can share a scan, show up together on the Command Center map, and locate a device by triangulation. This guide puts the nodes on one channel, gives each a unique ID, sends commands to all of them from one node, splits a scan across them, and covers running more than one Command Center.
 
 ## What you need
 
@@ -34,7 +34,31 @@ On a Full node, System tab → **Fleet** lists the nodes heard on the channel. *
 
 On a Full or Headless node, type `FLEET` in a USB serial monitor. The node prints one JSON line listing itself, then each node and other radio it heard on the channel in the last 15 minutes, up to 48. An entry heard in the last 2 minutes shows `"alive":true`.
 
-## 4. See every node in the Command Center
+## 4. Command the other nodes from one node
+
+A laptop plugged into one node, Full or Headless, can start, stop, and check scans on the other nodes. The node puts your command on the mesh, and the radios carry it to the node you name, or to every node with `ALL`.
+
+1. Open a USB serial monitor on the node at `115200`.
+2. Type `FLEET_SEND:<node> <command>`, with a space between the node and the command:
+
+```
+FLEET_SEND:AH02 STATUS
+FLEET_SEND:ALL DEVICE_SCAN_START:2:300
+FLEET_SEND:ALL STOP
+```
+
+3. The node replies `FLEET_SEND:200 Sent to AH02`. The other nodes' answers then appear on the same serial monitor, as in `[MESH RX] AH02: STATUS: ...`.
+
+| Part | What it is |
+|---|---|
+| `<node>` | A node ID of 2 to 5 letters or digits, or `ALL`. It cannot be this node's own ID |
+| `<command>` | One of `STATUS`, `STOP`, `DEVICE_SCAN_START:`, `SCAN_START:`, `SCHED_ADD:`, `CAMPAIGN_START:`, `CAMPAIGN_STOP`, `CAMPAIGN_STATUS`, `BLE_CLASSIFY:`, `CALIBRATE:`, or `CALIBRATE_RESET` |
+
+The node refuses every other command, including erase and settings commands, with `FLEET_SEND:400 Command not allowed`. It replies `409` when mesh is off, `413` when the line is too long for one mesh message, and `503` when the mesh is busy.
+
+On a Full node, the web UI sends through the same path: **Split across nodes**, the scheduler's node picker, campaigns on several nodes, and remote calibration. Scripts can call it at `/api/fleet/send`. See the [API reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md).
+
+## 5. See every node in the Command Center
 
 1. Plug a Meshtastic radio into the Command Center computer. Close every other program that holds the port.
 2. Config → **Serial Connection** → **Device Path** → **Select detected port**. Leave the baud at `115200` and **Send Mode** at `protobuf`.
@@ -43,7 +67,7 @@ On a Full or Headless node, type `FLEET` in a USB serial monitor. The node print
 
 One Command Center install has one local radio. Its radio must be on the same channel as the nodes.
 
-## 5. Split one scan across nodes
+## 6. Split one scan across nodes
 
 On a Full node: Scan tab → **Device Discovery** → **Split across nodes**.
 
@@ -68,7 +92,7 @@ Over the mesh, send each node its own share. This splits channels 1 to 11 across
 
 `0` is Wi-Fi only and `600` is the run time in seconds. Only one scan runs on a node at a time. A node that is busy replies `DEVICE_SCAN_ACK:BUSY`. Send `@ALL STOP` first.
 
-## 6. Locate a device with triangulation
+## 7. Locate a device with triangulation
 
 Triangulation needs three or more nodes with a GPS fix. With fewer than three GPS nodes the coordinating node sends no final fix. Use the same antenna and mount height on every node. Send the hunt to one node, which runs it with every other node:
 
@@ -79,7 +103,7 @@ Triangulation needs three or more nodes with a GPS fix. With fewer than three GP
 
 In the Command Center, open **Targets**, find the target, and click **Triangulate**. Set **Duration (seconds)** (20 to 300), **RF Environment**, and the **WiFi Power Multiplier** and **BLE Power Multiplier**, then click **Start Triangulation**. **Track** runs a coordinated tracking session of 10 to 600 seconds. See [Locate a device with three nodes](How-to-locate-a-device) and [Triangulation](Triangulation).
 
-## 7. Run more than one Command Center
+## 8. Run more than one Command Center
 
 Each Command Center install needs its own `SITE_ID`. The Command Center uses it to tell which site an event came from. The default is `default`.
 

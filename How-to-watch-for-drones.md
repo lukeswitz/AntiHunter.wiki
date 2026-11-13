@@ -12,7 +12,7 @@ See [Drone Remote ID](Drone-Remote-ID) for how the detection works. Receiving a 
 - **Web UI:** Scan tab → **Drone RID Detection** → set **Scan Mode** (**Wi-Fi Only**, **Wi-Fi + BLE**, or **BLE Only**; **Wi-Fi + BLE** is the default) → set **Duration (s)** or tick **Forever** → **Start Scan**.
 - **Over mesh:** `@AH01 DRONE_START:300` listens for 300 seconds. `0` runs until `STOP`. The mesh command listens on both radios.
 
-The node replies `DRONE_ACK:STARTED`, or `DRONE_ACK:BUSY` if another scan is running. Only one scan runs at a time, so send `@AH01 STOP` first. While the scan runs, the node stays on Wi-Fi channel 6.
+The node replies `DRONE_ACK:STARTED`, or `DRONE_ACK:BUSY` if another scan is running. Only one scan runs at a time, so send `@AH01 STOP` first. While the scan runs, the node stays on Wi-Fi channel 6. To pick a scan mode and decide on **BLE long range**, see [Choosing a scan mode](Drone-Remote-ID#choosing-a-scan-mode).
 
 ## 2. Watch from more than one node
 
