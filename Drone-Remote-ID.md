@@ -8,7 +8,7 @@ The node reads drone Remote ID broadcasts in the FAA, EASA, and French formats. 
 
 Many drones must broadcast a Remote ID message with the aircraft's ID, position, altitude, speed, heading, and the operator's location. The node listens for these messages and records each drone it hears.
 
-It listens for Wi-Fi Remote ID on channel 6. It reads Bluetooth 4 broadcasts, but not Bluetooth 5 long range.
+It listens for Wi-Fi Remote ID on channel 6. It reads Bluetooth 4 broadcasts. With **BLE long range** on, it also listens for Bluetooth 5 long range broadcasts.
 
 ## Start
 
@@ -24,4 +24,4 @@ Each drone shows its UAV ID, type, signal strength, altitude, speed, heading, an
 
 ## If no drones appear
 
-The node reads Wi-Fi Remote ID only on channel 6 and does not read Bluetooth 5 long range. A drone with Remote ID turned off, or one older than the requirement, broadcasts nothing.
+The node reads Wi-Fi Remote ID only on channel 6. It hears Bluetooth 5 long range only with **BLE long range** on: Scan tab switch, or `@ALL BLE_LONGRANGE:1`. A drone with Remote ID turned off, or one older than the requirement, broadcasts nothing.

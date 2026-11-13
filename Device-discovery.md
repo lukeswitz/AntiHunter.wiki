@@ -20,6 +20,7 @@ The node sweeps the channels you set and records every Wi-Fi access point and Bl
 | Radio | `0` Wi-Fi, `1` Bluetooth, `2` both | both |
 | Duration | Seconds, or `FOREVER` | — |
 | Capture Probes | Also collect probe requests | off |
+| BLE long range | Also hears Bluetooth 5 long range devices. Ordinary Bluetooth gets less listening time. Scan tab switch, or `@ALL BLE_LONGRANGE:1` | off |
 
 ## Split across nodes
 
