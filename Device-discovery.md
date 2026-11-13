@@ -25,6 +25,6 @@ The node sweeps the channels you set and records every Wi-Fi access point and Bl
 
 Several nodes can share one scan with **Split across nodes**, by radio or by channel, so a group covers more ground at once. Set it up on the Scan tab under Device Discovery.
 
-## If the list fills up
+## On a busy site
 
-The node holds 200 access points and 200 Bluetooth devices. On a busy site, shorten the scan or raise the signal filter with `@ALL CONFIG_RSSI:-70` so only closer devices are kept.
+The list has no fixed size. If PSRAM runs low, the node moves the devices it heard longest ago into the device database and keeps scanning. To keep only closer devices, raise the signal filter with `@ALL CONFIG_RSSI:-70`.
