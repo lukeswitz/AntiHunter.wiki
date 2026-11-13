@@ -1,4 +1,4 @@
-The node lists the Wi-Fi access points and Bluetooth devices around it. Each device shows its MAC address, name, signal strength, an estimated distance worked out from the signal strength, and its vendor. Wi-Fi devices also show their channel and encryption. Each Bluetooth device gets a label from the [classifier](Device-classifier). The node holds up to 200 of each.
+The node lists the Wi-Fi access points and Bluetooth devices around it. Each device shows its MAC address, name, signal strength, an estimated distance worked out from the signal strength, and its vendor. Wi-Fi devices also show their channel and encryption. Each Bluetooth device gets a label from the [classifier](Device-classifier).
 
 <p align="center">
   <img width="880" alt="Device discovery results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/mesh-screenshot.jpg" />

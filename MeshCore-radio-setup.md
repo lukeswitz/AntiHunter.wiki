@@ -30,7 +30,7 @@ Run `meshcore-cli -s PORT:dtr=1,rts=1 -b 115200 infos` on the node's USB port wi
 
 ## Long replies
 
-A reply longer than 150 bytes goes out in parts. A part cut in the middle of a line ends with ` +`, and the [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) joins it to the next part.
+A reply longer than the radio's text limit goes out in parts. The limit is 160 bytes minus the radio name's length and 2, which is 150 for the default name, and 127 until the radio first answers. A part cut in the middle of a line ends with ` +`, and the [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) joins it to the next part.
 
 ## If the flash tool gets no reply
 

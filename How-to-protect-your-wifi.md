@@ -65,7 +65,7 @@ The node replies `DETECT_CFG_ACK:OK`. A switch is on for `true` or `1` and off f
 
 Attack response is off until you turn it on. When Sentinel confirms an attack and has the attacker's MAC address, it can start these actions, one after another, when the radio is free:
 
-| Action (Sentinel tab → **Attack response**) | Length starts at | Range |
+| Action (Sentinel tab → **Attack response**) | Length starts at | Web UI range |
 |---|---|---|
 | **Triangulate attacker** | 60 s | 10 to 3600 s |
 | **Packet capture to SD** | 120 s | 10 to 3600 s |
