@@ -30,6 +30,7 @@ To delete the learned baseline from the node's memory and from the SD card, pres
 | Marked Absent | Seconds unseen before a device counts as gone | 120 | 30 to 600 |
 | Seen Reappear | Seconds after going missing that a return is reported | 300 | 60 to 1800 |
 | RSSI Variation | Signal change that counts as moving | 20 dB | 5 to 50 |
+| SD Device Storage | Devices kept on the SD card. New devices past it stay in memory only | 50000 | 1000 to 100000 |
 
 ## If everything shows as new
 
