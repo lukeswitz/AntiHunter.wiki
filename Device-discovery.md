@@ -28,4 +28,4 @@ Several nodes can share one scan with **Split across nodes**, by radio or by cha
 
 ## On a busy site
 
-The list has no fixed size. If PSRAM runs low, the node moves the devices it heard longest ago into the device database and keeps scanning. To keep only closer devices, raise the signal filter with `@ALL CONFIG_RSSI:-70`.
+The list has no fixed size. If PSRAM runs low, the node moves the devices it heard longest ago into the device database and keeps scanning. When the device database runs low too, its oldest devices move to `/devicedb_archive.jsonl` on the SD card instead of being dropped. To keep only closer devices, raise the signal filter with `@ALL CONFIG_RSSI:-70`.
