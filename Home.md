@@ -1,4 +1,4 @@
-AntiHunter is a perimeter defense platform built from nodes. A **node** is an ESP32 board with a Meshtastic LoRa radio, running AntiHunter firmware. You place nodes around an area. Each node watches Wi-Fi, Bluetooth, and its own vibration sensor, reports what it finds over the LoRa radio mesh, and logs everything to an SD card. A node needs no internet and runs on battery.
+AntiHunter is a perimeter defense platform linked by LoRa supporting Meshtastic and MeshCore radios. You place nodes around an area. Each node watches Wi-Fi, Bluetooth, and its own vibration sensor, reports what it finds over the LoRa radio mesh, and logs everything to an SD card. A node needs no internet and runs on battery.
 
 The Start pages, in order, take you from choosing hardware to a working node. Each feature page covers what the feature does, how to start it, its settings, and fixes.
 
