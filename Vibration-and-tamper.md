@@ -22,7 +22,7 @@ Runs one scan when the node is disturbed. Pick the scan, how long it runs, and h
 
 Add a fifth value to let the vibration scan interrupt a [scheduled scan](Scheduled-scans): `@AH01 VIBSCAN_SET:1:8:300:600:1`. The interrupted scan resumes afterward if at least 10 seconds of it were left. With `0`, a vibration that happens during any running scan does not start a new one. If you leave the fifth value out, the node keeps the stored setting. `@AH01 VIBSCAN_STATUS` reports the current settings. A packet capture that a vibration starts is an automatic capture, held to the limits on [Packet capture](Packet-capture).
 
-See [Leave a node in a vehicle](How-to-leave-a-node-in-a-vehicle) for the full walkthrough.
+See [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle) for the full exercise.
 
 ## Auto-erase on tamper
 

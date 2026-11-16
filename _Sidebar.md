@@ -49,14 +49,14 @@
 - [Campaigns](Campaigns)
 - [Secure wipe](Secure-wipe)
 
-**How-to**
-- [Leave a node in a vehicle](How-to-leave-a-node-in-a-vehicle)
-- [Locate a device with three nodes](How-to-locate-a-device)
-- [Watch a site overnight](How-to-watch-a-site-overnight)
-- [Get alerts on your phone](How-to-get-alerts-on-your-phone)
-- [Protect your Wi-Fi](How-to-protect-your-wifi)
-- [Watch for drones](How-to-watch-for-drones)
-- [Run several nodes](How-to-run-several-nodes)
+**Field exercises**
+- [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle)
+- [Locate a device](How-to-locate-a-device)
+- [Overnight watch](How-to-watch-a-site-overnight)
+- [Drone overwatch](How-to-watch-for-drones)
+- [Defend your Wi-Fi](How-to-protect-your-wifi)
+- [Multi-node perimeter](How-to-run-several-nodes)
+- [Alerts on your phone](How-to-get-alerts-on-your-phone)
 
 **Reference**
 - [Mesh commands](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md)

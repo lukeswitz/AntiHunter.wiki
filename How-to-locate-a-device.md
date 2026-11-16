@@ -1,39 +1,40 @@
-Three or more nodes with GPS can estimate where a device is. This guide runs a hunt from start to reading the position.
+**Exercise: find the device.** A device keeps showing up near your site and you do not know where it sits. Three nodes with GPS hunt it together and put it on a map.
+
+| | |
+|---|---|
+| Players | **Operator:** runs the hunt from one node. **Red cell:** hides a phone or tag they own somewhere inside the node triangle. |
+| Kit | Three or more nodes on one mesh, each with a GPS fix, spread around the area rather than in a line |
+| Time | 45 minutes |
 
 This uses [triangulation](Triangulation), which is experimental. Treat the result as an area, not a point.
 
-## What you need
+## Objectives
 
-- Three or more nodes on the same mesh, spread around the target rather than in a line.
-- A GPS fix on each node.
-- The target's MAC address, or a tracer ID (`T-xxxx`) from the [randomized MAC tracer](Randomized-MAC-tracer).
+1. Every node contributes a reading.
+2. The hunt returns a position and an error estimate.
+3. The red cell's hiding place is inside the estimated area.
 
-## 1. Confirm the nodes have GPS
+## Setup
 
-On each node, check System → Diagnostics for a GPS fix, or send `@ALL STATUS` and look for GPS in the reply. A node without a fix does not contribute a reading.
+1. **GPS.** On each node, check System → Diagnostics for a GPS fix, or send `@ALL STATUS`. A node without a fix adds no reading.
+2. **Target.** Get the device's MAC address from a scan, or a tracer ID (`T-xxxx`) from the [randomized MAC tracer](Randomized-MAC-tracer).
+3. **Environment.** Pick the number that matches the site from the [triangulation](Triangulation) table. The default is `2`, indoor.
+4. **Calibrate (optional).** Hold the target at a known distance from each node and send `@AH01 CALIBRATE:AA:BB:CC:DD:EE:FF:5` for 5 meters. After you move a node, send `@AH01 CALIBRATE_RESET`.
 
-## 2. Set the environment
+## Injects
 
-Pick the environment that matches the site and add its number after the duration. The default is `2`, indoor. See the [triangulation](Triangulation) table.
+| Time | Inject | What the nodes send | Operator decision |
+|---|---|---|---|
+| T+0 | The operator starts the hunt: `@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:120` | Each node reports its readings: `T_D: <mac> RSSI:<n> Hits=<n> Type:WiFi\|BLE` | Is every node reporting? If one is silent, check its GPS fix. |
+| T+2 min | The hunt ends. The operator sends `@AH01 TRIANGULATE_RESULTS` | `T_F: ... GPS=<lat>,<lon> CONF=<pct> UNC=<m>`, then `T_C: MAC=<mac> Nodes=<n> ... URL=<link>` | Is the error (`UNC`, in meters) small enough to walk to? |
+| T+5 min | The red cell moves the device to the far side of the area. | Run the hunt again. | Did the estimate follow the device? |
 
-## 3. Start the hunt
+The node sends one command to every other node on the mesh, so you start the hunt on one node only. A longer hunt gathers more readings from a device that transmits rarely.
 
-Send the hunt to one node, which runs it with every other node on the mesh:
+## Debrief
 
-```
-@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:120
-```
+- How far was the estimate from the real hiding place?
+- If the error was large, the readings disagreed. Add nodes, spread them out, use the same antenna and mount height on each, or calibrate them.
+- Did the node layout leave a blind side?
 
-This hunts the target for 120 seconds. A longer hunt gathers more readings from a target that transmits rarely.
-
-## 4. Read the position
-
-```
-@AH01 TRIANGULATE_RESULTS
-```
-
-The node returns the coordinates, the estimated error in meters, and a map link. A large error means the readings disagreed; add nodes, spread them out, or calibrate them.
-
-## Better accuracy
-
-Calibrate each node at a known distance before the hunt: `@AH01 CALIBRATE:AA:BB:CC:DD:EE:FF:5` for 5 meters. Send `@AH01 CALIBRATE_RESET` after you move a node. See [Triangulation](Triangulation).
+See [Triangulation](Triangulation) for every setting and the environment table.

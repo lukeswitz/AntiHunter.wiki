@@ -1,6 +1,6 @@
-AntiHunter is a perimeter defense platform linked by LoRa supporting Meshtastic and MeshCore radios. You place nodes around an area. Each node watches Wi-Fi, Bluetooth, and its own vibration sensor, reports what it finds over the LoRa radio mesh, and logs everything to an SD card. A node needs no internet and runs on battery.
+**Hunt the hunters.** AntiHunter is a digital and physical tripwire. Its nodes show you every wireless device around them and flag the ones that do not belong. You place nodes around an area. Each node watches Wi-Fi, Bluetooth, and its own vibration sensor, reports what it finds over its LoRa radio to your other nodes and your phone, and logs everything to an SD card. A node needs no internet and runs on battery.
 
-The Start pages, in order, take you from choosing hardware to a working node. Each feature page covers what the feature does, how to start it, its settings, and fixes.
+The Start pages, in order, take you from choosing hardware to a working node. Each feature page covers what the feature does, how to start it, its settings, and fixes. The field exercises in the sidebar walk a team through real scenarios, inject by inject.
 
 ## Where to start
 

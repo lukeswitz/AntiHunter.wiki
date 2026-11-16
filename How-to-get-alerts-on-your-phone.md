@@ -16,7 +16,7 @@ Open Alerts → **Remote alerts** → **Alert sources**. Each row has a **Notify
 | **Deauth / disassoc** (Attacks) | An `ATTACK: DEAUTH` or `ATTACK: DISASSOC` line from a deauth scan | Notify |
 | **Tamper**, **Vibration**, **Erase**, **Mesh guard** (Node security) | The node reports tamper, movement, an erase, or an attack on your own mesh channel. Vibration, tamper, erase and mesh guard notify at ALERT level only | Notify |
 | **Target detected** (Detections) | Any target scan hit | Off |
-| **Drone** (Detections) | A new drone, a drone lost, or a Remote ID relay line. See [Watch for drones](How-to-watch-for-drones) | Off |
+| **Drone** (Detections) | A new drone, a drone lost, or a Remote ID relay line. See [Drone overwatch](How-to-watch-for-drones) | Off |
 | **Baseline anomaly** (Detections) | A new, returning, or changed device from a baseline scan | Off |
 | **CSI motion** (Detections) | A `CSI_` detection at ALERT level | Off |
 | **Node status** (Node security) | Heartbeat, startup, GPS, time-sync, battery-saver, setup, and scan-done lines | Off |

@@ -1,12 +1,20 @@
-Sentinel watches the Wi-Fi around a node for attacks and reports them to the mesh. This guide starts Sentinel, trims the false alarms your own gear causes, turns on the follow-up actions a confirmed attack can start, and sends the alert to your phone.
+**Exercise: defend your Wi-Fi.** Someone is working on your network from the parking lot. [Sentinel](Sentinel) spots the attack, names the tool if it knows it, records the attacker, and tells your phone.
+
+| | |
+|---|---|
+| Players | **Operator:** runs Sentinel and makes the calls. **Facilitator:** reads the injects aloud. Attack injects are tabletop only. |
+| Kit | A node with its radio on your mesh channel ([Meshtastic radio setup](Meshtastic-radio-setup)). An SD card for captures. Three or more nodes with GPS to locate the attacker ([Multi-node perimeter](How-to-run-several-nodes)) |
+| Time | 60 minutes |
 
 Use it only on networks you own or have permission to monitor. See the [legal disclaimer](https://github.com/lukeswitz/AntiHunter/blob/main/README.md#legal-disclaimer).
 
-## What you need
+## Objectives
 
-- A node with its radio on your mesh channel. See [Meshtastic radio setup](Meshtastic-radio-setup).
-- For follow-up captures: an SD card in the node.
-- For attacker location: three or more nodes with a GPS fix. See [Run several nodes](How-to-run-several-nodes).
+1. Sentinel runs with no false alarms from your own gear.
+2. A confirmed attack starts a capture and a hunt for the attacker on its own.
+3. The alert reaches the operator's phone.
+
+Steps 1 to 6 set this up. The injects and debrief follow.
 
 ## 1. Start Sentinel
 
@@ -88,7 +96,25 @@ The first line runs a 300-second capture and a device discovery after each confi
 
 Sentinel sends each detection to the mesh as a line such as `AH01: DEAUTH_FLOOD:<src>:<count>:<rssi>`. Any Meshtastic app on your channel shows it. Through the Command Center, **Wi-Fi attacks** and **Deauth / disassoc** notify by default. Four detection types never notify: `RECON`, `KARMA_CAND`, `BEACON_FLOOD`, and `PROBE_FLOOD_BEHAVE`. Set up the channels in [Get alerts on your phone](How-to-get-alerts-on-your-phone).
 
-## If Sentinel stays quiet
+## Injects
+
+| Time | Inject | What the node sends | Operator decision |
+|---|---|---|---|
+| T+0 | Live: a teammate powers on a Meshtastic radio that you have not marked as known. | `AH01: RADIO_DETECTED:Meshtastic:<mac>:<rssi>:<name>` | Yours, a neighbor's, or someone listening to your mesh? Mark yours with `RADIO_KNOWN_ADD`. |
+| T+10 min | Tabletop: clients drop off the network, one after another. | `AH01: DEAUTH_FLOOD:<src>:<count>:<rssi>` | Attack response starts a capture. Do you also start a hunt? |
+| T+12 min | Tabletop: the same source turns out to be a known attack tool. | `AH01: DEAUTH_FORGE:<src>:<tool>:<rssi>`, where `<tool>` is a name such as `MARAUDER` or `MDK4` | What does the tool tell you about the person using it? |
+| T+15 min | Tabletop: a second access point appears with your network name. | `AH01: EVILTWIN:<bssid>:SELF_CLONE:<rssi>:<ssid>` | Warn your users not to join it. Where is it? |
+| T+20 min | Tabletop: a handshake capture is seen against your access point. | `AH01: HSHK:<bssid>:<sta>:<msg>:<replay>:<rssi>` | Is it time to change the Wi-Fi password? |
+
+The [Sentinel](Sentinel) page lists every alert label.
+
+## Debrief
+
+- Which alerts came from your own gear? Add them to the known radios or the allow list (step 4).
+- Did attack response start the capture and the hunt? Check the **Incidents** tab.
+- How long did the alert take to reach the operator's phone?
+
+If Sentinel stays quiet:
 
 - If `SENTINEL_STATUS` shows `en=0`, send `SENTINEL_ON`.
 - If the attack type you expect never appears, check that its group is on in the **Detectors** tab. Attack response runs only for a confirmed attack, so also check the **Incidents** tab.

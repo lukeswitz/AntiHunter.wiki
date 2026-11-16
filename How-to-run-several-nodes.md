@@ -1,10 +1,18 @@
-Several nodes on one encrypted channel can share a scan, show up together on the Command Center map, and locate a device by triangulation. This guide puts the nodes on one channel, gives each a unique ID, sends commands to all of them from one node, splits a scan across them, and covers running more than one Command Center.
+**Exercise: multi-node perimeter.** One node sees a corner. Several nodes on one encrypted channel cover the whole site, split the scanning between them, and show up together on one map.
 
-## What you need
+| | |
+|---|---|
+| Players | **Operator:** commands the fleet from one node or the Command Center. **Red cell:** walks the perimeter carrying a Bluetooth tag they own. |
+| Kit | Two or more flashed nodes with the LoRa region set ([Meshtastic radio setup](Meshtastic-radio-setup)). Three or more with GPS to locate a device. For the map, the [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) with a Meshtastic radio on its USB port |
+| Time | 90 minutes |
 
-- Two or more flashed nodes with the LoRa region set. See [Meshtastic radio setup](Meshtastic-radio-setup).
-- For triangulation: three or more nodes, each with a GPS fix.
-- For the map: the [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) with a Meshtastic radio on its USB port.
+## Objectives
+
+1. Every node answers on a private channel under its own ID.
+2. One scan is split across the nodes.
+3. The red cell's tag is located from the nodes' combined readings.
+
+Steps 1 to 8 set this up. The injects and debrief follow.
 
 ## 1. Put every node on one encrypted channel
 
@@ -101,7 +109,7 @@ Triangulation needs three or more nodes with a GPS fix. With fewer than three GP
 @AH01 TRIANGULATE_RESULTS
 ```
 
-In the Command Center, open **Targets**, find the target, and click **Triangulate**. Set **Duration (seconds)** (20 to 300), **RF Environment**, and the **WiFi Power Multiplier** and **BLE Power Multiplier**, then click **Start Triangulation**. **Track** runs a coordinated tracking session of 10 to 600 seconds. See [Locate a device with three nodes](How-to-locate-a-device) and [Triangulation](Triangulation).
+In the Command Center, open **Targets**, find the target, and click **Triangulate**. Set **Duration (seconds)** (20 to 300), **RF Environment**, and the **WiFi Power Multiplier** and **BLE Power Multiplier**, then click **Start Triangulation**. **Track** runs a coordinated tracking session of 10 to 600 seconds. See [Locate a device](How-to-locate-a-device) and [Triangulation](Triangulation).
 
 ## 8. Run more than one Command Center
 
@@ -113,7 +121,23 @@ Each Command Center install needs its own `SITE_ID`. The Command Center uses it 
 
 The [Command Center README](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO/blob/feat/meshcore/README.md) covers the broker settings under "MQTT Configuration Cheat Sheet".
 
-## If a node is missing
+## Injects
+
+| Time | Inject | What the nodes send | Operator decision |
+|---|---|---|---|
+| T+0 | The operator sends `@ALL STATUS`. | One `STATUS` reply per node, each under its own ID | Is any node missing or sharing an ID? |
+| T+5 min | The operator splits a device scan across the nodes. | Each node scans its share. Device discovery ends with `SCAN_DONE: W=<n> B=<n> U=<n> ...` | Did every share of the channels get covered? |
+| T+20 min | The red cell stops near one edge of the site with a Bluetooth tag they own. | The tag appears in that node's Bluetooth results | Which node heard it first, and how strongly? |
+| T+25 min | The operator hunts the tag: `@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60` | `T_D` readings from each node, then `T_C` with a map link | Does the map put the tag where the red cell stands? |
+| Tabletop | One node goes silent mid-exercise. | No reply to `@ALL STATUS` from that node | Lost power, lost radio, or taken? Who goes to check? |
+
+## Debrief
+
+- Could anyone outside your channel read the exercise traffic? If the nodes were on the public default channel, yes.
+- Did a busy node refuse a command with `BUSY`? Send `@ALL STOP` before a new scan.
+- Where were the blind spots between nodes?
+
+If a node is missing:
 
 - If it does not answer `@ALL STATUS`, check that its radio has a LoRa region and carries the same channel and key as the others.
 - If two nodes both answer `@AH01`, they share an ID. Change one over USB serial or from its web UI.

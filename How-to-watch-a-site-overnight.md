@@ -1,48 +1,53 @@
-This guide leaves a node watching a fixed location, logging who comes and goes and alerting on attacks, until you come back.
+**Exercise: overnight watch.** A site sits empty after hours. The node learns who belongs there by day, then reports every newcomer, every return, and every attack until morning.
 
-## What you need
+| | |
+|---|---|
+| Players | **Operator:** sets up the node and reads the morning report. **Red cell:** walks onto the site after dark carrying a phone or Bluetooth tag they own. |
+| Kit | One node with an SD card, a regulated 5 V supply or a battery pack sized for the night, and a spot with a view of the area |
+| Time | One night, plus 30 minutes to debrief |
 
-- A node with an SD card and a regulated 5 V supply, or a battery pack sized for the night.
-- A place to put it with a view of the area.
+## Objectives
 
-## 1. Learn the baseline
+1. The node learns the site's normal devices while the site is in its daytime state.
+2. The red cell's phone is reported as new overnight.
+3. In the morning, the operator can list who came and went.
 
-Start a [baseline anomaly](Baseline-anomaly) scan so the node learns which devices belong before people leave for the day. Let the learning phase finish while the site is at its normal state.
+## Setup
 
-```
-@ALL BASELINE_START:0:FOREVER
-```
+1. **Learn the baseline.** Start a [baseline anomaly](Baseline-anomaly) scan before people leave for the day, so learning ends while the site is normal:
 
-This learns for the length of the **Baseline** setting, then monitors until you stop it. A plain `BASELINE_START:600` monitors for only 600 seconds after learning. The node then reports devices that are new, gone, or moving.
+   ```
+   @ALL BASELINE_START:0:FOREVER
+   ```
 
-## 2. Turn on Sentinel
+   The node learns for the length of the **Baseline** setting, then monitors until you stop it. A plain `BASELINE_START:600` monitors for only 600 seconds after learning.
+2. **Turn on Sentinel.** `@ALL SENTINEL_ON` starts [Sentinel](Sentinel), which reports Wi-Fi attacks in the background while the baseline runs. Mark your own Meshtastic radios as known first, so they raise no alerts.
+3. **Movement.** If someone could reach the node, turn on the [movement alert](Vibration-and-tamper) and a scan on a bump:
 
-Start [Sentinel](Sentinel) so the node reports Wi-Fi attacks in the background while the baseline runs.
+   ```
+   @AH01 VIBRATION_ON
+   @AH01 VIBSCAN_SET:1:1:300:600
+   ```
+4. **Power.** On battery, Battery Saver stops scanning between heartbeats. Leave it off for a continuous watch.
 
-```
-@ALL SENTINEL_ON
-```
+## Injects
 
-Mark your own Meshtastic radios known so they do not raise alerts. See [Sentinel](Sentinel).
+| Time | Inject | What the node sends | Operator decision |
+|---|---|---|---|
+| 18:00 | Learning ends and monitoring starts. | Nothing until something changes | Did learning finish before the site emptied? |
+| 23:00 | The red cell walks up to the node. | `AH01: ANOMALY-NEW: <WiFi\|BLE> <mac> RSSI:<n>` | Is this a known late worker, or a stranger? |
+| 23:10 | The red cell walks away for 3 minutes, then comes back. | `ANOMALY-RETURN: ... RSSI:<n>dBm` | A return visit is a pattern. Add the MAC to your watchlist? |
+| 23:30 | The red cell paces toward and away from the node, again and again. | After the third large swing in signal: `ANOMALY-RSSI: ... Old:<n>dBm New:<n>dBm Delta:<n>dBm` | Is the device circling something you care about? |
+| 02:00 | Tabletop only: someone attacks the site's Wi-Fi. | A Sentinel line, such as `AH01: DEAUTH_FLOOD:<src>:<count>:<rssi>` | Who do you call, and what do you capture? |
 
-## 3. Record on movement
+With the default settings, the node ignores signals weaker than -60 dBm, so the red cell must come close. A device counts as gone after 2 minutes of silence, and counts as a return if it comes back within the next 5 minutes. A swing is a change of 20 dB or more. Change these under the [baseline anomaly](Baseline-anomaly) settings.
 
-If the node can be disturbed, turn on the [vibration alert](Vibration-and-tamper) so it tells you the moment it is moved, and set a scan to run on a bump.
+## Debrief
 
-```
-@AH01 VIBRATION_ON
-@AH01 VIBSCAN_SET:1:1:300:600
-```
+Pull the results from the [Data tab](Web-UI-tour), or send `@AH01 SUMMARY`. The baseline shows who appeared overnight, and the incident log shows any attacks.
 
-## 4. Save power if on battery
+- Was the red cell's phone reported? If not, was learning still running when they arrived?
+- Which alerts were your own devices? Add them to the allow list (Scan tab → **Target Scan** → **Allow list**).
+- Would a second node have covered a blind side?
 
-If the node runs on battery and you only need periodic checks, Battery Saver stops scanning between heartbeats. Leave it off if you need continuous watching.
-
-## 5. Read it in the morning
-
-Pull the results from the [Data tab](Web-UI-tour), or send `@AH01 SUMMARY`. The baseline shows who appeared overnight; the incident log shows any attacks.
-
-## Notes
-
-- A baseline survives a reboot with an SD card, so a brief power blip does not lose it.
-- To wipe the node if it is taken, turn on auto-erase on tamper. See [Secure wipe](Secure-wipe).
+A baseline survives a reboot when the node has an SD card, so a short power cut does not lose it. To erase the node if it is taken, turn on auto-erase on tamper. See [Secure wipe](Secure-wipe).
