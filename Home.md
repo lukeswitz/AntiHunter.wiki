@@ -69,6 +69,28 @@ One node works on its own. Several nodes on the same mesh share scans and, with 
 | [Campaigns](Campaigns) | Tags every log line with a campaign name between a start and a stop. |
 | [Secure wipe](Secure-wipe) | Erases the node's data on command, or on its own if someone tampers with it. |
 
+## Field exercises
+
+Tabletop scenarios for a team, each with injects and a debrief.
+
+- [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle)
+- [Locate a device](How-to-locate-a-device)
+- [Overnight watch](How-to-watch-a-site-overnight)
+- [Drone overwatch](How-to-watch-for-drones)
+- [Defend your Wi-Fi](How-to-protect-your-wifi)
+- [Multi-node perimeter](How-to-run-several-nodes)
+- [Alerts on your phone](How-to-get-alerts-on-your-phone)
+
+## Reference
+
+- [Mesh commands](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md)
+- [HTTP API](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md)
+- [Settings](Settings)
+- [Troubleshooting](Troubleshooting)
+- [Build from source](Build-from-source)
+- [Operator's Guide (PDF)](https://github.com/lukeswitz/AntiHunter/blob/main/docs/AntiHunter-Operators-Guide.pdf)
+- [Assembly Manual (PDF)](https://github.com/lukeswitz/AntiHunter/blob/main/hw/Prototype_STL_Files/Antihunter-DIGINODE-AssemblyManual.pdf)
+
 ## Beta and experimental features
 
 Features labeled **(Beta)** run only in the Beta firmware. Features labeled **(experimental)** may give wrong results.
