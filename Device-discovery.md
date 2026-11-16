@@ -29,3 +29,11 @@ Several nodes can share one scan with **Split across nodes**, by radio or by cha
 ## On a busy site
 
 The list has no fixed size. If PSRAM runs low, the node moves the devices it heard longest ago into the device database and keeps scanning. The device database keeps every device on the SD card in `/devicedb.bin`. To keep only closer devices, raise the signal filter with `@ALL CONFIG_RSSI:-70`.
+
+## Where devices are kept
+
+While a scan runs, the node keeps the devices it hears in memory. When the scan ends, it saves every device to the SD card and frees that memory. A device the node has seen before picks up where it left off, so its counts keep growing from scan to scan.
+
+The SD card holds the full record, and an 8 GB card has room for about 40 million devices. The probe list and the baseline save their devices the same way. On very large sites the device total is close but not exact.
+
+Without an SD card, or with a full one, the node can't save devices. It counts what it couldn't save and shows a warning.
