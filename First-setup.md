@@ -12,7 +12,7 @@ Every unit comes with the same published defaults. Change them before you deploy
 ## Lock down the defaults
 
 - **Access point name and password:** System → Settings → **Access point**.
-- **Web login:** the web UI asks for a login with the user name `admin`. The password is the access point password until you set a web password under **Access point** → **Web login**, from 8 to 63 characters with no `:`. **Require login** turns the login on or off. Changing either needs the current web password. You cannot change them over the mesh. Only a Full node has a web UI.
+- **Web login:** the web UI login is off by default. When on, it asks for the user name `admin`. The password is the access point password until you set a web password under **Access point** → **Web login**, from 8 to 63 characters with no `:`. **Require login** turns the login on or off. Changing either needs the current web password. You cannot change them over the mesh. Only a Full node has a web UI.
 - **Node ID:** set it in the web UI, or with `@ALL CONFIG_NODEID:AH02`. Node IDs are 2 to 5 letters or digits.
 - **Mesh channel:** make your own encrypted channel primary and turn off the public one. See [Meshtastic radio setup](Meshtastic-radio-setup).
 - **Erase key:** write down the key the flasher showed, and change it under System → Settings → **Danger zone**. See [Secure wipe](Secure-wipe).
