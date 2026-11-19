@@ -40,7 +40,7 @@ Send `@ALL STATUS`. Each node replies with its own ID, as in `AH01: STATUS: Mode
 
 On a Full node, System tab → **Fleet** lists the nodes heard on the channel. **Ping Nodes** sends `@ALL STATUS` for you.
 
-On a Full or Headless node, type `FLEET` in a USB serial monitor. The node prints one JSON line listing itself, then each node and other radio it heard on the channel in the last 15 minutes, up to 48. An entry heard in the last 2 minutes shows `"alive":true`.
+On a Full or Headless node, type `FLEET` in a USB serial monitor. The node prints one JSON line listing itself, then each node it has heard on the channel and each other radio heard in the last 15 minutes, up to 48. Nodes stay listed after they go quiet and after a reboot. An entry heard in the last 2 minutes shows `"alive":true`.
 
 ## 4. Command the other nodes from one node
 
@@ -137,6 +137,7 @@ The [Command Center README](https://github.com/TheRealSirHaXalot/AntiHunter-Comm
 |---|---|---|---|
 | T+0 | The operator sends `@ALL STATUS`. | One `STATUS` reply per node, each under its own ID | Is any node missing or sharing an ID? |
 | T+5 min | The operator sends a Fleet plan: a device scan on each node at its corner. | Each node answers `SCHED_ACK:OK`, then scans at the planned time. Device discovery ends with `SCAN_DONE: W=<n> B=<n> U=<n> ...` | Did every row show **On ...'s schedule**? |
+| T+10 min | The operator plans a scan on the node farthest away, out of the operator's radio range. | A nearer node passes the row on as `FLEET_CMD`. The far node answers `SCHED_ACK:OK`, and the nearer node passes the answer back | Did the far node's row show **On ...'s schedule**? Which node passed it on? |
 | T+20 min | The red cell stops near one edge of the site with a Bluetooth tag they own. | The tag appears in that node's Bluetooth results | Which node heard it first, and how strongly? |
 | T+25 min | The operator hunts the tag: `@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60` | `T_D` readings from each node, then `T_C` with a map link | Does the map put the tag where the red cell stands? |
 | Tabletop | One node goes silent mid-exercise. | No reply to `@ALL STATUS` from that node | Lost power, lost radio, or taken? Who goes to check? |

@@ -17,7 +17,7 @@ The web UI is the page the Full build serves on the node's own Wi-Fi access poin
 | Section | What it holds |
 |---|---|
 | **Diagnostics** | Uptime, memory, SD, GPS, clock, and sensors. Under **Hardware**, **Set RTC from this browser's clock** sets the node's clock from the device you browse with |
-| **Fleet** | Nodes and mesh radios heard on the mesh |
+| **Fleet** | Nodes and mesh radios heard on the mesh, with **Status**, **Stop** and **Schedules** for each node |
 | Settings → **Scanning** | Signal filter, RF environment, scan profile, channels, Wi-Fi band (C5) |
 | Settings → **Node & mesh** | Node ID, mesh, heartbeat, repeat filter |
 | Settings → **Access point** | Network name, password, web login |
