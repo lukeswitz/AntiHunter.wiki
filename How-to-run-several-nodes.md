@@ -66,9 +66,9 @@ The node refuses every other command, including erase and settings commands, wit
 
 On a Full node, the web UI sends through the same path: **Fleet plan**, the scheduler's node picker, the **Status**, **Stop** and **Schedules** buttons on each node in **Fleet**, campaigns on several nodes, and remote calibration. Scripts can call it at `/api/fleet/send`. See the [API reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md).
 
-**Nodes out of range.** Every node keeps the commands it hears for other nodes. If the node a command is for doesn't answer within about 10 seconds, a node that heard the command sends it on, up to 3 hops. The answer comes back the same way. A node runs each command once, however many copies reach it. This works the same with Meshtastic and MeshCore radios.
+**Nodes out of range.** Every node keeps the commands it hears for other nodes. If the node a command is for doesn't answer within 8 to 16 seconds, a node that heard the command sends it on, up to 3 hops. The answer comes back the same way. A node runs each command once, however many copies reach it. This works the same with Meshtastic and MeshCore radios.
 
-**Nodes that missed a command.** A node that restarts, or is heard again after 10 minutes of silence, gets the `@ALL` and own commands it missed while they still apply. A scan is resent with the time it has left. A node that hears two others answer a command it never got asks one of them for it.
+**Nodes that missed a command.** A node that is on but hears two others answer a command it never got asks one of them for it, and runs it. A scan comes with the time it has left. A node that was off does not get commands it missed while off.
 
 ## 5. See every node in the Command Center
 
