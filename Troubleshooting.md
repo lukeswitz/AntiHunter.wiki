@@ -8,7 +8,7 @@ If the page says `Forbidden`, open it by the node's IP address, such as `http://
 
 ## The node does not answer over the mesh
 
-Check the radio settings on [Meshtastic radio setup](Meshtastic-radio-setup): the LoRa region, the Serial module in TEXTMSG mode at 115200 baud, the RX/TX pins, and the channel. Start each command with the node ID or `@ALL`, as in `@AH01 STATUS`. The node ignores a line that does not start that way, and it ignores a misspelled command without a reply.
+Check the radio settings on [Meshtastic radio setup](Meshtastic-radio-setup): the LoRa region, the Serial module in TEXTMSG mode at 115200 baud, the RX/TX pins, and the channel. Start each command with the node ID or `@ALL`, as in `@AH01 STATUS`. The node ignores a line that does not start that way, and it ignores a misspelled command without a reply. Be sure to check the frequency slot is the same, this can be an issue on Meshtastic radios. 
 
 ## The web flasher does not see the node
 
