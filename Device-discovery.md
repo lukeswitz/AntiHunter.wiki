@@ -22,9 +22,9 @@ The node sweeps the channels you set and records every Wi-Fi access point and Bl
 | Capture Probes | Also collect probe requests | off |
 | BLE long range | Also hears Bluetooth 5 long range devices. Ordinary Bluetooth gets less listening time. Scan tab switch, or `@ALL BLE_LONGRANGE:1` | off |
 
-## Split across nodes
+## Fleet plan
 
-Several nodes can share one scan with **Split across nodes**, by radio or by channel, so a group covers more ground at once. Set it up on the Scan tab under Device Discovery.
+**Fleet plan** sets what each node scans and when, one row per node. Each row goes onto that node's schedule. Set it up on the Scan tab under **Schedule** → **Fleet plan**. See [How to run several nodes](How-to-run-several-nodes#6-plan-what-each-node-scans).
 
 ## On a busy site
 

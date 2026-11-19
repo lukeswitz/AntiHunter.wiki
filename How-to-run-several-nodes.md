@@ -1,4 +1,4 @@
-**Exercise: multi-node perimeter.** One node sees a corner. Several nodes on one encrypted channel cover the whole site, split the scanning between them, and show up together on one map.
+**Exercise: multi-node perimeter.** One node sees a corner. Several nodes on one encrypted channel cover the whole site, each run the scans you plan for them, and show up together on one map.
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@
 ## Objectives
 
 1. Every node answers on a private channel under its own ID.
-2. One scan is split across the nodes.
+2. Each node runs its own planned scan.
 3. The red cell's tag is located from the nodes' combined readings.
 
 Steps 1 to 8 set this up. The injects and debrief follow.
@@ -60,11 +60,15 @@ FLEET_SEND:ALL STOP
 | Part | What it is |
 |---|---|
 | `<node>` | A node ID of 2 to 5 letters or digits, or `ALL`. It cannot be this node's own ID |
-| `<command>` | One of `STATUS`, `STOP`, `DEVICE_SCAN_START:`, `SCAN_START:`, `SCHED_ADD:`, `CAMPAIGN_START:`, `CAMPAIGN_STOP`, `CAMPAIGN_STATUS`, `BLE_CLASSIFY:`, `CALIBRATE:`, or `CALIBRATE_RESET` |
+| `<command>` | One of `STATUS`, `STOP`, `DEVICE_SCAN_START:`, `SCAN_START:`, `SCHED_ADD:`, `SCHED_LIST`, `SCHED_DEL:`, `CAMPAIGN_START:`, `CAMPAIGN_STOP`, `CAMPAIGN_STATUS`, `BLE_CLASSIFY:`, `CALIBRATE:`, or `CALIBRATE_RESET` |
 
 The node refuses every other command, including erase and settings commands, with `FLEET_SEND:400 Command not allowed`. It replies `409` when mesh is off, `413` when the line is too long for one mesh message, and `503` when the mesh is busy.
 
-On a Full node, the web UI sends through the same path: **Split across nodes**, the scheduler's node picker, campaigns on several nodes, and remote calibration. Scripts can call it at `/api/fleet/send`. See the [API reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md).
+On a Full node, the web UI sends through the same path: **Fleet plan**, the scheduler's node picker, the **Status**, **Stop** and **Schedules** buttons on each node in **Fleet**, campaigns on several nodes, and remote calibration. Scripts can call it at `/api/fleet/send`. See the [API reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md).
+
+**Nodes out of range.** Every node keeps the commands it hears for other nodes. If the node a command is for doesn't answer within about 10 seconds, a node that heard the command sends it on, up to 3 hops. The answer comes back the same way. A node runs each command once, however many copies reach it. This works the same with Meshtastic and MeshCore radios.
+
+**Nodes that missed a command.** A node that restarts, or is heard again after 10 minutes of silence, gets the `@ALL` and own commands it missed while they still apply. A scan is resent with the time it has left. A node that hears two others answer a command it never got asks one of them for it.
 
 ## 5. See every node in the Command Center
 
@@ -75,30 +79,36 @@ On a Full node, the web UI sends through the same path: **Split across nodes**, 
 
 One Command Center install has one local radio. Its radio must be on the same channel as the nodes.
 
-## 6. Split one scan across nodes
+## 6. Plan what each node scans
 
-On a Full node: Scan tab → **Device Discovery** → **Split across nodes**.
+On a Full node: Scan tab → **Schedule** → **Fleet plan**. Each row puts one scan on one node's schedule.
 
-1. Click **Ping Nodes** on the System tab → **Fleet** first, so the list holds the nodes that are up.
-2. Check the nodes to use. **This node** is in the list. Check at least two.
-3. Set **Split by**:
+1. Click **Ping Nodes** on the System tab → **Fleet** first. The node list holds every node heard so far, with the ones heard recently first.
+2. Set each row:
 
-| Choice | What each node does |
+| Field | What it sets |
 |---|---|
-| **Radio** | Nodes take turns: the first scans Wi-Fi, the second Bluetooth, the third Wi-Fi, and so on. |
-| **Channel** | Each node scans its own share of the channel list. The list is **Wi-Fi channels** under System tab → **Settings** → **Scanning** (`1..11` by default). The scan needs at least as many channels as nodes. |
+| **Node** | The node that runs the scan. **This node** is first |
+| **Scan** | **Device discovery**, **Target scan**, or **Drone RID** |
+| **Radio** | Wi-Fi, Bluetooth, or both. Not shown for Drone RID |
+| **Wi-Fi channels** | Device discovery only. For example `1,6,11`, for this scan only. Blank uses the node's own setting |
+| **Start (node time)** | First start, in that node's local time |
+| **Duration (min)** | 1 to 1440 |
+| **Repeat** | Once, hourly, every 6 or 12 hours, daily, or weekly |
 
-4. Set **Duration (min)**, 1 to 1440, then click **Start split scan**.
+3. Click **Add row** for the next node or scan, then **Send plan**.
+4. Each row shows **On AH02's schedule** when the node answers, or why it refused.
 
-Over the mesh, send each node its own share. This splits channels 1 to 11 across three nodes for 10 minutes:
+To see or delete another node's schedule, pick it under **Schedules on another node** and click **Show**. A node out of range gets its row through the nodes in between.
+
+Over the mesh, send each node its own `SCHED_ADD`. This runs a daily 10-minute Wi-Fi device scan on AH02 and Drone RID on AH03:
 
 ```
-@AH01 DEVICE_SCAN_START:0:600:CH1,2,3,4
-@AH02 DEVICE_SCAN_START:0:600:CH5,6,7,8
-@AH03 DEVICE_SCAN_START:0:600:CH9,10,11
+@AH02 SCHED_ADD:2026-10-07T21:00|86400|/sniffer|detection=device-scan&deviceScanMode=0&secs=600
+@AH03 SCHED_ADD:2026-10-07T21:00|86400|/drone|secs=600
 ```
 
-`0` is Wi-Fi only and `600` is the run time in seconds. Only one scan runs on a node at a time. A node that is busy replies `DEVICE_SCAN_ACK:BUSY`. Send `@ALL STOP` first.
+See [Scheduled scans](Scheduled-scans) for every field. The same `SCHED_ADD` sent twice adds one entry.
 
 ## 7. Locate a device with triangulation
 
@@ -126,7 +136,7 @@ The [Command Center README](https://github.com/TheRealSirHaXalot/AntiHunter-Comm
 | Time | Inject | What the nodes send | Operator decision |
 |---|---|---|---|
 | T+0 | The operator sends `@ALL STATUS`. | One `STATUS` reply per node, each under its own ID | Is any node missing or sharing an ID? |
-| T+5 min | The operator splits a device scan across the nodes. | Each node scans its share. Device discovery ends with `SCAN_DONE: W=<n> B=<n> U=<n> ...` | Did every share of the channels get covered? |
+| T+5 min | The operator sends a Fleet plan: a device scan on each node at its corner. | Each node answers `SCHED_ACK:OK`, then scans at the planned time. Device discovery ends with `SCAN_DONE: W=<n> B=<n> U=<n> ...` | Did every row show **On ...'s schedule**? |
 | T+20 min | The red cell stops near one edge of the site with a Bluetooth tag they own. | The tag appears in that node's Bluetooth results | Which node heard it first, and how strongly? |
 | T+25 min | The operator hunts the tag: `@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60` | `T_D` readings from each node, then `T_C` with a map link | Does the map put the tag where the red cell stands? |
 | Tabletop | One node goes silent mid-exercise. | No reply to `@ALL STATUS` from that node | Lost power, lost radio, or taken? Who goes to check? |
@@ -141,5 +151,5 @@ If a node is missing:
 
 - If it does not answer `@ALL STATUS`, check that its radio has a LoRa region and carries the same channel and key as the others.
 - If two nodes both answer `@AH01`, they share an ID. Change one over USB serial or from its web UI.
-- If **Split across nodes** lists no other node, click **Ping Nodes**.
-- If it says "More nodes than channels", check fewer nodes or widen **Wi-Fi channels**.
+- If **Fleet plan** lists no other node, click **Ping Nodes**.
+- If a row says **No answer from AH02 yet**, no answer came within 3 minutes. Check its schedule later with **Show**.
