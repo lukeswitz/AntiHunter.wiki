@@ -19,6 +19,8 @@ chmod +x flashAntihunter.sh
 ./flashAntihunter.sh        # -e erases first, -c sets device parameters, -l lists firmware
 ```
 
+The script first shows the [legal disclaimer](https://github.com/lukeswitz/AntiHunter/blob/main/docs/legal-disclaimer.md) and flashes only after you type `yes`.
+
 To build and flash from source, see [Build from source](Build-from-source).
 
 The flash script and `pio run -t upload` also wait up to 90 seconds after flashing for the node to report its erase key, and print it. A normal reflash, without **Erase device**, keeps the key the node already has. If it is a key you set yourself, the script prints that the node keeps it and does not show it.
