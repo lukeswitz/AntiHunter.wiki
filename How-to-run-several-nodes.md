@@ -88,7 +88,7 @@ On a Full node: Scan tab → **Schedule** → **Fleet plan**. Each row puts one 
 
 | Field | What it sets |
 |---|---|
-| **Node** | The node that runs the scan. **This node** is first |
+| **Node** | The node that runs the scan. **This node** is first. **Type a node ID** adds a **Node ID** box for a node not heard yet (2 to 5 letters or digits) |
 | **Scan** | **Device discovery**, **Target scan**, or **Drone RID** |
 | **Radio** | Wi-Fi, Bluetooth, or both. Not shown for Drone RID |
 | **Wi-Fi channels** | Device discovery only. For example `1,6,11`, for this scan only. Blank uses the node's own setting |
@@ -152,5 +152,5 @@ If a node is missing:
 
 - If it does not answer `@ALL STATUS`, check that its radio has a LoRa region and carries the same channel and key as the others.
 - If two nodes both answer `@AH01`, they share an ID. Change one over USB serial or from its web UI.
-- If **Fleet plan** lists no other node, click **Ping Nodes**.
+- If **Fleet plan** lists no other node, click **Ping Nodes**, or pick **Type a node ID**.
 - If a row says **No answer from AH02 yet**, no answer came within 3 minutes. Check its schedule later with **Show**.
