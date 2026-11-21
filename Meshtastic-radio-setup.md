@@ -25,7 +25,7 @@ python3 scripts/meshtastic_config.py --serial on --region US
 
 ## Encrypted channel
 
-Make your own encrypted Meshtastic channel the primary one and turn off the public channel. Keep the radio's short name different from the node ID.
+Make your own encrypted Meshtastic channel the primary one and turn off the public channel. Keep the radio's short name different from the node ID. Renaming the primary channel moves the radio to a different LoRa frequency slot, so set the same **Frequency slot** in the LoRa settings of every radio on your channel.
 
 ## Command format
 
@@ -41,4 +41,4 @@ Nodes between you and a distant node relay your messages, [3 hops by default and
 
 ## If the node never answers over the mesh
 
-Check that a LoRa region is set, the Serial module is on in TEXTMSG mode at 115200, and the RX/TX pins match your board. Make sure your radio is on the same channel as the node.
+Check that a LoRa region is set, the Serial module is on in TEXTMSG mode at 115200, and the RX/TX pins match your board. Make sure your radio is on the same channel and the same LoRa frequency slot as the node.
