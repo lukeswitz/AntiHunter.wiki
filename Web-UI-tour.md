@@ -7,9 +7,9 @@ The web UI is the page the Full build serves on the node's own Wi-Fi access poin
 ## Tabs
 
 - **Scan** — pick a scan, the radio, and a duration, then **Start Scan**. This is where every detector starts.
-- **Results** — the output of the running or last scan, formatted per scan type. Packet-capture files download from here.
+- **Results** — the output of the running or last scan, formatted per scan type. Packet-capture files download from here. An [event timeline](Results-timeline) at the top lines up every logged event by date and time.
 - **System** — diagnostics, the fleet, and all settings. See below.
-- **Data** — the logs stored on SD. The menu on the left lists the datasets: **All devices**, **Probe devices**, **Probe events**, **Deauth attacks**, **Drone detections**, **Vibration events**, **Baseline stats**, **System log**, and **Sentinel incidents**. Under **Collect**, **Campaigns** starts and exports [campaigns](Campaigns). Each dataset has a filter box, a time range, **Export**, and **Clear dataset**. A campaign and a From and To time also filter every dataset.
+- **Data** — the logs stored on SD. The menu on the left lists the datasets: **All devices**, **Probe devices**, **Probe events**, **Deauth attacks**, **Drone detections**, **Vibration events**, **Baseline stats**, **System log**, and **Sentinel incidents**. Under **Collect**, **Campaigns** starts and exports [campaigns](Campaigns). Each dataset has a filter box, a time range, **Export**, and **Clear dataset**. A campaign and a From and To time also filter every dataset. **Clear all data** clears every dataset at once. See [Data explorer](Data-explorer).
 - **Sentinel** — background attack detection, its detectors, the activity cards, and the incident log. See [Sentinel](Sentinel).
 
 ## System tab
@@ -17,7 +17,7 @@ The web UI is the page the Full build serves on the node's own Wi-Fi access poin
 | Section | What it holds |
 |---|---|
 | **Diagnostics** | Uptime, memory, SD, GPS, clock, and sensors. Under **Hardware**, **Set RTC from this browser's clock** sets the node's clock from the device you browse with |
-| **Fleet** | Nodes and mesh radios heard on the mesh, with **Status**, **Stop** and **Schedules** for each node |
+| **Fleet** | Nodes and mesh radios heard on the mesh, with **Status**, **Stop** and **Schedules** for each node. See [Fleet management](Fleet-management) |
 | Settings → **Scanning** | Signal filter, RF environment, scan profile, channels, Wi-Fi band (C5) |
 | Settings → **Node & mesh** | Node ID, mesh, heartbeat, repeat filter |
 | Settings → **Access point** | Network name, password, web login |

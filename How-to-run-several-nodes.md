@@ -44,7 +44,7 @@ On a Full or Headless node, type `FLEET` in a USB serial monitor. The node print
 
 ## 4. Command the other nodes from one node
 
-A laptop plugged into one node, Full or Headless, can start, stop, and check scans on the other nodes. The node puts your command on the mesh, and the radios carry it to the node you name, or to every node with `ALL`.
+Any node can start, stop, and check scans on the other nodes. You give the command to one node, and it puts the command on the mesh. The radios carry it to the node you name, or to every node with `ALL`. A Full node takes the command from its web UI, its USB serial port, or its HTTP API. A Headless node takes it on its USB serial port. [Fleet management](Fleet-management) lists every way in. This section uses USB serial:
 
 1. Open a USB serial monitor on the node at `115200`.
 2. Type `FLEET_SEND:<node> <command>`, with a space between the node and the command:

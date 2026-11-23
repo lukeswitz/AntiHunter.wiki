@@ -9,6 +9,8 @@
 - [MeshCore radio setup](MeshCore-radio-setup)
 - [First setup](First-setup)
 - [Web UI tour](Web-UI-tour)
+- [Data explorer](Data-explorer)
+- [Results timeline](Results-timeline)
 
 **Documents (PDF)**
 - [Operator's Guide](https://github.com/lukeswitz/AntiHunter/blob/main/docs/AntiHunter-Operators-Guide.pdf)
@@ -22,6 +24,7 @@
 - [DIGI node](DIGI-node)
 - [DIGI C5](DIGI-C5)
 - [RadarNode](RadarNode)
+- [Fleet management](Fleet-management)
 - [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO)
 
 **Find devices**
@@ -62,6 +65,8 @@
 - [Mesh commands](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md)
 - [HTTP API](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md)
 - [Settings](Settings)
+- [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver)
+- [USB serial](USB-serial)
 - [Troubleshooting](Troubleshooting)
 
 **Build**

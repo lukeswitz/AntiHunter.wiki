@@ -28,7 +28,7 @@ You control a node in any of these ways:
 - **USB serial** — a serial monitor at 115200 baud.
 - **Command Center** — a server that draws a whole fleet of nodes on one map and automates their scans. See the [Command Center repository](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO).
 
-One node works on its own. Several nodes on the same mesh share scans and, with GPS, triangulate a device's position.
+One node works on its own. Several nodes on the same mesh share scans and, with GPS, triangulate a device's position. See [Fleet management](Fleet-management).
 
 ## What it detects
 
