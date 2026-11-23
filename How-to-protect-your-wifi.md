@@ -8,6 +8,8 @@
 
 Use it only on networks you own or have permission to monitor. See the [legal disclaimer](https://github.com/lukeswitz/AntiHunter/blob/main/README.md#legal-disclaimer).
 
+This page follows the [field exercise](Field-exercises) layout.
+
 ## Objectives
 
 1. Sentinel runs with no false alarms from your own gear.
@@ -32,7 +34,7 @@ Sentinel tab → **Overview** → **Listening** → **Radio**:
 | **Defend this AP** | Stays on the channel of the node's own access point. |
 | **Scan all channels** | Hops across channels, so it covers more but with gaps. |
 
-Over the mesh, `@AH01 SENTINEL_MODE:defend` or `SENTINEL_MODE:scan`. After a reboot the node always starts in `defend`.
+Over the mesh, `@AH01 SENTINEL_MODE:defend` or `SENTINEL_MODE:scan`. After a reboot a Full node always starts in `defend`. A Headless node starts in the mode it last had.
 
 ## 3. Pick the detectors
 

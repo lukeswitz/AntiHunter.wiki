@@ -1,6 +1,6 @@
 > **(Beta).** CSI motion detection runs only in the Beta firmware.
 
-The node alerts when something moves nearby, even through a wall. It reads the change in Wi-Fi signals that a moving body causes. It needs ongoing Wi-Fi traffic in the area, and it detects movement, not a person standing still.
+The node alerts when something moves nearby. A wall weakens the signal but does not hide the movement. It reads the change in Wi-Fi signals that a moving body causes, using CSI (channel state information), the detail a Wi-Fi radio records about how each frame traveled. It needs ongoing Wi-Fi traffic in the area, and it detects movement, not a person standing still.
 
 <p align="center">
   <img width="880" alt="CSI motion detection" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/csi-motion.jpg" />
@@ -8,7 +8,9 @@ The node alerts when something moves nearby, even through a wall. It reads the c
 
 ## How it works
 
-A person moving through a room changes how Wi-Fi signals reach the node. The node measures that change on the Wi-Fi frames it already hears and alerts when the change is large enough for long enough. It is passive and does not transmit. Each link is scored by the lag-one autocorrelation of its CSI power, the statistic from [WiDetect](https://doi.org/10.1145/3351280) (ACM IMWUT 3(3), 2019).
+A person moving through a room changes how Wi-Fi signals reach the node. The node measures that change on the Wi-Fi frames it already hears and alerts when the change is large enough for long enough. By default it is passive and does not transmit. Each link is scored with the method from [WiDetect](https://doi.org/10.1145/3351280) (ACM IMWUT 3(3), 2019).
+
+While it runs, the node sends `CSI_MOTION: CH=<n> N=<transmitters> S=<score>` when movement starts, and `CSI_CLEAR: CH=<n> D=<s>s` when it ends, with the seconds of movement. The Results tab shows the same. One scan runs at a time. Stop it with `@ALL STOP`.
 
 ## Start
 
@@ -23,14 +25,16 @@ A person moving through a room changes how Wi-Fi signals reach the node. The nod
 | **Medium** | Two transmitters, or one with a very strong change (4× the trigger) |
 | **High** | Like Medium, with a lower trigger and shorter dwell. Alerts sooner, expect false alarms |
 
-Set it with `@AH01 CSI_CFG:SENSITIVITY=LOW` (or `MEDIUM`, `HIGH`, or a number). `@AH01 CSI_RECAL` returns to the default.
+A transmitter is a device or access point whose Wi-Fi frames the node measures. The trigger is the score a link must pass. The dwell is how many seconds the change must last.
+
+Set it with `@AH01 CSI_CFG:SENSITIVITY=LOW` (or `MEDIUM`, `HIGH`, or a number). `@AH01 CSI_RECAL` returns to the default. In the web UI, the sensitivity menu is on the Scan tab → **CSI Motion Detection**. **Advanced** under it holds the trigger level, the dwell, the number of devices that must agree, **Listen only, never transmit** and **Per-packet score to serial**.
 
 ## If it alerts in an empty room
 
 Turn on **Per-packet score to serial**, note the highest `sig` value with the room empty, and set the trigger level slightly above it. If the empty-room and walking scores overlap, move the node.
 
 > [!WARNING]
-> If you turn off **Listen only, never transmit**, the node sends Wi-Fi probe requests when traffic is low. A C5 also sends null-data frames to stations on its access point and to tracked links. Anyone nearby can see them.
+> **Listen only, never transmit** is on by default. If you turn it off, the node sends Wi-Fi probe requests when traffic is low. A C5 also sends null-data frames to stations on its access point and to tracked links. Anyone nearby can see them.
 
 ## On a C5 board
 

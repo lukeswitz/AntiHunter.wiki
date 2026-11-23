@@ -1,22 +1,44 @@
-Each entry is a problem and what to check, in setup order. Each feature page also has an "if it misbehaves" section for that feature.
-
-## I cannot reach the web UI
-
-The web UI is on the Full build only. Join the `Antihunter` Wi-Fi network (password `antihunt3r123`) and open `http://192.168.4.1`. If you changed the access point name or password, use the new ones. A Headless node has no web UI; use serial or the mesh.
-
-If the page says `Forbidden`, open it by the node's IP address, such as `http://192.168.4.1`. The node refuses a request when the address in your browser is not its own IP address, when the request comes from another website, or when its origin does not match. If the browser asks for a login, use the user name `admin` and your web password. Until you set one, the password is the access point password.
-
-## The node does not answer over the mesh
-
-Check the radio settings on [Meshtastic radio setup](Meshtastic-radio-setup): the LoRa region, the Serial module in TEXTMSG mode at 115200 baud, the RX/TX pins, and the channel. Start each command with the node ID or `@ALL`, as in `@AH01 STATUS`. The node ignores a line that does not start that way, and it ignores a misspelled command without a reply. Check that every radio uses the same LoRa frequency slot. Renaming the primary channel moves a Meshtastic radio to a different slot, so radios with different primary channel names do not hear each other. Set the same **Frequency slot** in each radio's LoRa settings ([Meshtastic LoRa settings](https://meshtastic.org/docs/configuration/radio/lora/)).
+Each entry is a problem and what to check. They run in the order you hit them: flashing, connecting, the mesh, then scanning. Each feature page also has an "if it misbehaves" section for that feature.
 
 ## The web flasher does not see the node
 
-Use Chrome or Edge on a desktop; phone browsers and other desktop browsers cannot flash. Try a different USB cable, since some are charge-only. Close any serial monitor holding the port.
+Use Chrome or Edge on a desktop. Phone browsers and other desktop browsers cannot flash. Try a different USB cable, since some are charge-only. Close any serial monitor that is holding the port. See [Flash a node](Flash-a-node).
+
+## There is no serial output
+
+- Use a USB-C data cable, in the node's ESP32 port. The radio's own port does not show the node's log.
+- Open the monitor at 115200 baud. See [USB serial](USB-serial).
+- Opening the port can restart the node, so wait for the boot lines.
+
+## I lost the erase key
+
+Flash again with **Erase device** ticked. The node makes a new key and shows it. Settings come back from the SD card. The access point password and the web password go back to their defaults, so set them again. See [Secure wipe](Secure-wipe).
+
+## There is no `Antihunter` Wi-Fi network
+
+- A Headless node has no access point. Check which build you flashed. See [Full or Headless](Full-or-Headless).
+- On Full, the network appears a few seconds after boot. If you changed the network name, look for the new one.
+
+## I cannot reach the web UI
+
+The web UI is on the Full build only. Join the `Antihunter` Wi-Fi network (password `antihunt3r123`) and open `http://192.168.4.1`. If you changed the access point name or password, use the new ones. A Headless node has no web UI. Use serial or the mesh.
+
+If the page says `Forbidden`, open it by the node's IP address, such as `http://192.168.4.1`. The node refuses a request when the address in your browser is not its own IP address, when the request comes from another website, or when its origin does not match.
+
+If the browser asks for a login, use the user name `admin` and your web password. Until you set one, the password is the access point password.
+
+## The node does not answer over the mesh
+
+Check these in order:
+
+1. The radio's LoRa region, the Serial module in TEXTMSG mode at 115200 baud, and the RX/TX pins. See [Meshtastic radio setup](Meshtastic-radio-setup).
+2. Every radio carries the same channel and key.
+3. Every radio uses the same LoRa frequency slot. Renaming the primary channel moves a Meshtastic radio to a different slot, so radios with different primary channel names do not hear each other. Set the same **Frequency slot** in each radio's LoRa settings ([Meshtastic LoRa settings](https://meshtastic.org/docs/configuration/radio/lora/)).
+4. Each command starts with the node ID or `@ALL`, as in `@AH01 STATUS`. The node ignores a line that does not start that way, and it ignores a misspelled command without a reply.
 
 ## A scan returns nothing
 
-Scan the channel the traffic is on. Check that the device is not below the signal filter, and not on the [allowlist](Target-scan). Some scans need the right radio set: a Wi-Fi-only scan hears no Bluetooth devices.
+Scan the channel the traffic is on. Check that the device is not below the signal filter, and not on the [allow list](Target-scan). Some scans need the right radio set: a Wi-Fi-only scan hears no Bluetooth devices.
 
 ## Scheduled scans never run
 
@@ -28,7 +50,16 @@ Unregulated batteries cause voltage instability that can reset the node mid-scan
 
 ## The SD card will not mount
 
-Use a FAT32 card (see [Hardware and BOM](Hardware-and-BOM)). Check SD status under System → Settings → **Storage**, which can also repair a card. **Repair now** remounts the card and erases it only if every mount attempt fails. The **Rebuild an unmountable card** switch is off by default. When it is on, the node reformats a card that will not mount at start, which erases it. Over the mesh, `@AH01 SD_REPAIR:NOW` does the same as **Repair now**, and `SD_REPAIR:ON` and `SD_REPAIR:OFF` set the switch.
+> [!WARNING]
+> Repairing a card can erase it. Copy off anything you need first.
+
+1. Use a FAT32 card. See [Hardware and BOM](Hardware-and-BOM).
+2. Check the card under System → Settings → **Storage**.
+3. Press **Repair now**. It remounts the card, and it erases the card only if every mount attempt fails.
+
+The **Rebuild an unmountable card** switch is off by default. When it is on, the node reformats a card that will not mount at start, which erases it.
+
+Over the mesh, `@AH01 SD_REPAIR:NOW` does the same as **Repair now**, and `SD_REPAIR:ON` and `SD_REPAIR:OFF` set the switch.
 
 ## More help
 

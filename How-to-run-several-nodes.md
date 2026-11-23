@@ -6,6 +6,8 @@
 | Kit | Two or more flashed nodes with the LoRa region set ([Meshtastic radio setup](Meshtastic-radio-setup)). Three or more with GPS to locate a device. For the map, the [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) with a Meshtastic radio on its USB port |
 | Time | 90 minutes |
 
+This page follows the [field exercise](Field-exercises) layout.
+
 ## Objectives
 
 1. Every node answers on a private channel under its own ID.

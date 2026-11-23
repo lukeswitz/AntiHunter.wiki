@@ -8,6 +8,8 @@
 
 Receiving a broadcast is not permission to approach an aircraft or its pilot. See [Drone Remote ID](Drone-Remote-ID) for how the detection works.
 
+This page follows the [field exercise](Field-exercises) layout.
+
 ## Objectives
 
 1. Every node hears the drone and reports it.

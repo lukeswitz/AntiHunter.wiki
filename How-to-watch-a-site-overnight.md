@@ -6,6 +6,8 @@
 | Kit | One node with an SD card, a regulated 5 V supply or a battery pack sized for the night, and a spot with a view of the area |
 | Time | One night, plus 30 minutes to debrief |
 
+This page follows the [field exercise](Field-exercises) layout.
+
 ## Objectives
 
 1. The node learns the site's normal devices while the site is in its daytime state.
@@ -20,7 +22,7 @@
    @ALL BASELINE_START:0:FOREVER
    ```
 
-   The node learns for the length of the **Baseline** setting, then monitors until you stop it. A plain `BASELINE_START:600` monitors for only 600 seconds after learning.
+   The `0` and `FOREVER` both mean no time limit. The node learns for the length of the **Baseline** setting (5, 10 or 15 minutes, 5 by default, on the Scan tab under **Baseline Anomaly Sniffer**), then monitors until you stop it. A plain `BASELINE_START:600` monitors for only 600 seconds after learning.
 2. **Turn on Sentinel.** `@ALL SENTINEL_ON` starts [Sentinel](Sentinel), which reports Wi-Fi attacks in the background while the baseline runs. Mark your own Meshtastic radios as known first, so they raise no alerts.
 3. **Movement.** If someone could reach the node, turn on the [movement alert](Vibration-and-tamper) and a scan on a bump:
 

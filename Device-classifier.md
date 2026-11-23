@@ -6,7 +6,7 @@ The device classifier labels each Bluetooth device by what it is, such as AirPod
 
 ## How it works
 
-Every Bluetooth Low Energy device broadcasts an advertisement that can carry a manufacturer ID, service UUIDs, service data, and an appearance code. The classifier reads those fields and works out what the device is.
+Most Bluetooth Low Energy devices broadcast an advertisement. It can carry a manufacturer ID (which company made the device), service UUIDs (what the device offers), service data, and an appearance code (what kind of device it says it is). The classifier reads those fields and works out what the device is.
 
 It decodes the continuity and pairing protocols of Apple (AirDrop, AirPods, Handoff, FindMy, and the Nearby state such as locked or active), Microsoft (Connected Devices and Swift Pair), Google (Fast Pair), and Samsung (Buds and SmartTag). Apple labels include `AirPlay-Target`, `AirPlay-Source`, `Tethering-Target`, `Tethering-Source`, and `Nearby-<state>`, such as `Nearby-Locked` or `Nearby-Active`. Microsoft labels carry the device type of a Connected Devices beacon, such as `CDP-WinDesktop` or `CDP-iPhone`, and the mode of a Swift Pair beacon: `SwiftPair-LE`, `SwiftPair-BREDR`, or `SwiftPair-Dual`. Fast Pair shows as `FastPair`. For other devices it matches the advertisement against a built-in table of 178 device labels, then uses the advertised appearance.
 
@@ -16,7 +16,7 @@ The labels fall into 15 groups: Phone, Tag, Audio, Wearable, Vehicle, Drone, Cam
 
 The classifier runs inside every scan that hears Bluetooth. It is on by default.
 
-- **Web UI:** Scan tab → the **Classify BLE devices** switch. The label appears on each Bluetooth row in the results.
+- **Web UI:** Scan tab → the **Classify BLE devices** switch. It shows for the scans that label Bluetooth devices: Target Scan, Device Discovery, Probe Request Scanner, Randomized MAC Tracer and Baseline Anomaly Sniffer. The label appears on each Bluetooth row in the results.
 - **Over mesh:** `@ALL BLE_CLASSIFY:1` turns it on, `@ALL BLE_CLASSIFY:0` turns it off. The node replies `CONFIG_ACK:BLE_CLASSIFY:1`.
 
 ## Settings
@@ -33,4 +33,4 @@ A device shows no label when its advertisement carries nothing that identifies i
 
 ## Reference
 
-The label groups and the detectors behind them are in the [Sentinel](Sentinel) page for attack tools, and in the [device discovery](Device-discovery) page for how a scan presents them. Vendor names for Wi-Fi and Bluetooth MACs come from the built-in OUI table, shown as `V=` on each row.
+Names of attack tools come from [Sentinel](Sentinel), not from the classifier. [Device discovery](Device-discovery) shows how a scan presents the labels. Vendor names for Wi-Fi and Bluetooth MACs come from the built-in OUI table, shown as `V=` on each row.

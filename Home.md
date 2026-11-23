@@ -1,4 +1,4 @@
-**Hunt the hunters.** AntiHunter is a digital and physical tripwire. Its nodes show you every wireless device around them and flag the ones that do not belong. You place nodes around an area. Each node watches Wi-Fi, Bluetooth, and its own vibration sensor, reports what it finds over its LoRa radio to your other nodes and your phone, and logs everything to an SD card. A node needs no internet and runs on battery.
+AntiHunter is detection firmware for the DIGI node, an ESP32 board with a LoRa radio. A node listens to the Wi-Fi and Bluetooth around it and watches its own vibration sensor. It tells you about devices that are new or do not belong, and about attacks on a Wi-Fi network, and it logs what it hears to an SD card. You place nodes around an area. Each node sends its alerts by LoRa radio to your other nodes and your phone. A node needs no internet connection. It runs from two 18650 cells through its power board, which gives the regulated 5 V the board needs.
 
 The Start pages, in order, take you from choosing hardware to a working node. Each feature page covers what the feature does, how to start it, its settings, and fixes. The field exercises in the sidebar walk a team through real scenarios, inject by inject.
 
@@ -15,7 +15,7 @@ The Start pages, in order, take you from choosing hardware to a working node. Ea
 | Node | Board | Covers | Status |
 |---|---|---|---|
 | [DIGI](DIGI-node) | ESP32-S3 | Wi-Fi and Bluetooth, 2.4 GHz | Stable |
-| [DIGI C5](DIGI-C5) | ESP32-C5 | Wi-Fi and Bluetooth, 2.4 and 5 GHz | Testing |
+| [DIGI C5](DIGI-C5) | ESP32-C5 | Wi-Fi on 2.4 and 5 GHz, Bluetooth on 2.4 GHz | Testing |
 | [RadarNode](RadarNode) | ESP32-C5 | 24 GHz radar, then a Wi-Fi and Bluetooth sweep | Experimental |
 | SDR node | ESP32-S3 | Wideband radio capture | In development |
 

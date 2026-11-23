@@ -1,15 +1,21 @@
-Deauth frames knock devices off Wi-Fi. This scan logs every deauth frame it hears and flags a flood.
+A deauthentication (deauth) frame tells a device to disconnect from its access point. This scan logs every deauth frame it hears and flags a flood, which is many deauth frames in a short time.
 
 ## How it works
 
-A deauthentication frame tells a device to disconnect from its access point. A few are normal. A burst of them aimed at one device, or at everyone on a network, is an attack. The node logs each deauth frame and raises an alert when it sees a burst.
+A few deauth frames are normal. A burst of them aimed at one device, or at everyone on a network, is an attack. The node logs each deauth frame and raises an alert when it sees a burst.
 
-The scan flags every broadcast deauth, and 10 deauths to one device within 10 seconds. [Sentinel](Sentinel) adds its own rules: a burst of 12 deauths from one source to one device within 1 second, and a `DEAUTH_FLOOD` when one source sends 20 deauths within 10 seconds with a mean gap of 150 ms or less. An attacker can fake the source address, so treat it as a hint, not proof.
+The scan flags every broadcast deauth (one sent to every device), and 10 deauths to one device within 10 seconds. [Sentinel](Sentinel) adds its own rules: a burst of 12 deauths from one source to one device within 1 second, and a `DEAUTH_FLOOD` when one source sends 20 deauths within 10 seconds, with 150 ms or less between frames on average. The source is the sender address in the frame. An attacker can fake it, so treat it as a hint, not proof.
 
 ## Start
 
 - **Web UI:** Scan tab → **Deauth Detection** → **Start Scan**.
-- **Over mesh:** `@ALL DEAUTH_START:300` listens for 300 seconds.
+- **Over mesh:** `@ALL DEAUTH_START:300` listens for 300 seconds. `0` runs until you send `@ALL STOP`. One scan runs at a time.
+
+The scan hops the Wi-Fi channels in your channel list, 1 to 11 by default. See [Settings](Settings).
+
+## Results
+
+An alert goes over the mesh as `ATTACK: DEAUTH BROADCAST SRC:<mac> DST:<mac> RSSI:<n>dBm CH:<n> R:<reason>`. `DISASSOC` replaces `DEAUTH` for a disassociation frame. The Results tab shows the frames, and the Data tab keeps them under **Deauth attacks**. See [Data explorer](Data-explorer).
 
 ## Deauth detection and Sentinel
 
@@ -17,4 +23,4 @@ The scan flags every broadcast deauth, and 10 deauths to one device within 10 se
 
 ## If it never alerts
 
-Deauth frames are sent on the attacked network's channel. Make sure the node is watching that channel. A single deauth to one device is not flagged. The alert needs 10 within 10 seconds, or a broadcast deauth.
+Deauth frames are sent on the attacked network's channel. Make sure that channel is in your channel list. A single deauth to one device is not flagged. The alert needs 10 within 10 seconds, or a broadcast deauth.

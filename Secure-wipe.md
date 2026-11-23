@@ -12,7 +12,7 @@ Enter the key under **Erase key** and press **Wipe now**.
 
 ## Wipe over the mesh
 
-Your key never goes over the radio. Instead, the node gives you a one-time token to answer.
+A wipe command never sends your key. The node gives you a one-time token, and you answer it. Only `CONFIG_ERASE_PSK`, which changes the key, sends it in clear text. See below.
 
 1. Send `@AH01 ERASE_REQUEST`. The node replies with a token.
 2. Paste the token and your key into **Erase Answer** on the [Web Flasher page](https://lukeswitz.github.io/AntiHunter/). It computes the answer.
@@ -62,7 +62,7 @@ After you turn it on, the node waits for the setup period before it arms. When i
 | Detection window | 20 s | 10 to 60 s |
 | Trigger cooldown | 5 min | 5 to 60 min |
 
-To set all five over the mesh, put them before the answer: `@AH01 AUTOERASE_ENABLE:120:30:3:20:300:<answer>`. The fields are in table order, in seconds. If you send fewer than five, the node ignores them and keeps the stored values.
+To set all five over the mesh, put them before the answer: `@AH01 AUTOERASE_ENABLE:120:30:3:20:300:<answer>`. The fields are in table order, in seconds, so the 5 minute cooldown is `300`. If you send fewer than five, the node ignores them and keeps the stored values.
 
 ## If an erase command is refused
 

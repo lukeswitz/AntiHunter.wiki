@@ -40,7 +40,7 @@ Sentinel finds a Pwnagotchi by its advertisement and logs it. A sighting counts 
 |---|---|
 | `@ALL SENTINEL_ON` / `SENTINEL_OFF` | Starts or stops Sentinel |
 | `@ALL SENTINEL_BOOT:1` | Starts Sentinel at every power-on. An explicit stop clears this until you set it again |
-| `@ALL SENTINEL_MODE:scan` | Watches all channels. `defend` watches only the node's own channel. Headless defaults to `scan` on boot |
+| `@ALL SENTINEL_MODE:scan` | Watches all channels. `defend` watches only the node's own channel. After a reboot a Full node always starts in `defend`, because hopping channels would break its own access point. A Headless node starts in the mode it last had, which is `scan` until you change it |
 | `@ALL GROUP:recon:on` | Turns a detector group on or off: `dos`, `rogue`, `recon`, `physical`, `mesh`, `devices`, or `all` |
 | `@AH01 DETECT_CFG:{"meshradio":true}` | Changes one detector setting |
 | `@AH01 SENTINEL_STATUS` | Reports `en=1` when you switched Sentinel on and `run=1` when the detectors are running now. A scan pauses the detectors, so `run` can be `0` while `en` stays `1` |

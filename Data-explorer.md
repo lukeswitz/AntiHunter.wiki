@@ -26,7 +26,7 @@ Pick a dataset. The tiles above the table give the row count, the number of uniq
 - Click a column heading to sort. The table shows 50 rows at a time. Use **Previous** and **Next**.
 - **Privacy** hides MAC addresses, names and GPS on screen. See [Web UI tour](Web-UI-tour#privacy-mode).
 
-**All devices** and **Probe devices** show rows as they arrive. The pager says **still loading** until the node has sent the whole list. After a long scan the node first merges the new devices into the file on the SD card, so a big list can take a while to start. If the table stays empty for a few seconds, the page says it is still loading.
+**All devices** and **Probe devices** show rows as they arrive. The pager says **still loading** until the node has sent the whole list. The node saves the devices from the latest scan to its SD card before it sends the list, so the first rows can take a while to appear after a long scan. If the table stays empty for a few seconds, the page says it is still loading.
 
 The event datasets, such as **Deauth attacks** and **System log**, load the newest rows first. **Next** loads older rows when you reach the end of what is loaded. The first tile then reads **Rows loaded**.
 

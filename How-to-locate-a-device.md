@@ -8,6 +8,8 @@
 
 This uses [triangulation](Triangulation), which is experimental. Treat the result as an area, not a point.
 
+This page follows the [field exercise](Field-exercises) layout.
+
 ## Objectives
 
 1. Every node contributes a reading.

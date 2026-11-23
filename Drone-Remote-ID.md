@@ -1,4 +1,4 @@
-The node reads drone Remote ID broadcasts in the FAA, EASA, and French formats. It reports the drone's ID, the operator's location, and flight data to the mesh and to `/drones.jsonl` on the SD card.
+Remote ID is a message that drones broadcast with their ID, position and flight data. The node reads those broadcasts in the formats used under the US (FAA), European (EASA) and French rules. It reports the drone's ID, the operator's location, and flight data to the mesh and to `/drones.jsonl` on the SD card.
 
 <p align="center">
   <img width="880" alt="Drone Remote ID results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/drone-rid.jpg" />
@@ -13,7 +13,9 @@ It listens for Wi-Fi Remote ID on channel 6. It reads Bluetooth 4 broadcasts. Wi
 ## Start
 
 - **Web UI:** Scan tab → **Drone RID Detection** → **Start Scan**.
-- **Over mesh:** `@ALL DRONE_START:300` listens for 300 seconds.
+- **Over mesh:** `@ALL DRONE_START:300` listens for 300 seconds. `0` runs until you send `@ALL STOP`. One scan runs at a time.
+
+A drone goes over the mesh as `DRONE: <mac> ID:<uavId> R<rssi>`, with its position, altitude, speed and the operator's location when it sends them. `DRONE_LOST: <mac> AGE:<s>` follows when it stops broadcasting. The Data tab keeps them under **Drone detections**. See [Data explorer](Data-explorer).
 
 ## Choosing a scan mode
 
@@ -27,7 +29,7 @@ The node has one 2.4 GHz radio. When it listens for Wi-Fi and Bluetooth together
 
 A drone scan started over mesh always uses **Wi-Fi + BLE**.
 
-**BLE long range** splits the Bluetooth time again, between ordinary Bluetooth and Bluetooth 5 long range. In a bench test, an S3 heard about 25 ordinary Bluetooth devices per scan window with it on and 31 with it off. It has no effect in **Wi-Fi Only**. Turn it on only if you expect drones that broadcast Bluetooth 5 long range. Set it with the switch at the top of the Scan tab, or with `@ALL BLE_LONGRANGE:1`.
+**BLE long range** splits the Bluetooth time again, between ordinary Bluetooth and Bluetooth 5 long range. In one bench test, an S3 heard about 25 ordinary Bluetooth devices per scan window (one pass of listening) with it on and 31 with it off. It has no effect in **Wi-Fi Only**. Turn it on only if you expect drones that broadcast Bluetooth 5 long range. Set it with the switch at the top of the Scan tab, or with `@ALL BLE_LONGRANGE:1`.
 
 ## Reading the results
 
@@ -38,4 +40,4 @@ Each drone shows its UAV ID, type, signal strength, altitude, speed, heading, an
 
 ## If no drones appear
 
-The node reads Wi-Fi Remote ID only on channel 6. It hears Bluetooth 5 long range only with **BLE long range** on. See [Choosing a scan mode](#choosing-a-scan-mode). A drone with Remote ID turned off, or one older than the requirement, broadcasts nothing.
+The node reads Wi-Fi Remote ID only on channel 6. It hears Bluetooth 5 long range only with **BLE long range** on. See [Choosing a scan mode](#choosing-a-scan-mode). A drone with Remote ID turned off, or one built before Remote ID rules took effect, broadcasts nothing.

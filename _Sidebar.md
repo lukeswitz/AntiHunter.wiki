@@ -53,6 +53,7 @@
 - [Secure wipe](Secure-wipe)
 
 **Field exercises**
+- [How exercises work](Field-exercises)
 - [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle)
 - [Locate a device](How-to-locate-a-device)
 - [Overnight watch](How-to-watch-a-site-overnight)

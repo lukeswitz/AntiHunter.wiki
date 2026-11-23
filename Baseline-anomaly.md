@@ -1,4 +1,4 @@
-The node learns which devices are normally around, then reports devices that are new, gone, back again, or moving closer or away.
+The node learns which devices are normally around, then reports devices that are new, gone, returning, or moving closer or away. A device is gone when the node has not seen it for the **Marked Absent** time. It is returning when it shows up again within the **Seen Reappear** time. Both settings are in the table below.
 
 <p align="center">
   <img width="880" alt="Baseline anomaly results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/baseline.jpg" />
@@ -6,12 +6,14 @@ The node learns which devices are normally around, then reports devices that are
 
 ## How it works
 
-The scan learns first: for a set time it records every device it hears as the baseline. It then monitors and flags anything that does not fit the baseline. With an SD card, the baseline survives a reboot.
+The scan learns first: for a set time it records every device it hears as the baseline, except devices weaker than the **RSSI** setting and devices on the [allow list](Target-scan#allowlist). It then monitors and flags anything that does not fit the baseline. With an SD card, the baseline survives a reboot.
 
 ## Start
 
 - **Web UI:** Scan tab → **Baseline Anomaly Sniffer** → pick the learning time → **Start Scan**.
-- **Over mesh:** `@ALL BASELINE_START:300` monitors for 300 seconds after the learning phase. The number sets the monitor time, not the learning time; learning runs for the **Baseline** setting (5, 10, or 15 minutes). `@ALL BASELINE_START:0:FOREVER` monitors until you stop it. `@ALL BASELINE_STATUS` reports progress.
+- **Over mesh:** `@ALL BASELINE_START:300` monitors for 300 seconds after the learning phase. The number sets the monitor time, not the learning time; learning runs for the **Baseline** setting (5, 10, or 15 minutes). `@ALL BASELINE_START:0:FOREVER` monitors until you stop it. The `0` means no time limit, and `FOREVER` says the same thing again, so either one alone works. `@ALL BASELINE_STATUS` reports progress, and `@ALL STOP` ends the scan. One scan runs at a time.
+
+Alerts go over the mesh as `ANOMALY-NEW`, `ANOMALY-RETURN` and `ANOMALY-RSSI` lines. They show on the Results tab. The Data tab shows the baseline's device count and settings under **Baseline stats**. See [Data explorer](Data-explorer).
 
 Once learning ends, the **Compare from now** button (or `@ALL BASELINE_WATCH`) splits the results at the moment you press it. Devices heard only after are **New**, devices heard only before are **Gone**, and devices whose signal changed by the variation threshold are **Moving**.
 

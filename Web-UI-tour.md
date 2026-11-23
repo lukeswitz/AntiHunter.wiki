@@ -1,4 +1,4 @@
-The web UI is the page the Full build serves on the node's own Wi-Fi access point. Join the `Antihunter` network (default password `antihunt3r123`), open `http://192.168.4.1`, and log in as `admin` with the same password. It has five tabs.
+The web UI is the page the Full build serves on the node's own Wi-Fi access point. Join the `Antihunter` network (default password `antihunt3r123`), and open `http://192.168.4.1`. The web login is off by default. If you turned it on, log in as `admin`. The password is the network password until you set a separate web password. It has five tabs.
 
 <p align="center">
   <img width="880" alt="Scan tab" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/scan-tab.jpg" />

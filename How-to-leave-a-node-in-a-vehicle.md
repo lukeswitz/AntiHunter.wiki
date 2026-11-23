@@ -6,6 +6,8 @@
 | Kit | One node with an SD card, power for the car, and a Meshtastic or MeshCore radio or app on your channel |
 | Time | 30 minutes |
 
+This page follows the [field exercise](Field-exercises) layout.
+
 ## Objectives
 
 1. The operator gets a movement alert within seconds of the car being disturbed.
@@ -41,25 +43,7 @@ Read the results from the [Data tab](Web-UI-tour) or with `@AH01 SUMMARY`.
 
 ## Reference
 
-The four values after `VIBSCAN_SET`:
-
-| Value | Meaning |
-|---|---|
-| `1` | On (`0` turns it off) |
-| `8` | Which scan to run (see the table below) |
-| `300` | How long the scan runs, in seconds. `0` runs until you send `STOP`. Packet capture needs a set number here |
-| `600` | Seconds before it can trigger again, 5 to 86400 |
-
-| Scan number | Runs |
-|---|---|
-| `1` | Device discovery |
-| `2` | Probe request scan |
-| `3` | Randomized MAC tracer |
-| `4` | Target scan |
-| `5` | Drone detection |
-| `6` | Deauth detection |
-| `7` | Baseline anomaly |
-| `8` | Packet capture |
+The values after `VIBSCAN_SET` and the scan numbers are in the table on [Vibration and tamper](Vibration-and-tamper#scan-on-vibration).
 
 - The node runs one scan per trigger.
 - A bump does not interrupt a scan that is already running unless you turn on **Interrupt scheduled scans**.

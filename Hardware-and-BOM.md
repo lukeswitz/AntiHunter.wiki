@@ -12,9 +12,13 @@ A node is an ESP32 board on the AntiHunter PCB with a Meshtastic radio and a few
 > [!IMPORTANT]
 > Use a regulated 5 V supply. Unregulated batteries cause voltage instability.
 
+## Power
+
+Inside the printed enclosure, two 18650 cells feed the UPS board, and the UPS board gives the PCB its regulated 5 V. Outside the enclosure, use a USB-C adapter, a bench supply set to 5.0 V, or a DC-DC regulator. The node draws about 160 mA idle and 600 mA while scanning. Never connect cells, a battery pack or a vehicle supply directly to the PCB.
+
 ## Pinout
 
-The [DIGI node](DIGI-node) page has the XIAO ESP32-S3 pinout. The [DIGI C5](DIGI-C5) page and [ESP32-C5.md](https://github.com/lukeswitz/AntiHunter/blob/main/docs/ESP32-C5.md) have the C5 pinout, which uses the same pads with different GPIO numbers.
+The [DIGI node](DIGI-node) page has the XIAO ESP32-S3 pinout. The C5 pinout uses the same pads with different GPIO numbers. It is in [ESP32-C5.md](https://github.com/lukeswitz/AntiHunter/blob/main/docs/ESP32-C5.md).
 
 ## Full parts list and enclosure
 

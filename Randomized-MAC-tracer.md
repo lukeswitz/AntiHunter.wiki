@@ -8,28 +8,21 @@ Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to
 
 ## How it works
 
-The tracer builds a signature for each device from the parts of its traffic that do not change with the address. It scores how well a new session matches a known device and links the new address when the score passes a threshold.
+The tracer builds a signature for each device from the parts of its traffic that do not change with the address. A session is one stretch of traffic under one address. The tracer gives a new session a score for how well it matches a known device, and links the new address when the score passes a set level.
 
-A link needs device evidence: a matching fingerprint, sequence numbers that continue, a shared address prefix, or a leaked global address. Signal strength and timing add to the score but never link two addresses on their own. The tracer never links two different global addresses, because each one belongs to a different radio. The fingerprint score counts only the fields a device actually sends, so a device that sends few fields can still match itself after an address change.
+A link needs device evidence: a matching fingerprint, sequence numbers that continue, a shared address prefix, or a leaked global address. A global address is the device's real, permanent MAC address. Signal strength and timing add to the score but never link two addresses on their own. The tracer never links two different global addresses, because each one belongs to a different radio. The fingerprint score counts only the fields a device actually sends, so a device that sends few fields can still match its own earlier address.
 
-The signals it scores, and the published research each one comes from:
-
-| Signal | What it compares | Research |
-|---|---|---|
-| Information-element fingerprint | The capability fields in a probe request: HT and VHT capabilities, supported rates, extended capabilities, and vendor elements | Vanhoef et al., ASIA CCS 2016 |
-| Information-element order | The order those fields appear in | Vanhoef et al., ASIA CCS 2016 |
-| Sequence numbers | The 802.11 sequence counter, which keeps counting across an address change | Vanhoef et al., ASIA CCS 2016 |
-| Inter-frame timing | The gaps between probe bursts as the device scans | Matte et al., WiSec 2016 |
-| Leaked global address | Frames that still carry the device's real, permanent address | Martin et al., PoPETs 2017 |
-| Rotation timing | How often the device changes its address | Fenske et al., PoPETs 2021 |
-| Bluetooth payload | Identifiers in the advertisement that change out of step with the Bluetooth address | Becker et al., PoPETs 2019 |
-
-Signal strength distribution adds weight as a heuristic without a single source. Address-prefix similarity counts as device evidence.
+The signals it scores, and the research each one comes from, are listed under [Research](#research) at the end of this page.
 
 ## Start
 
 - **Web UI:** Scan tab → **Randomized MAC Tracer** → **Start Scan**.
-- **Over mesh:** `@ALL RANDOMIZATION_START:2:300` traces for 300 seconds on both radios.
+- **Over mesh:** `@ALL RANDOMIZATION_START:2:300` traces for 300 seconds. The `2` is the radio (both) and `300` is the duration in seconds. Stop it early with `@ALL STOP`. One scan runs at a time.
+
+| Setting | What it does | Default |
+|---|---|---|
+| Radio | `0` Wi-Fi, `1` Bluetooth, `2` both | both |
+| Duration | Seconds, 0 to 86400. `0` runs until `STOP` | You set it each time |
 
 Each linked device gets an ID of the form `T-xxxx`. `@ALL RANDOMIZATION_RESET` clears all tracked devices.
 
@@ -44,6 +37,20 @@ Reduce the number of devices in range, or shorten the trace. Two idle devices fr
 ## If the trace replies FAILED
 
 The node replies `RANDOMIZATION_ACK:FAILED` after `STARTED` when the trace cannot run. The node ran out of memory, a radio the trace needs did not start, or a previous scan was still sending results over the mesh. Wait for the other scan to finish, then start the trace again. In mode `2` (Wi-Fi and Bluetooth) the trace stops when Bluetooth does not start. It does not fall back to Wi-Fi only.
+
+## Research
+
+| Signal | What it compares | Research |
+|---|---|---|
+| Information-element fingerprint | The capability fields in a probe request: HT and VHT capabilities, supported rates, extended capabilities, and vendor elements | Vanhoef et al., ASIA CCS 2016 |
+| Information-element order | The order those fields appear in | Vanhoef et al., ASIA CCS 2016 |
+| Sequence numbers | The 802.11 sequence counter, which keeps counting across an address change | Vanhoef et al., ASIA CCS 2016 |
+| Inter-frame timing | The gaps between probe bursts as the device scans | Matte et al., WiSec 2016 |
+| Leaked global address | Frames that still carry the device's real, permanent address | Martin et al., PoPETs 2017 |
+| Rotation timing | How often the device changes its address | Fenske et al., PoPETs 2021 |
+| Bluetooth payload | Identifiers in the advertisement that change out of step with the Bluetooth address | Becker et al., PoPETs 2019 |
+
+Signal strength distribution adds weight as a heuristic without a single source. Address-prefix similarity counts as device evidence.
 
 ## References
 
