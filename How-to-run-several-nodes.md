@@ -74,12 +74,7 @@ On a Full node, the web UI sends through the same path: **Fleet plan**, the sche
 
 ## 5. See every node in the Command Center
 
-1. Plug a Meshtastic radio into the Command Center computer. Close every other program that holds the port.
-2. Config → **Serial Connection** → **Device Path** → **Select detected port**. Leave the baud at `115200` and **Send Mode** at `protobuf`.
-3. Open **Console** and send `@ALL STATUS`. Each node replies.
-4. Open **Map** for the live nodes, and **Nodes** for each node's status, site, last seen, location, and temperature.
-
-One Command Center install has one local radio. Its radio must be on the same channel as the nodes.
+Connect a Meshtastic radio to the Command Center to see every node on its map, as set out in [Command Center](Command-Center).
 
 ## 6. Plan what each node scans
 
@@ -114,24 +109,16 @@ See [Scheduled scans](Scheduled-scans) for every field. The same `SCHED_ADD` sen
 
 ## 7. Locate a device with triangulation
 
-Triangulation needs three or more nodes with a GPS fix. With fewer than three GPS nodes the coordinating node sends no final fix. Use the same antenna and mount height on every node. Send the hunt to one node, which runs it with every other node:
-
 ```
 @AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60
 @AH01 TRIANGULATE_RESULTS
 ```
 
-In the Command Center, open **Targets**, find the target, and click **Triangulate**. Set **Duration (seconds)** (20 to 300), **RF Environment**, and the **WiFi Power Multiplier** and **BLE Power Multiplier**, then click **Start Triangulation**. **Track** runs a coordinated tracking session of 10 to 600 seconds. See [Locate a device](How-to-locate-a-device) and [Triangulation](Triangulation).
+For the full procedure, see [Locate a device](How-to-locate-a-device) and [Triangulation](Triangulation).
 
 ## 8. Run more than one Command Center
 
-Each Command Center install needs its own `SITE_ID`. The Command Center uses it to tell which site an event came from. The default is `default`.
-
-1. Set `SITE_ID` (and optionally `SITE_NAME`) before the first start, for example `SITE_ID=alpha` on one install and `SITE_ID=bravo` on the other. For Docker, use the `.env` in the repository root. For a native install, use `apps/backend/.env`.
-2. Restart the backend after you change it.
-3. To share data between the sites, open Config → **MQTT Federation** on each one. Give each its own **Client ID** and the same **Broker URL**. The default **Client ID** is `command-center-<siteId>`.
-
-The [Command Center README](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO/blob/feat/meshcore/README.md) covers the broker settings under "MQTT Configuration Cheat Sheet".
+Give each Command Center install its own `SITE_ID`, as set out in [Several sites](Several-sites).
 
 ## Injects
 

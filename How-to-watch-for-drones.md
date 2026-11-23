@@ -26,7 +26,7 @@ This page follows the [field exercise](Field-exercises) layout.
 
 | Time | Inject | What the node sends | Operator decision |
 |---|---|---|---|
-| T+0 | The drone powers up and takes off. | `AH01: DRONE: AA:BB:CC:DD:EE:FF ID:<uavId> R-60 GPS:<lat>,<lon> ALT:<m> SPD:<m/s> OP:<lat>,<lon>` | Friendly, neutral, or hostile? Set its **Status** in the Command Center. |
+| T+0 | The drone powers up and takes off. | `AH01: DRONE: AA:BB:CC:DD:EE:FF ID:<uavId> R-60 GPS:<lat>,<lon> ALT:<m> SPD:<m/s> OP:<lat>,<lon>`. `R-60` is the signal strength, in dBm. | Friendly, neutral, or hostile? Set its **Status** in the Command Center. |
 | T+2 min | The drone flies over a second node. | The same line from that node's ID | Do both nodes agree on the position? |
 | T+10 min | The drone lands and powers off. | After 120 seconds of silence: `AH01: DRONE_LOST: AA:BB:CC:DD:EE:FF ID:<uavId> AGE:<s>` | Log it, or keep watching for a relaunch? |
 | Tabletop | A drone with no Remote ID flies over. | Nothing | What else would tell you it is there? |

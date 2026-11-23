@@ -42,7 +42,7 @@ Sentinel tab → **Detectors**. Turn a group on or off with its button: **DoS**,
 
 ## 4. Cut false alarms from your own gear
 
-**Your other nodes.** Full nodes announce their access point addresses to each other, so a second Full node on your network name does not raise `SELF_CLONE` or `SELF_CLONE_OPEN`. Nodes also learn each other's Meshtastic radio names and skip those radios.
+**Your other nodes.** Sentinel does not alert on a second Full node on your network name, and it skips the radios of your other nodes. [Sentinel](Sentinel) explains the details.
 
 **Your own radios.** An unknown Meshtastic or MeshCore radio raises a `RADIO_DETECTED` alert. Mark each of yours as known, by its MAC address and type:
 
@@ -50,11 +50,11 @@ Sentinel tab → **Detectors**. Turn a group on or off with its button: **DoS**,
 @AH01 RADIO_KNOWN_ADD:AA:BB:CC:DD:EE:FF:Meshtastic:MyRadio
 ```
 
-The node keeps up to 32 known radios. A radio with a fixed address matches by MAC. A radio that rotates its address matches by type and name. A node on its own with no peer takes its own radio's name prefix from `@AH01 SELF_RADIO_SET:Meshtastic`, where the prefix is the first 1 to 12 characters of the radio's Bluetooth name. `RADIO_KNOWN_DEL` removes one radio and `RADIO_KNOWN_CLEAR` empties the list. Sentinel tab → **Detectors** → **Mesh Radios Nearby** lists the radios the node hears, with `(known)` after the type of each known one.
+Sentinel tab → **Detectors** → **Mesh Radios Nearby** shows `(known)` after the type of each known radio. [Sentinel](Sentinel) explains how each known radio is matched and lists the commands that add, remove, and clear them.
 
 **Your own devices.** Scan tab → **Target Scan** → **Allow list**. Enter one full MAC address or one three-byte prefix per line, such as `AA:BB:CC:DD:EE:FF` or `AA:BB:CC`, then save. The allow list applies to target scans, baseline anomaly, and mesh radio detection. The other Sentinel detectors do not use it.
 
-**Your network name.** A node on the default network name logs an encrypted access point with that name once every 10 minutes and sends no `SELF_CLONE` alert for it. To get those alerts, set your own name under System tab → **Settings** → **Access point** → **Network name (SSID)**.
+**Your network name.** A node on the default network name logs an encrypted access point with that name once every 30 minutes and sends no `SELF_CLONE` alert for it. To get those alerts, set your own name under System tab → **Settings** → **Access point** → **Network name (SSID)**.
 
 **A detector that fires too often.** Raise its threshold, or turn it off with `DETECT_CFG`. Thresholds are on the Sentinel tab → **Mesh & thresholds**.
 
@@ -73,19 +73,9 @@ The node replies `DETECT_CFG_ACK:OK`. A switch is on for `true` or `1` and off f
 
 ## 5. Turn on attack response
 
-Attack response is off until you turn it on. When Sentinel confirms an attack and has the attacker's MAC address, it can start these actions, one after another, when the radio is free:
+Attack response is off until you turn it on. After Sentinel confirms an attack, it runs the actions you tick under Sentinel tab → **Attack response**. [Attack response](Attack-response) lists the actions, their lengths, and their limits.
 
-| Action (Sentinel tab → **Attack response**) | Length starts at | Web UI range |
-|---|---|---|
-| **Triangulate attacker** | 60 s | 10 to 3600 s |
-| **Packet capture to SD** | 120 s | 10 to 3600 s |
-| **Device discovery** | 60 s | 10 to 3600 s |
-| **Probe requests** | 60 s | 10 to 3600 s |
-| **Drone RID** | 60 s | 10 to 3600 s |
-
-Tick the actions you want and set each length. The node acts on one attacker once per hunt cooldown, 60 seconds by default, and drops a pending response after 15 minutes. **Interrupt scheduled scans** lets a response stop a running scheduled scan. **Pending response** shows what is waiting, and **Cancel pending** drops it. **Auto-capture budget** (512 MB), **Keep free** (256 MB), and **Max capture file** (100 MB) limit the SD space the captures use.
-
-A node with no web UI takes the same settings over the mesh. Add the action values for `attack_resp_mask`: `2` packet capture, `4` device discovery, `8` probe scan, `16` drone Remote ID scan, `32` interrupt the running scan. Triangulation has its own switch:
+A node with no web UI takes the same settings over the mesh with `DETECT_CFG`. [Attack response](Attack-response) lists the `attack_resp_mask` values. Triangulation has its own switch:
 
 ```
 @AH01 DETECT_CFG:{"attack_resp_mask":6,"ar_secs_pcap":300}
@@ -96,7 +86,7 @@ The first line runs a 300-second capture and a device discovery after each confi
 
 ## 6. Get the alert on your phone
 
-Sentinel sends each detection to the mesh as a line such as `AH01: DEAUTH_FLOOD:<src>:<count>:<rssi>`. Any Meshtastic app on your channel shows it. Through the Command Center, **Wi-Fi attacks** and **Deauth / disassoc** notify by default. Four detection types never notify: `RECON`, `KARMA_CAND`, `BEACON_FLOOD`, and `PROBE_FLOOD_BEHAVE`. Set up the channels in [Get alerts on your phone](How-to-get-alerts-on-your-phone).
+Sentinel logs each detection on the SD card. Most detectors also send it to the mesh as a line such as `AH01: DEAUTH_FLOOD:<src>:<count>:<rssi>`. Any Meshtastic app on your channel shows it. Through the Command Center, **Wi-Fi attacks** and **Deauth / disassoc** notify by default. Four detection types never notify: `RECON`, `KARMA_CAND`, `BEACON_FLOOD`, and `PROBE_FLOOD_BEHAVE`. Set up the channels in [Get alerts on your phone](How-to-get-alerts-on-your-phone).
 
 ## Injects
 

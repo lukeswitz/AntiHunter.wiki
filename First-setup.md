@@ -21,10 +21,7 @@ Every unit comes with the same published defaults. Change them before you deploy
 
 ## Two settings that apply to most scans
 
-- The node ignores devices weaker than −95 dBm. Change it with `@ALL CONFIG_RSSI:-80`.
-- Scans that hop channels use channels 1 to 11. Change them with `@ALL CONFIG_CHANNELS:1,6,11`.
-
-Both are described under [Settings](Settings).
+Set the signal filter and the Wi-Fi channels under [Settings](Settings).
 
 ## If you cannot reach the node
 

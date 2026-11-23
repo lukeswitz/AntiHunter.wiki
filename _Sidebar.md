@@ -27,7 +27,8 @@
 
 **Several nodes**
 - [Fleet management](Fleet-management)
-- [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO)
+- [Command Center](Command-Center)
+- [Several sites](Several-sites)
 
 **Find devices**
 - [Target scan](Target-scan)
@@ -65,9 +66,13 @@
 - [Alerts on your phone](How-to-get-alerts-on-your-phone)
 
 **Reference**
-- [Mesh commands](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md)
+- [Command reference](Command-reference)
+- [Mesh commands (full list)](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md)
 - [HTTP API](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md)
 - [Settings](Settings)
+- [Privacy mode](Privacy-mode)
+- [SD card](SD-card)
+- [Time and clock](Time-and-clock)
 - [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver)
 - [USB serial](USB-serial)
 - [Troubleshooting](Troubleshooting)

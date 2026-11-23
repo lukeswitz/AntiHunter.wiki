@@ -1,4 +1,4 @@
-Sentinel watches for Wi-Fi attacks in the background while no other scan is running. It reports deauth floods, evil twins, handshake and PMKID capture, beacon and probe floods, jamming, and disruption of your own mesh channel. It also finds nearby Meshtastic and MeshCore radios and lists the devices that join the node's own access point. It names the tool behind a deauth frame or forged beacon when it recognizes one.
+Sentinel watches for Wi-Fi attacks in the background while no other scan is running. It reports deauth floods, evil twins, handshake and PMKID capture, beacon and probe floods, Wi-Fi Interference, and disruption of your own mesh channel. It also finds nearby Meshtastic and MeshCore radios and lists the devices that join the node's own access point. It names the tool behind a deauth frame or forged beacon when it recognizes one.
 
 <p align="center">
   <img width="880" alt="Sentinel attack detection" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/sentinel.jpg" />
@@ -6,7 +6,7 @@ Sentinel watches for Wi-Fi attacks in the background while no other scan is runn
 
 ## How it works
 
-Sentinel listens on Wi-Fi and matches each frame against a set of detectors. Each detector looks for one attack pattern, such as a burst of deauth frames from one source, or two access points claiming the same network name on different channels. A detection goes to the incident log on SD and, for most detectors, to the mesh. The serial console and the log record what triggered it.
+Sentinel listens on Wi-Fi and matches each frame against a set of detectors. Each detector looks for one attack pattern, such as a burst of deauth frames from one source, or two access points claiming the same network name on different channels. A detection goes to the incident log on SD and, for most detectors, to the mesh. The serial console and the log record what triggered it. A mesh line also needs the **Mesh** switch on (System tab → **Settings** → **Node & mesh** → **Mesh radio** → **Mesh**) and Sentinel running. The switches under Sentinel tab → **Mesh & thresholds** turn off the mesh line of each detector they list.
 
 The detectors are grouped. You turn a whole group on or off with one command.
 
@@ -15,9 +15,9 @@ The detectors are grouped. You turn a whole group on or off with one command.
 | **DoS** | Evil twin, SAE DoS, association-sleep |
 | **Rogue AP** | Evil twin, OWE abuse, Karma / MANA |
 | **Recon** | PMKID harvest, probe flood, forced handshake, Pwnagotchi |
-| **Physical** | FragAttacks, two-channel twin, jamming, jamming baseline |
+| **Physical** | FragAttacks, two-channel twin, Wi-Fi Interference, Interference Baseline |
 | **Mesh** | Mesh channel disruption (self-spoof, channel flood, command audit) |
-| **Devices** | Meshtastic and MeshCore radios |
+| **Mesh Radios** | Meshtastic and MeshCore radios |
 
 Deauth flood, deauth forge, beacon flood, and auth flood run alongside these.
 
@@ -26,7 +26,7 @@ Deauth flood, deauth forge, beacon flood, and auth flood run alongside these.
 For a deauth frame, Sentinel names the tool it recognizes: **Marauder** and a Michael TKIP attack by their frame fingerprint, and **MDK4**, an **ESP Deauther**, **aireplay-ng**, and **bettercap** by their behavior. For a forged beacon, it names the pattern, such as a Karma or Bruce beacon. For a PMKID capture attempt, it names **hcxdumptool** by its handshake replay counter.
 
 - **Confirmed on hardware:** deauth flood, deauth forge, AP-targeted deauth, beacon flood, auth flood, assoc-sleep, SAE DoS, karma, evil twin, probe flood, forced handshake, Meshtastic radios.
-- **Experimental:** OWE abuse, PMKID harvest, FragAttacks, two-channel twin, Wi-Fi interference, interference baseline, mesh disruption, MeshCore radios.
+- **Experimental:** OWE abuse, PMKID harvest, FragAttacks, two-channel twin, Wi-Fi Interference, Interference Baseline, mesh disruption, MeshCore radios.
 - **Tested against:** airgeddon, aireplay-ng, bettercap, wifite, mdk4, angryoxide, eaphammer, hostapd-mana, wifipumpkin3, hcxdumptool, and common ESP32 attack firmware.
 
 Sentinel finds a Pwnagotchi by its advertisement and logs it. A sighting counts toward the **Deauth** and **PMKID** totals, not a counter of its own, and appears in the Recon card.
@@ -41,7 +41,7 @@ Sentinel finds a Pwnagotchi by its advertisement and logs it. A sighting counts 
 | `@ALL SENTINEL_ON` / `SENTINEL_OFF` | Starts or stops Sentinel |
 | `@ALL SENTINEL_BOOT:1` | Starts Sentinel at every power-on. An explicit stop clears this until you set it again |
 | `@ALL SENTINEL_MODE:scan` | Watches all channels. `defend` watches only the node's own channel. After a reboot a Full node always starts in `defend`, because hopping channels would break its own access point. A Headless node starts in the mode it last had, which is `scan` until you change it |
-| `@ALL GROUP:recon:on` | Turns a detector group on or off: `dos`, `rogue`, `recon`, `physical`, `mesh`, `devices`, or `all` |
+| `@ALL GROUP:recon:on` | Turns a detector group on or off: `dos` (DoS), `rogue` (Rogue AP), `recon` (Recon), `physical` (Physical), `mesh` (Mesh), `devices` (Mesh Radios), or `all` |
 | `@AH01 DETECT_CFG:{"meshradio":true}` | Changes one detector setting |
 | `@AH01 SENTINEL_STATUS` | Reports `en=1` when you switched Sentinel on and `run=1` when the detectors are running now. A scan pauses the detectors, so `run` can be `0` while `en` stays `1` |
 
@@ -68,12 +68,12 @@ On the Sentinel tab, **Clear Session** marks the current line count of each dete
 Three cards on the Sentinel tab show what the node is seeing right now:
 
 - **AP Clients** — the devices that have joined this node's Wi-Fi access point, with how many times each one connected.
-- **Mesh Radios Nearby** — the Meshtastic and MeshCore radios the node hears. A radio you mark as known never raises an alert and shows a **known** badge.
+- **Mesh Radios Nearby** — the Meshtastic and MeshCore radios the node hears. A radio you mark as known never raises an alert and shows **(known)** after its type.
 - **Mesh command audit** — every command seen on your own Meshtastic channel, with the radio that sent it. The node logs the source instead of alerting, because a command on a shared channel cannot be told apart from a real one.
 
 ### Marking a radio as known
 
-The radios attached to your nodes are skipped without any setup. Each node learns a peer's radio name from the peer's mesh messages and tells the peer its own radio name with `FLEET_RADIO`. A node keeps what it learned across reboots. Other radios of yours still show up in **Mesh Radios Nearby**, and so does a node's own radio when it runs with no peer. Mark those known so they stop raising alerts.
+The radios attached to your nodes are skipped without any setup. Each node learns a peer's radio name from the peer's mesh messages and tells the peer its own radio name with `FLEET_RADIO`. A node keeps what it learned across reboots. Other radios of yours still show up in **Mesh Radios Nearby**, and so does a node's own radio when it runs with no peer. Mark those known so they stop raising alerts. Set the prefix of your node's own radio name with `@AH01 SELF_RADIO_SET:Meshtastic`. The prefix is 1 to 12 characters.
 
 | Command | Alias | What it does |
 |---|---|---|
@@ -88,9 +88,9 @@ An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<r
 - **Attack response** triangulates, captures packets, or starts a scan after a confirmed attack. See [Attack response](Attack-response).
 - **Karma bait** sends one probe request every 8 seconds to lure fake access points. It is the only detector that transmits. Each probe uses a new random source address and a new random network name of 8 to 16 characters, so a probe does not carry the node ID or the node's own address.
 - **Meshtastic / MeshCore** detection adds a Bluetooth scan. It skips the radios of your nodes. Mark any other radio of yours known.
-- **Interference baseline** alerts when a busy channel suddenly goes silent in `defend` mode. Turn it on with `DETECT_CFG:{"jam_baseline":true}`. The alert is `JAMMING_BASELINE:<ch>:silence:<fps>`, where `fps` is the channel's usual number of frames per second.
+- **Interference Baseline** alerts when a busy channel suddenly goes silent in `defend` mode. Turn it on with `DETECT_CFG:{"jam_baseline":true}`. The alert is `JAMMING_BASELINE:<ch>:silence:<fps>`, where `fps` is the channel's usual number of frames per second.
 
-**Wi-Fi interference** is on by default. It alerts when a channel's noise level jumps. The alert is `JAMMING:<ch>:noise_rise:<db>`, where `db` is how far the noise level rose above the level the node learned. It watches channels 1 to 13. The rise that raises an alert is 8 dB by default. Change it with `DETECT_CFG:{"jam_nf_db":10}`, from 3 to 30. If you move the node, turn it off and on so it relearns the noise level.
+**Wi-Fi Interference** is on by default. It alerts when a channel's noise level jumps. The alert is `JAMMING:<ch>:noise_rise:<db>`, where `db` is how far the noise level rose above the level the node learned. It watches channels 1 to 13. The rise that raises an alert is 8 dB by default. Change it with `DETECT_CFG:{"jam_nf_db":10}`, from 3 to 30. If you move the node, turn it off and on so it relearns the noise level.
 
 ## If Sentinel alerts on your own gear
 
@@ -100,7 +100,7 @@ If your node uses the default network name, it logs an encrypted access point wi
 
 Mark radios that are not attached to a node as known (above). The [allowlist](Target-scan) keeps your own devices out of scan results, baseline alerts, and mesh radio alerts. It does not change evil twin alerts.
 
-In `defend` mode on a busy channel, the interference baseline can fire when the channel goes quiet. Turn it off if that is normal for your site.
+In `defend` mode on a busy channel, the Interference Baseline can fire when the channel goes quiet. Turn it off if that is normal for your site.
 
 ## Reference
 

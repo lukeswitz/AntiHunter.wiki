@@ -32,7 +32,7 @@ Turn on **Interrupt scheduled scans** to let a pending response stop a running s
 
 A Headless node has no web UI. Set its actions with `DETECT_CFG`, using `attack_resp_mask` for the actions (packet capture `2`, device discovery `4`, probe requests `8`, drone RID `16`, interrupt scheduled scans `32`, added together), `ar_secs_trilat`, `ar_secs_pcap`, `ar_secs_device`, `ar_secs_probe`, and `ar_secs_drone` for the lengths in seconds, and `hunt_cooldown_ms` for the cooldown. Triangulation has its own switch, `ATTACKER_TRILAT`, below. A mask of `0` turns the other actions off.
 
-The packet capture an attack response starts is an automatic capture. It is held to the budget and free-space limits on [Packet capture](Packet-capture).
+The packet capture an attack response starts is an automatic capture, and it is held to the budget and free-space limits on [Packet capture](Packet-capture).
 
 ## Turn triangulation on or off over the mesh
 
