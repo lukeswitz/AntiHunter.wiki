@@ -18,7 +18,7 @@ The node saves Wi-Fi or Bluetooth traffic to the SD card as a pcap file that Wir
 
 ## What the file holds
 
-Each Wi-Fi packet carries a radiotap header. For HT frames, the header also carries the MCS field. A Bluetooth capture uses its own link type.
+Each Wi-Fi packet carries the standard radiotap header, which Wireshark reads. A Bluetooth capture uses its own link type.
 
 ## Getting the file
 
@@ -29,13 +29,13 @@ The file lands on the SD card. Download it from the Results tab in the web UI, o
 
 ## Storage limits
 
-A capture stops by itself when its file reaches the file size limit. The node also refuses to start a capture when the SD card has less free space than the free-space floor, or less than 32 MB, whichever is larger.
+A capture stops by itself when its file reaches the **File size limit**. The node also refuses to start a capture when the SD card has less free space than **Keep free**, or less than 32 MB, whichever is larger. One scan runs at a time, so a capture cannot start while another scan runs.
 
 Some captures start without you. [Attack response](Attack-response) starts one after Sentinel confirms an attack, and a vibration scan set to packet capture starts one when the node is moved. The node marks these files `auto` in the file list and puts `auto_` in the file name. Before it starts an automatic capture, it deletes the oldest automatic captures until they fit the budget and the card has the free space the floor asks for. It never deletes a capture you started yourself.
 
 | Setting | What it does | Default | Range | How to change |
 |---|---|---|---|---|
-| File size limit | Largest size of one capture file | 100 MB | 8 to 300 MB | Sentinel tab → **Attack response** → **Max capture file**, or `@ALL PCAP_LIMITS:150` |
+| File size limit | Largest size of one capture file. The web UI calls it **Max capture file** | 100 MB | 8 to 300 MB | Sentinel tab → **Attack response** → **Max capture file**, or `@ALL PCAP_LIMITS:150` |
 | Auto-capture budget | Total space that automatic captures may use | 512 MB | 16 to 262144 MB | Sentinel tab → **Attack response** → **Auto-capture budget**, or `@AH01 PCAP_AUTO:512,256` |
 | Keep free | Free space the node leaves on the card | 256 MB | 0 to 262144 MB | Sentinel tab → **Attack response** → **Keep free**, or the second number in `PCAP_AUTO` |
 

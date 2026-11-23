@@ -1,4 +1,4 @@
-Get a node's alerts on your phone. The quickest way needs no server: a Meshtastic app on your channel shows every message the node sends (see [Alerts with no Command Center](#alerts-with-no-command-center)). The [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) adds real notifications: phone push, ntfy, Signal, Matrix, webhooks, Apple Home and Google Home, and email.
+Get a node's alerts on your phone. The quickest way needs no server: a Meshtastic app on your channel shows every message the node sends (see [Alerts with no Command Center](#alerts-with-no-command-center)). The [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) adds real notifications: phone push, ntfy, Signal, Matrix, webhooks, Apple Home and Google Home, and email. Email works only for the ADS-B and ACARS alert rules today, not for node alerts.
 
 ## What you need
 
@@ -8,6 +8,8 @@ Get a node's alerts on your phone. The quickest way needs no server: a Meshtasti
 ## 1. Choose which events notify
 
 Open Alerts → **Remote alerts** → **Alert sources**. Each row has a **Notify** box and a **Critical** box. Notify sends a normal alert. Critical sends the alert with `CRITICAL:` at the start of the title, and ntfy gives it priority 5. Clear both boxes to send nothing for that row. Click **Save levels**. The same choice applies to every channel below.
+
+Sentinel gives each detection a severity. ALERT means an attack. NOTICE means activity worth a look, and it never notifies. The table names the severity where it matters.
 
 | Row (group) | What triggers it | Starts as |
 |---|---|---|

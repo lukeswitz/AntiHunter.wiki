@@ -2,13 +2,13 @@ The node can erase its settings and SD files on command, or on its own if someon
 
 ## The erase key
 
-Every wipe needs the **erase key**, a password that authorizes the wipe. The node makes one on first start. After you flash, the web flasher shows it when you press **Show my erase key**, and the flash script and `pio run -t upload` print it. **Write it down.** If you flash with **Erase device** on, the node makes a new key. You can change the key under System → Settings → **Danger zone**.
+Every wipe needs the **erase key**, a password that authorizes the wipe. The node makes one on first start. After you flash, the web flasher shows it when you press **Show my erase key**. The command-line flash script (`flashAntihunter.sh`, see [Flash a node](Flash-a-node)) and `pio run -t upload` (PlatformIO, see [Build from source](Build-from-source)) print it. **Write it down.** If you flash with **Erase device** on, the node makes a new key. You can change the key under System → Settings → **Danger zone**.
 
 Until you change the key, the node prints it in a banner on its USB serial port at every start, and a Full node shows it under **Danger zone** → **Your erase key**. After you change the key, the node no longer shows it. If you lose the key, reflash the node with **Erase device** on to get a new one. To change the key in the web UI, enter the current key under **Current key** and the new key under **New erase key**. To change it over the mesh, use `CONFIG_ERASE_PSK` (see below).
 
 ## Wipe from the web UI
 
-Enter the key under **Erase key** and press **Wipe now**.
+Open System tab → **Settings** → **Danger zone**. Enter the key under **Erase key** and press **Wipe now**.
 
 ## Wipe over the mesh
 
