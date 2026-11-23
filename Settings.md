@@ -66,6 +66,7 @@ The access point is the node's own Wi-Fi network, on the Full build. Change it u
 | **Password** | 8 to 63 characters | `antihunt3r123` |
 | **Security** | WPA2/WPA3, or WPA2 only for older devices | WPA2/WPA3 |
 | **Hidden network** | Stops the node broadcasting its network name. You then type the name by hand to connect | Off |
+| **Joinable during scans** | Lets a phone join while a scan runs. Scans return to the access point's channel between channels and hear less | On |
 | **Require login** | Asks for a user name and password on the web UI | Off |
 | **New web password** | 8 to 63 characters, no `:`. The user name is `admin` | The network password |
 
