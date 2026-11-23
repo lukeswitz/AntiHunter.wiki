@@ -26,7 +26,9 @@ Pick a dataset. The tiles above the table give the row count, the number of uniq
 - Click a column heading to sort. The table shows 50 rows at a time. Use **Previous** and **Next**.
 - **Privacy** hides MAC addresses, names and GPS on screen. See [Web UI tour](Web-UI-tour#privacy-mode).
 
-**All devices** and **Probe devices** show rows as they arrive. The pager says **still loading** until the node has sent the whole list. The node saves the devices from the latest scan to its SD card before it sends the list, so the first rows can take a while to appear after a long scan. If the table stays empty for a few seconds, the page says it is still loading.
+**All devices** loads one page of 50 rows at a time. The node sorts, searches and filters the whole list on its SD card and sends only that page. **Next**, **Prev**, a column header and the search box each load a new page. After a long scan, the node first saves the new devices to its SD card, so the first page can take a few seconds.
+
+**Probe devices** shows rows as they arrive. The pager says **still loading** until the node has sent the whole list.
 
 The event datasets, such as **Deauth attacks** and **System log**, load the newest rows first. **Next** loads older rows when you reach the end of what is loaded. The first tile then reads **Rows loaded**.
 
@@ -45,7 +47,7 @@ Under **Collect**, **Campaigns** starts a campaign on this node or several, and 
 ## If something does not work
 
 - If a dataset says **No records found**, nothing has been logged to it yet. If it says **No data available**, the node could not read it. Check the SD card under System tab → **Diagnostics**.
-- If **All devices** loads slowly, wait for **still loading** to go away. The rows you can see are already usable.
+- If **All devices** says it is reading the device list from the SD card, the node is still saving or reading a big list. The page fills in when it is done.
 - If **Clear all data** reports that some datasets failed to clear, check the SD card under System tab → **Settings** → **Storage**, then try again.
 
 See the [HTTP API](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md) for the routes behind each dataset.
