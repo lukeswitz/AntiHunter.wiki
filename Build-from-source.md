@@ -1,8 +1,8 @@
-Flash from the [Web Flasher](https://lukeswitz.github.io/AntiHunter/) unless you want to change the firmware or build a branch. For those, build from source.
+Building from source means compiling the firmware yourself with PlatformIO and flashing the result. Flash from the [Web Flasher](https://lukeswitz.github.io/AntiHunter/) unless you want to change the firmware or build a branch.
 
 ## What you need
 
-PlatformIO, Git, and a USB cable. The C5 builds need PlatformIO Core 6.2.0 or later.
+[PlatformIO Core](https://platformio.org/install/cli), Git, and a USB data cable. The C5 builds need PlatformIO Core 6.2.0 or later. If `pio` finds more than one board, set the port: `pio run -e AntiHunter-full -t upload --upload-port <port>`.
 
 ## Build and flash
 

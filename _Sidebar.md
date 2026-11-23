@@ -17,13 +17,15 @@
 - [Assembly Manual](https://github.com/lukeswitz/AntiHunter/blob/main/hw/Prototype_STL_Files/Antihunter-DIGINODE-AssemblyManual.pdf)
 - [Tier 1 Assembled](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier1-assembled.pdf)
 - [Tier 2 Parts Kit](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier2-parts-kit.pdf)
-- [Tier 3 Populated PCB](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier3-populated-pcb.pdf)
+- [Tier 3 Soldered Core PCB](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier3-populated-pcb.pdf)
 - [Tier 4 Bare PCB](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier4-bare-pcb.pdf)
 
 **Nodes**
 - [DIGI node](DIGI-node)
 - [DIGI C5](DIGI-C5)
 - [RadarNode](RadarNode)
+
+**Several nodes**
 - [Fleet management](Fleet-management)
 - [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO)
 

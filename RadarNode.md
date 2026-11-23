@@ -4,9 +4,9 @@ RadarNode is firmware for a 24 GHz radar node. It detects a moving target, then 
 
 ## How it works
 
-The radar runs continuously. When it confirms a moving target, the node logs a detection to the SD card and sends it to the mesh. If RF enrichment is on and the sweep cooldown has passed, the node also scans Bluetooth and Wi-Fi (2.4 and 5 GHz) and sends the top three devices with the detection.
+The radar runs continuously. When it confirms a moving target, the node logs a detection to the SD card and sends it to the mesh. RF enrichment is a setting that adds a scan of the devices nearby to each detection. When it is on and the sweep cooldown (the minimum time between those scans) has passed, the node scans Bluetooth and Wi-Fi (2.4 and 5 GHz) and sends the top three devices with the detection.
 
-A detection carries the target's distance, speed, angle, direction, and class, plus the devices seen at that moment. The target class is `UNKNOWN`, `PERSON`, or `VEHICLE`; a new track reads `UNKNOWN` until the node has seen enough frames to vote.
+A detection carries the target's distance, speed, angle, direction, and class, plus the devices seen at that moment. The target class is `UNKNOWN`, `PERSON`, or `VEHICLE`; a new track (one target followed over time) reads `UNKNOWN` until the node has seen enough radar frames to decide its class.
 
 ## Alarm
 
