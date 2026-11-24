@@ -12,7 +12,7 @@ The web UI is the page the Full build serves on the node's own Wi-Fi access poin
 - **Data** — the logs stored on SD. The menu on the left lists the datasets: **All devices**, **Probe devices**, **Probe events**, **Deauth attacks**, **Drone detections**, **Vibration events**, **Baseline stats**, **System log**, and **Sentinel incidents**. Under **Collect**, **Campaigns** starts and exports [campaigns](Campaigns). Each dataset has a filter box, a time range, **Export**, and **Clear dataset**. A campaign and a From and To time also filter every dataset. **Clear all data** clears every dataset at once. See [Data explorer](Data-explorer).
 - **Sentinel** — background attack detection, its detectors, the activity cards, and the incident log. See [Sentinel](Sentinel).
 
-On a phone, the tabs sit in a bar at the bottom of the screen.
+On a phone, the five tabs fit in one row at the top of the screen.
 
 ## System tab
 
