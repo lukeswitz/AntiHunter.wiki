@@ -47,7 +47,7 @@ Under **Collect**, **Campaigns** starts a campaign on this node or several, and 
 ## If something does not work
 
 - If a dataset says **No records found**, nothing has been logged to it yet. If it says **No data available**, the node could not read it. Check the SD card under System tab → **Diagnostics**.
-- If **All devices** says it is reading the device list from the SD card, the node is still saving or reading a big list. The page fills in when it is done.
+- If a dataset says it is reading the list from the SD card, the node is still saving or reading a big list. The rows on screen stay, and **Previous** and **Next** wait until the page arrives.
 - If **Clear all data** reports that some datasets failed to clear, check the SD card under System tab → **Settings** → **Storage**, then try again.
 
 See the [HTTP API](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md) for the routes behind each dataset.
