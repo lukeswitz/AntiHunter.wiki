@@ -16,7 +16,7 @@ Change the band under System → Settings → **Scanning** → **Band**, or with
 
 ## Flashing
 
-Flash from the **Experimental — XIAO ESP32-C5** channel of the [Web Flasher](https://lukeswitz.github.io/AntiHunter/), or build the C5 environments from the `feat/c5` branch. See [Build from source](Build-from-source).
+Flash from the **Beta — XIAO ESP32-C5** channel of the [Web Flasher](https://lukeswitz.github.io/AntiHunter/), or build the C5 environments from the `feat/c5` branch. See [Build from source](Build-from-source).
 
 ## Known limits
 

@@ -5,7 +5,7 @@ You flash AntiHunter from your browser, with nothing to install. You can also bu
 1. Open the [Web Flasher](https://lukeswitz.github.io/AntiHunter/) in Chrome or Edge on a desktop. Other browsers cannot flash.
 2. Attach all three antennas before you power on the node.
 3. Plug the node into USB.
-4. Pick a channel: **Stable**, **Beta**, or **Experimental — XIAO ESP32-C5**.
+4. Pick a channel: **Stable**, **Beta**, or **Beta — XIAO ESP32-C5**.
 5. Pick **Full** (with the web UI) or **Headless** (mesh and serial only). See [Full or Headless](Full-or-Headless).
 6. Tick **Erase device** for a clean flash. A clean flash makes a new [erase key](Secure-wipe), the password every wipe command needs.
 7. Select **Connect & Flash** and choose the serial port.
