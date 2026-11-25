@@ -16,7 +16,7 @@ This page follows the [field exercise](Field-exercises) layout.
 
 ## Setup
 
-1. **Power.** Use a regulated 5 V supply wired to the car, or a battery pack sized for how long you will leave it. For the smallest radio footprint, flash the Headless build. It has no Wi-Fi access point. See [Full or Headless](Full-or-Headless).
+1. **Build.** For the smallest radio footprint, flash the Headless build. It has no Wi-Fi access point. See [Full or Headless](Full-or-Headless).
 2. **Movement alert.** It is on by default. Confirm it in System → Settings → **Sensors & power** → **Mesh alert**, or send `@AH01 VIBRATION_ON`.
 3. **Scan on a bump.** Choose the recording the node starts when it moves. In the web UI, open System → Settings → **Sensors & power** → **Scan on vibration**. Over the mesh, send `@AH01 VIBSCAN_SET:1:8:300:600`. This runs a 300-second packet capture and then waits 600 seconds before it can run again.
 4. **Check.** Send `@AH01 VIBSCAN_STATUS`. The node replies `VIBSCAN_STATUS: En:1 Mode:8 Dur:300s Cd:600s Pre:0`.
@@ -39,7 +39,7 @@ To stage it live, have the red cell tap or lift the node. Use only phones and de
 - Was a packet capture the right recording? Device discovery (`1`) lists the phones and tags that were present instead.
 - If the node is taken, should it erase itself? See [Secure wipe](Secure-wipe).
 
-Read the results from the [Data tab](Web-UI-tour) or with `@AH01 SUMMARY`.
+Read the results with `@AH01 SUMMARY`, or from the [Data tab](Web-UI-tour) on a Full node.
 
 ## Reference
 

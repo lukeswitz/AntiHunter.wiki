@@ -2,7 +2,7 @@ A heartbeat is a short status line a node sends to the mesh on a timer, so you k
 
 ## Status heartbeat
 
-The status heartbeat is off by default. When you turn it on, the node sends this line every few minutes:
+The status heartbeat is off by default. When you turn it on, the node sends this line at the interval you set:
 
 ```
 AH01: Time:2026-11-23_18:05:00 Temp:41.0C GPS:<lat>,<lon>

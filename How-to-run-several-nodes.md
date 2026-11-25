@@ -46,7 +46,7 @@ On a Full or Headless node, type `FLEET` in a USB serial monitor. The node print
 
 ## 4. Command the other nodes from one node
 
-Any node can start, stop, and check scans on the other nodes. You give the command to one node, and it puts the command on the mesh. The radios carry it to the node you name, or to every node with `ALL`. A Full node takes the command from its web UI, its USB serial port, or its HTTP API. A Headless node takes it on its USB serial port. [Fleet management](Fleet-management) lists every way in. This section uses USB serial:
+Any node can start, stop, and check scans on the other nodes. You give the command to one node, and it puts the command on the mesh. The radios carry it to the node you name, or to every node with `ALL`. A Full node takes the command from its web UI, its USB serial port, or its HTTP API. A Headless node takes it on its USB serial port. The Command Center sends commands to each node over the mesh. [Fleet management](Fleet-management) lists every way in. This section uses USB serial:
 
 1. Open a USB serial monitor on the node at `115200`.
 2. Type `FLEET_SEND:<node> <command>`, with a space between the node and the command:
@@ -101,8 +101,8 @@ To see or delete another node's schedule, pick it under **Schedules on another n
 Over the mesh, send each node its own `SCHED_ADD`. This runs a daily 10-minute Wi-Fi device scan on AH02 and Drone RID on AH03:
 
 ```
-@AH02 SCHED_ADD:2026-10-07T21:00|86400|/sniffer|detection=device-scan&deviceScanMode=0&secs=600
-@AH03 SCHED_ADD:2026-10-07T21:00|86400|/drone|secs=600
+@AH02 SCHED_ADD:2027-06-01T21:00|86400|/sniffer|detection=device-scan&deviceScanMode=0&secs=600
+@AH03 SCHED_ADD:2027-06-01T21:00|86400|/drone|secs=600
 ```
 
 See [Scheduled scans](Scheduled-scans) for every field. The same `SCHED_ADD` sent twice adds one entry.

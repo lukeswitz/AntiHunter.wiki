@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Players | **Operator:** sets up the node and reads the morning report. **Red cell:** walks onto the site after dark carrying a phone or Bluetooth tag they own. |
-| Kit | One node with an SD card, a regulated 5 V supply or a battery pack sized for the night, and a spot with a view of the area |
+| Kit | One node with an SD card, and a spot with a view of the area |
 | Time | One night, plus 30 minutes to debrief |
 
 This page follows the [field exercise](Field-exercises) layout.

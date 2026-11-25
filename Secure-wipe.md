@@ -22,7 +22,7 @@ Five wrong answers lock erase commands for 10 minutes. A node answers one `ERASE
 
 ## Erase commands over the mesh
 
-Every command below takes an answer, which you compute from a fresh token as shown above. `CONFIG_ERASE_PSK` is the exception. It carries the key itself in clear text, so send it only on your own encrypted channel.
+Every command below takes an answer, which you compute from a fresh token as shown above, except `AUTOERASE_STATUS` and `CONFIG_ERASE_PSK`. `CONFIG_ERASE_PSK` carries the key itself in clear text, so send it only on your own encrypted channel.
 
 | Command | What it does |
 |---|---|
@@ -62,11 +62,11 @@ After you turn it on, the node waits for the setup period before it arms. When i
 | Detection window | 20 s | 10 to 60 s |
 | Trigger cooldown | 5 min | 5 to 60 min |
 
-To set all five over the mesh, put them before the answer: `@AH01 AUTOERASE_ENABLE:120:30:3:20:300:<answer>`. The fields are in table order, in seconds, so the 5 minute cooldown is `300`. If you send fewer than five, the node ignores them and keeps the stored values.
+To set all five over the mesh, put them before the answer: `@AH01 AUTOERASE_ENABLE:120:30:3:20:300:<answer>`. The fields are in table order, with times in seconds, so the 5 minute cooldown is `300`. If you send fewer than five, the node ignores them and keeps the stored values.
 
 ## If an erase command is refused
 
-The node refuses erase commands until an erase key is set. Set one under **Danger zone**. Over the mesh, the token expires after 5 minutes. Request a new one if it expired, and wait out the 10-minute lock after five wrong answers.
+Over the mesh, the token expires after 5 minutes. Request a new one if it expired, and wait out the 10-minute lock after five wrong answers.
 
 ## Reference
 

@@ -103,12 +103,12 @@ The [Sentinel](Sentinel) page lists every alert label.
 ## Debrief
 
 - Which alerts came from your own gear? Add them to the known radios or the allow list (step 4).
-- Did attack response start the capture and the hunt? Check the **Incidents** tab.
+- Did attack response start the capture and the hunt? Check Sentinel tab → **Incidents**.
 - How long did the alert take to reach the operator's phone?
 
 If Sentinel stays quiet:
 
 - If `SENTINEL_STATUS` shows `en=0`, send `SENTINEL_ON`.
-- If the attack type you expect never appears, check that its group is on in the **Detectors** tab. Attack response runs only for a confirmed attack, so also check the **Incidents** tab.
+- If the attack type you expect never appears, check that its group is on under Sentinel tab → **Detectors**. Attack response runs only for a confirmed attack, so also check Sentinel tab → **Incidents**.
 - If an attack response does nothing, check that its action has a tick, the attacker's MAC was known, and (for packet capture) an SD card is in the node. `PCAP_ACK:NOSD` means there is no card.
 - If it alerts on a Meshtastic radio that is yours, add it with `RADIO_KNOWN_ADD`.

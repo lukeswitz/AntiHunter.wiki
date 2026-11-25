@@ -26,7 +26,7 @@ You control a node in any of these ways:
 - **Web UI** — a web page the node serves on its own Wi-Fi access point. Full builds only.
 - **Mesh commands** — text messages sent from any Meshtastic radio on the node's channel. Full and Headless builds.
 - **USB serial** — a serial monitor at 115200 baud.
-- **Command Center** — a server that draws a whole fleet of nodes on one map and automates their scans. See the [Command Center repository](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO).
+- **Command Center** — a server that draws a whole fleet of nodes on one map and automates their scans. Full and Headless builds. See [Command Center](Command-Center).
 
 One node works on its own. Several nodes on the same mesh share scans and, with GPS, triangulate a device's position. See [Fleet management](Fleet-management).
 

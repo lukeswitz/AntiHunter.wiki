@@ -42,7 +42,7 @@ Scan the channel the traffic is on. Check that the device is not below the signa
 
 ## Scheduled scans never run
 
-A Headless node runs schedules only once its clock is set, from GPS or over the mesh. Confirm the clock is set and the scheduled time is in the future. A repeating schedule has a 600-second minimum interval.
+A Headless node runs schedules only once its clock is set, from GPS or with `SETTIME` on USB serial. Confirm the clock is set and the scheduled time is in the future. A repeating schedule has a 600-second minimum interval.
 
 ## The node resets or behaves oddly on battery
 

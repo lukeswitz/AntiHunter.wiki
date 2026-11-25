@@ -35,7 +35,7 @@ See [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle) for the full exercise.
 
 ## Auto-erase on tamper
 
-Auto-erase wipes the node's settings and SD files if it is moved while auto-erase is on. It needs an SD card and the erase key, a password you set that authorizes every wipe. [Secure wipe](Secure-wipe) explains how to turn it on, the three timers, and how many vibrations it needs.
+Auto-erase wipes the node's settings and SD files if it is moved while auto-erase is on. It needs an SD card and the erase key, a password you set that authorizes every wipe. [Secure wipe](Secure-wipe) explains how to turn it on, its timers, and how many vibrations it needs.
 
 ## If a scan starts on its own too often
 

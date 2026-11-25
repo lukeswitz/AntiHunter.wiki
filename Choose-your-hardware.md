@@ -7,7 +7,7 @@ The [store](https://lectronz.com/stores/antihunter) sells nodes at four tiers.
 | Tier | What's included | What you supply |
 |---|---|---|
 | **Bare PCB** ([note](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier4-bare-pcb.pdf)) | One empty board | All parts, soldering, radio setup, a [FAT32](Hardware-and-BOM) SD card |
-| **Soldered Core PCB** ([note](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier3-populated-pcb.pdf)) | Board with all parts soldered, 8 GB card, Meshtastic flashed on the radio, whip antennas | Regulated 5 V power, optional enclosure and antennas |
+| **Soldered Core PCB** ([note](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier3-populated-pcb.pdf)) | Board with all parts soldered, 8 GB card, Meshtastic flashed on the radio, Wi-Fi, LoRa and GPS antennas | Regulated 5 V power, optional enclosure |
 | **Parts Kit** ([note](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier2-parts-kit.pdf)) | Every part loose, except the GPS antenna and batteries | Assembly, radio setup, two 18650 cells, GPS antenna |
 | **Assembled** ([note](https://github.com/lukeswitz/AntiHunter/blob/main/docs/note-tier1-assembled.pdf)) | Built and tested, with card, GPS antenna, and Meshtastic flashed on the radio | Two 18650 cells |
 

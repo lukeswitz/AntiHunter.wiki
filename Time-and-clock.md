@@ -2,7 +2,7 @@ A node keeps the time with a DS3231 real-time clock, a chip that keeps counting 
 
 ## Why the clock matters
 
-- Scheduled scans need the time. A scheduled scan runs only after the node knows the time, from GPS, its real-time clock, or a web UI visit. See [Scheduled scans](Scheduled-scans).
+- Scheduled scans need the time. A scheduled scan runs only after the node knows the time, from GPS or its real-time clock. See [Scheduled scans](Scheduled-scans).
 - Logs, capture file names, results and heartbeats show local time.
 - The **Results** timeline dates each event with the time the node recorded it. A wrong clock puts events on the wrong dates.
 

@@ -1,19 +1,41 @@
-AntiHunter comes in two builds. Both run the same detectors. They differ in how you control the node and how much radio footprint it has.
+AntiHunter comes in two builds. Full runs a Wi-Fi access point with a web UI on it. Headless has no access point, and you control it over the mesh or USB serial. Both run the same detectors, with one exception in the table.
 
 | | Full | Headless |
 |---|---|---|
-| Control | Web UI, HTTP API, serial, mesh | Serial, mesh |
+| Wi-Fi access point | Yes. Visible unless you turn on **Hidden network** | None |
+| Web UI and HTTP API | Yes | No |
+| Mesh commands and USB serial | Yes | Yes |
+| [Command Center](Command-Center) | Yes | Yes |
 | Results | Results tab and `/last_results.txt` on SD | `/last_results.txt` on SD |
-| Scheduled scans | Yes | Yes, once the clock is set |
-| Radio footprint | Access point beacons, unless hidden | None |
+| Logs and packet captures | Download in the web UI, or take out the SD card | Take out the SD card |
+| Allowlist | Set in the web UI | No command sets it |
+| Alert when someone copies the node's access point | Yes | No. It has no access point |
+| Scheduled scans | Yes, once the clock is set | Yes, once the clock is set |
 
 Both builds set a new random Wi-Fi station address, Wi-Fi access point address, and Bluetooth address every time they start, before the radios turn on. The node's own scans and probes therefore do not send the addresses burned into the chip.
 
 ## Which to flash
 
-Flash **Full** for the web UI and the HTTP API, if you can reach the node's Wi-Fi access point.
+Flash **Headless** when the node must not show up as a Wi-Fi network, or when you control it from a Command Center or a radio on your channel.
 
-Flash **Headless** when you want the smallest radio footprint, so the node has no access point to find. You control it over the mesh or over USB serial. Set its clock from GPS or over the mesh before scheduled scans will run.
+Flash **Full** when you want any of these on that node:
+
+- The web UI or the [HTTP API](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md)
+- Its logs and packet captures downloaded over Wi-Fi
+- The [allowlist](Target-scan)
+- An alert when someone copies its access point
+
+Full and Headless nodes work together on one channel.
+
+## With a Command Center
+
+Every node can be Headless. The [Command Center](Command-Center) talks to nodes over the mesh, through a Meshtastic radio on its USB port. It never uses a node's access point or web UI.
+
+It keeps and exports the detections the nodes send it. Full logs and packet captures stay on each node's SD card.
+
+## Headless clock
+
+Scheduled scans need the clock. A Headless node sets it from GPS, or from `SETTIME:<unix seconds>` on USB serial. See [Time and clock](Time-and-clock).
 
 ## Changing your mind
 

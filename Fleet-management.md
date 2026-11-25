@@ -19,12 +19,14 @@ On a Full or Headless node, type `FLEET` in a USB serial monitor at `115200`. Th
 
 ## Send a command to another node
 
+A fleet does not need a Full node. See [Full or Headless](Full-or-Headless).
+
 | From | How | Build |
 |---|---|---|
 | The web UI | **Status**, **Stop** and **Schedules** on each node in the **Fleet** card. Scan tab → **Schedule** → **Fleet plan** for scans. The scheduler's node picker. Campaigns on several nodes. Remote calibration | Full |
 | USB serial | `FLEET_SEND:<node> <command>`, with a space between the node and the command | Full and Headless |
 | HTTP | `POST /api/fleet/send` with `node` and `cmd`. See the [API reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md) | Full |
-| A radio on your channel | The command with `@<node>` in front, such as `@AH02 STATUS`. This is an ordinary mesh command, not a fleet command | Full and Headless |
+| A radio on your channel, or the [Command Center](Command-Center) | The command with `@<node>` in front, such as `@AH02 STATUS`. This is an ordinary mesh command, not a fleet command | Full and Headless |
 
 For example, type this in a USB serial monitor on AH01:
 

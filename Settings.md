@@ -44,7 +44,7 @@ Relaxed saves power and misses brief signals. Aggressive hears more and uses mor
 
 ## Clearing saved data
 
-These commands delete what the node has learned. Each one works on one node, so send it to a node ID.
+These commands delete what the node has learned. Send one to a node ID, or to `@ALL` for every node.
 
 | Command | What it deletes | Reply |
 |---|---|---|
@@ -82,7 +82,7 @@ Changing the web password needs the current one. Five wrong passwords lock chang
 
 ## Battery Saver
 
-Battery Saver stops scanning and sends only a heartbeat. It pauses Sentinel, turns off Bluetooth, and lowers the CPU clock from 240 MHz to 80 MHz. Turn it on under **Sensors & power**, or with `@AH01 BATTERY_SAVER_START:10` for a 10-minute heartbeat. The heartbeat is 1 to 30 minutes, and the default is 5. `@AH01 BATTERY_SAVER_STOP` returns the node to normal operation, restores the clock, and resumes Sentinel. `@AH01 BATTERY_SAVER_STATUS` reports the state.
+Battery Saver stops scanning and sends only a heartbeat. It pauses Sentinel, turns off Bluetooth, and lowers the CPU clock from 240 MHz to 80 MHz. Turn it on under **Sensors & power**, or with `@AH01 BATTERY_SAVER_START:10` for a 10-minute heartbeat. Its heartbeat is 1 to 30 minutes, and the default is 5. `@AH01 BATTERY_SAVER_STOP` returns the node to normal operation, restores the clock, and resumes Sentinel. `@AH01 BATTERY_SAVER_STATUS` reports the state.
 
 ## Reference
 

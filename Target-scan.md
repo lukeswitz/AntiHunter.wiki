@@ -34,11 +34,11 @@ Each target sends at most one mesh alert every 30 seconds, unless its signal cha
 
 ## Allowlist
 
-The allowlist holds devices the target scan and [baseline](Baseline-anomaly) ignore, such as your own gear. Add entries under Scan tab → **Allow list**.
+The allowlist holds devices that the target scan, the [baseline](Baseline-anomaly), and mesh radio alerts ignore, such as your own gear. Add entries under Scan tab → **Allow list**.
 
 ## If a target never alerts
 
-Confirm the device is on a channel you are scanning, and that it is not on the allowlist. A device weaker than the signal filter is dropped before it is checked. The filter is the weakest signal the node accepts, so lowering it to `-90` with `@ALL CONFIG_RSSI:-90` lets weaker devices through. See [Settings](Settings).
+Confirm the device is on a channel you are scanning, and that it is not on the allowlist. A device weaker than the signal filter is dropped before it is checked. The filter is the weakest signal the node accepts, so lowering it to `-100` with `@ALL CONFIG_RSSI:-100` lets weaker devices through. See [Settings](Settings).
 
 ## Reference
 

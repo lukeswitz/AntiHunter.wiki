@@ -6,3 +6,5 @@ The Command Center is a server that shows every node on one map and automates sc
 4. Open **Map** for the live nodes, and **Nodes** for each node's status, site, last seen, location, and temperature.
 
 One Command Center install has one local radio. Its radio must be on the same channel as the nodes.
+
+The Command Center reaches nodes over the mesh, so it works with Full and Headless nodes. See [Full or Headless](Full-or-Headless).
