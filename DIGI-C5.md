@@ -1,6 +1,6 @@
 The DIGI C5 puts a XIAO ESP32-C5 on the same PCB in place of the XIAO ESP32-S3, with the same footprint, peripherals, and mesh. Its Wi-Fi covers 2.4 GHz and 5 GHz, and its Bluetooth covers 2.4 GHz. The S3 covers 2.4 GHz only. The C5 runs every DIGI feature, and this page covers the differences.
 
-> **Beta.** Breadboard the C5 and test it before you solder anything. A C5 soldered into a PCB can go back to the stable S3 firmware only by desoldering it and fitting an ESP32-S3.
+> **Beta.** Fit the XIAO on pin headers and you can swap the S3 and C5 modules by hand. The [socketed housings](https://github.com/lukeswitz/AntiHunter/tree/main/hw/Prototype_STL_Files) have the taller USB opening this needs, and the [parts list](https://github.com/lukeswitz/AntiHunter/blob/main/hw/Prototype_STL_Files/BOM-Links.md) names the sockets. A C5 soldered straight into the PCB can go back to the stable S3 firmware only by desoldering it and fitting an ESP32-S3.
 
 ## Bands and channels
 
