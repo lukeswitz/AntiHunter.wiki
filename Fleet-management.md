@@ -19,7 +19,7 @@ On a Full or Headless node, type `FLEET` in a USB serial monitor at `115200`. Th
 
 ## Send a command to another node
 
-A fleet does not need a Full node. See [Full or Headless](Full-or-Headless).
+One Full node can control Headless nodes from its web UI. A fleet with no Full node works from the other rows. See [Full or Headless](Full-or-Headless#with-several-nodes).
 
 | From | How | Build |
 |---|---|---|

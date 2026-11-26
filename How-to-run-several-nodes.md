@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Players | **Operator:** commands the fleet from one node or the Command Center. **Red cell:** walks the perimeter carrying a Bluetooth tag they own. |
-| Kit | Two or more flashed nodes with the LoRa region set ([Meshtastic radio setup](Meshtastic-radio-setup)). Three or more with GPS to locate a device. For the map, the [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) with a Meshtastic radio on its USB port |
+| Kit | Two or more flashed nodes with the LoRa region set ([Meshtastic radio setup](Meshtastic-radio-setup)). One [Full](Full-or-Headless#with-several-nodes) node can control the rest from its web UI, so the others can be Headless. Three or more with GPS to locate a device. For the map, the [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) with a Meshtastic radio on its USB port |
 | Time | 90 minutes |
 
 This page follows the [field exercise](Field-exercises) layout.
