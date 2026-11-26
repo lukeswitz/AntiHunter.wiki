@@ -28,7 +28,7 @@ This page follows the [field exercise](Field-exercises) layout.
 
    ```
    @AH01 VIBRATION_ON
-   @AH01 VIBSCAN_SET:1:1:300:600
+   @AH01 VIBSCAN_SET:1:device-scan:300:600
    ```
 4. **Power.** On battery, Battery Saver stops scanning between heartbeats. Leave it off for a continuous watch.
 

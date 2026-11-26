@@ -15,7 +15,7 @@ The Start pages, in order, take you from choosing hardware to a working node. Ea
 | Node | Board | Covers | Status |
 |---|---|---|---|
 | [DIGI](DIGI-node) | ESP32-S3 | Wi-Fi and Bluetooth, 2.4 GHz | Stable |
-| [DIGI C5](DIGI-C5) | ESP32-C5 | Wi-Fi on 2.4 and 5 GHz, Bluetooth on 2.4 GHz | Testing |
+| [DIGI C5](DIGI-C5) | ESP32-C5 | Wi-Fi on 2.4 and 5 GHz, Bluetooth on 2.4 GHz | Beta |
 | [RadarNode](RadarNode) | ESP32-C5 | 24 GHz radar, then a Wi-Fi and Bluetooth sweep | Experimental |
 | SDR node | ESP32-S3 | Wideband radio capture | In development |
 

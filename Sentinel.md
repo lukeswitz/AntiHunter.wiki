@@ -12,7 +12,7 @@ The detectors are grouped. You turn a whole group on or off with one command.
 
 | Group | Detectors |
 |---|---|
-| **DoS** | Evil twin, SAE DoS, association-sleep |
+| **DoS** | SAE DoS, association-sleep |
 | **Rogue AP** | Evil twin, OWE abuse, Karma / MANA |
 | **Recon** | PMKID harvest, probe flood, forced handshake, Pwnagotchi |
 | **Physical** | FragAttacks, two-channel twin, Wi-Fi Interference, Interference Baseline |

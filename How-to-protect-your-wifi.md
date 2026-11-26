@@ -75,10 +75,10 @@ The node replies `DETECT_CFG_ACK:OK`. A switch is on for `true` or `1` and off f
 
 Attack response is off until you turn it on. After Sentinel confirms an attack, it runs the actions you tick under Sentinel tab → **Attack response**. [Attack response](Attack-response) lists the actions, their lengths, and their limits.
 
-A node with no web UI takes the same settings over the mesh with `DETECT_CFG`. [Attack response](Attack-response) lists the `attack_resp_mask` values. Triangulation has its own switch:
+A node with no web UI takes the same settings over the mesh with `DETECT_CFG`. [Attack response](Attack-response) lists the action names. Triangulation has its own switch:
 
 ```
-@AH01 DETECT_CFG:{"attack_resp_mask":6,"ar_secs_pcap":300}
+@AH01 DETECT_CFG:{"attack_resp":"pcap,device-scan","ar_secs_pcap":300}
 @AH01 ATTACKER_TRILAT:1
 ```
 

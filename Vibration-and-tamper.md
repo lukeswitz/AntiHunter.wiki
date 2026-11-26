@@ -7,7 +7,7 @@ The sensor is a small switch on the board that reacts to a knock or a lift. Each
 ## Start
 
 - **Web UI:** System → Settings → **Sensors & power**. **Mesh alert** and **Scan on vibration** are there.
-- **Over mesh:** `@AH01 VIBRATION_ON` turns the alert on, and `@AH01 VIBSCAN_SET:1:1:300:600` turns the scan on. `@AH01 VIBRATION_STATUS` and `@AH01 VIBSCAN_STATUS` report the settings.
+- **Over mesh:** `@AH01 VIBRATION_ON` turns the alert on, and `@AH01 VIBSCAN_SET:1:device-scan:300:600` turns the scan on. `@AH01 VIBRATION_STATUS` and `@AH01 VIBSCAN_STATUS` report the settings.
 
 ## Settings
 
@@ -19,12 +19,12 @@ The sensor is a small switch on the board that reacts to a knock or a lift. Each
 
 ## Scan on vibration
 
-Pick the scan, how long it runs, and how long to wait before it can run again. `@AH01 VIBSCAN_SET:1:8:300:600` turns it on and runs a 300-second packet capture, with a 600-second cooldown. The node replies `VIBSCAN_ACK:OK En:1 Mode:8 Dur:300s Cd:600s Pre:0`.
+Pick the scan, how long it runs, and how long to wait before it can run again. `@AH01 VIBSCAN_SET:1:pcap:300:600` turns it on and runs a 300-second packet capture, with a 600-second cooldown. The node replies `VIBSCAN_ACK:OK En:1 Mode:8 Dur:300s Cd:600s Pre:0`.
 
 | Value | Meaning |
 |---|---|
 | `1` | On (`0` off) |
-| `8` | Which scan: `1` device discovery, `2` probe, `3` MAC tracer, `4` target, `5` drone, `6` deauth, `7` baseline, `8` packet capture. `0` starts none |
+| `pcap` | Which scan: `device-scan`, `probe-scan`, `randomization-detection` (MAC tracer), `target-scan`, `drone-detection`, `deauth`, `baseline`, or `pcap` (packet capture). `none` starts none. The numbers `1` to `8` in that order, and `0`, also work |
 | `300` | Scan length in seconds. `0` runs until `STOP`, except packet capture, which needs a set number |
 | `600` | Seconds before it can trigger again, 5 to 86400 |
 | `1` (fifth, optional) | `1` lets the vibration scan interrupt a [scheduled scan](Scheduled-scans). The interrupted scan resumes afterward if at least 10 seconds of it were left. `0` means a vibration during any running scan does not start a new one. Left out, the node keeps the stored setting |

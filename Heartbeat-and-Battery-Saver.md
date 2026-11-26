@@ -32,7 +32,7 @@ It shows `GPS:N/A` when the node has no fix.
 | Setting | Value |
 |---|---|
 | Start | System tab → **Settings** → **Sensors & power** → **Battery saver**. Or `@AH01 BATTERY_SAVER_START:10` |
-| Interval | 1 to 30 minutes. The default is 5 |
+| Interval | 1 to 30 minutes. The default is 30 |
 | Stop | The same switch, or `@AH01 BATTERY_SAVER_STOP`. The clock returns to 240 MHz and Sentinel resumes |
 | Check | `@AH01 BATTERY_SAVER_STATUS` replies with `Enabled`, the interval and the time to the next heartbeat |
 
