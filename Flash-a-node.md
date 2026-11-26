@@ -16,7 +16,7 @@ You flash AntiHunter from your browser, with nothing to install. You can also bu
 ```bash
 curl -fsSL -o flashAntihunter.sh https://raw.githubusercontent.com/lukeswitz/AntiHunter/main/Dist/flashAntihunter.sh
 chmod +x flashAntihunter.sh
-./flashAntihunter.sh        # -e erases first, -c sets device parameters, -l lists firmware
+./flashAntihunter.sh        # -e erases first, -c sets device parameters, -n sets them without flashing, -l lists firmware
 ```
 
 The script first shows the [legal disclaimer](https://github.com/lukeswitz/AntiHunter/blob/main/docs/legal-disclaimer.md) and flashes only after you type `yes`.
