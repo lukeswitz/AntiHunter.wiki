@@ -25,13 +25,19 @@ Flash **Full** when you want any of these on that node:
 - The [allowlist](Target-scan)
 - An alert when someone copies its access point
 
-Full and Headless nodes work together on one channel.
+## With several nodes
 
-## With a Command Center
+You need the web UI on one node at most. Full and Headless nodes work together on one channel, so pick one of these setups:
 
-Every node can be Headless. The [Command Center](Command-Center) talks to nodes over the mesh, through a Meshtastic radio on its USB port. It never uses a node's access point or web UI.
+| Setup | How you control the nodes |
+|---|---|
+| One Full node, the rest Headless | Join the Full node's Wi-Fi. System tab → **Fleet** lists every node, with **Status**, **Stop** and **Schedules** for each. Scan tab → **Schedule** → **Fleet plan** puts scans on any node. The Full node sends each command to the others over the mesh |
+| A [Command Center](Command-Center), every node Headless | The Command Center sends commands over the mesh, through a Meshtastic radio on its USB port. It never uses a node's access point or web UI |
+| No web UI, every node Headless | Send commands such as `@AH02 STATUS` from any radio on your channel |
 
-It keeps and exports the detections the nodes send it. Full logs and packet captures stay on each node's SD card.
+With one Full node, only that node shows up as a Wi-Fi network. Keep it with you, and put the Headless nodes in the field. From its web UI you start, stop and schedule scans on the other nodes, run campaigns, and calibrate them. Settings and erase commands go to each node directly, with `@<node>` from a radio on your channel. See [Fleet management](Fleet-management).
+
+The Command Center keeps and exports the detections the nodes send it. Full logs and packet captures stay on each node's SD card.
 
 ## Headless clock
 
