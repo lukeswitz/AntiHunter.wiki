@@ -12,8 +12,7 @@ The node alerts when something moves nearby. A wall weakens the signal but does 
 1. **State**: **Movement** or **All quiet**, and the movement level. `1.00x` is the alert line.
 2. **Last few seconds**: the movement level over time. The dashed line is the alert line.
 3. **Whole session**: each block covers the time shown under the strip. Brighter blocks had more movement.
-4. **Counts**: how many times movement triggered, when it last moved, and how long the scan has run.
-5. **Movement log**: each movement with its time, length and peak.
+4. **Movement log**: each movement with its time, length and peak.
 
 ## How it works
 

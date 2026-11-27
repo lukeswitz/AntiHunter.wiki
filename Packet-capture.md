@@ -8,10 +8,9 @@ The node saves Wi-Fi or Bluetooth traffic to the SD card as a pcap file that Wir
 </p>
 
 1. **Settings**: the radio and the duration in seconds. **Advanced** holds the channels, the dwell time and the largest file size.
-2. **Start Capture**: starts writing the file to the SD card. On a phone the button stays at the bottom of the screen.
-3. **Recording**: the capture in progress. The dot shows it is still recording.
-4. **Download**: saves the file to your computer or phone. The bin icon deletes it.
-5. **AUTO**: a capture that attack response or a vibration scan started.
+2. **Recording**: the capture in progress. The dot shows it is still recording.
+3. **Download**: saves the file to your computer or phone. The bin icon deletes it.
+4. **AUTO**: a capture that attack response or a vibration scan started.
 
 ## Start
 

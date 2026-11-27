@@ -7,12 +7,10 @@ Sentinel watches for Wi-Fi attacks in the background while no other scan is runn
   </picture></a>
 </p>
 
-1. **State**: whether Sentinel is running, and what it watches.
-2. **Privacy** hides addresses on screen. **Stop Sentinel** stops it.
-3. **Sections**: the detectors turned on (14 of 15 here), **Attack response**, **Mesh & thresholds**, **Activity** and **Incidents** with its count. On a phone this is a menu.
-4. **Radio**: **Defend this AP** watches this node's channel. **Scan all channels** covers more, with gaps.
-5. **Start on boot**: runs Sentinel after a reboot.
-6. **This session**: the count for each detector in this session.
+1. **Privacy** hides addresses on screen. **Stop Sentinel** stops it.
+2. **Sections**: the detectors turned on (14 of 15 here), **Attack response**, **Mesh & thresholds**, **Activity** and **Incidents** with its count. On a phone this is a menu.
+3. **Radio**: **Defend this AP** watches this node's channel. **Scan all channels** covers more, with gaps.
+4. **This session**: the count for each detector in this session.
 
 ## How it works
 

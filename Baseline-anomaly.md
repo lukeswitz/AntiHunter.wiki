@@ -10,7 +10,6 @@ The node learns which devices are normally around, then reports devices that are
 1. **Phase**: learning first, then monitoring, with the device counts and anomalies so far.
 2. **Anomaly counts**: new, returned and moved devices.
 3. **Events**: each anomaly with its device, radio, class or vendor, signal and the change.
-4. **Baseline Devices**: the devices in the baseline.
 
 ## How it works
 

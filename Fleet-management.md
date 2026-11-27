@@ -25,7 +25,6 @@ On a Full node, open the System tab → **Fleet**. It lists two groups:
 1. **Ping Nodes**: sends `@ALL STATUS`, so every node answers.
 2. **This node**: its ID, its type, and **Online**. A node not heard for 2 minutes shows **Stale**.
 3. **Another node**: its mode, uptime, temperature and hits. **Status**, **Stop** and **Schedules** act on that node over the mesh.
-4. **A RadarNode**: shows its detections and alarms. See [RadarNode](RadarNode).
 
 On a Full or Headless node, type `FLEET` in a USB serial monitor at `115200`. The node prints one JSON line with itself, then each node and each other radio it has heard.
 

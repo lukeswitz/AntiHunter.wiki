@@ -7,7 +7,7 @@ The device classifier labels each Bluetooth device by what it is, such as AirPod
   </picture></a>
 </p>
 
-Box 5 counts the devices of each class. Each Bluetooth row below it carries its label, such as **AIRPODS**. The other boxes are explained under [Results tab](Web-UI-tour#results-tab).
+Box 3 counts the devices of each class. Each Bluetooth row below it carries its label, such as **AIRPODS**. The other boxes are explained under [Results tab](Web-UI-tour#results-tab).
 
 ## How it works
 

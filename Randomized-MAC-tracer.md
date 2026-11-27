@@ -9,11 +9,10 @@ Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to
   </picture></a>
 </p>
 
-1. **Counts**: open sessions, linked devices, and sessions still waiting to link on each radio.
-2. **A linked device**: its address, radio, channel, vendor, network, number of linked MACs, signal and confidence.
-3. **Tracer ID**: use it in a target scan or triangulation like a MAC.
-4. **Details**: sessions, probes, signal range, timing and signal consistency, the signature, and every linked MAC.
-5. **Live sessions**: addresses heard but not linked yet.
+1. **A linked device**: its address, radio, channel, vendor, network, number of linked MACs, signal and confidence.
+2. **Tracer ID**: use it in a target scan or triangulation like a MAC.
+3. **Details**: sessions, probes, signal range, timing and signal consistency, the signature, and every linked MAC.
+4. **Live sessions**: addresses heard but not linked yet.
 
 ## How it works
 

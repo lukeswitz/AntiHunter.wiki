@@ -8,11 +8,9 @@ The node lists the Wi-Fi access points and Bluetooth devices around it. Each dev
 </p>
 
 1. **Mesh TX**: results still going out over the mesh, as sent of total. Click it to cancel the rest.
-2. **STOP**: stops the scan.
-3. **Toolbar**: sort the list, reverse the order, hide addresses and names with **Privacy**, or **Clear** the results.
-4. **Summary**: the scan mode, the time run so far, target hits and unique devices.
-5. **Device classes**: how many devices of each kind, and the strongest signal of each.
-6. **A device**: its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
+2. **Toolbar**: sort the list, reverse the order, hide addresses and names with **Privacy**, or **Clear** the results.
+3. **Device classes**: how many devices of each kind, and the strongest signal of each.
+4. **A device**: its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
 
 ## How it works
 

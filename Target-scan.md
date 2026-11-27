@@ -7,10 +7,9 @@ The node alerts, in the web UI and over the mesh, when it hears a device on your
   </picture></a>
 </p>
 
-1. **Target hits**: how many watchlist devices the scan heard.
-2. **A hit**: marked **TARGET**, with its name, address and signal strength.
-3. **Distance**: estimated from signal strength, plus or minus one standard deviation.
-4. **Movement**: **Getting closer**, **Moving away** or **Steady**, from the signal change over the last minute. Tick **Movement** on the Scan tab to show it.
+1. **A hit**: marked **TARGET**, with its name, address and signal strength.
+2. **Distance**: estimated from signal strength, plus or minus one standard deviation.
+3. **Movement**: **Getting closer**, **Moving away** or **Steady**, from the signal change over the last minute. Tick **Movement** on the Scan tab to show it.
 
 ## How it works
 

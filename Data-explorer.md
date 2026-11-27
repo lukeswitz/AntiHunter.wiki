@@ -14,7 +14,6 @@ Open the Data tab. The menu on the left, or the menu at the top on a phone, list
 1. **Datasets**: every log on the SD card, then **Campaigns** and **Clear all data**.
 2. **Summary**: the row count, the first and last time, and the top vendors.
 3. **Tools**: filter the rows, pick a time range, **Refresh**, **Export**, **Clear dataset** and **Privacy**.
-4. **Rows**: the arrow marks the column the rows are sorted by.
 
 | Dataset | What it holds |
 |---|---|
