@@ -1,8 +1,19 @@
 The web UI is the page the Full build serves on the node's own Wi-Fi access point. Join the `Antihunter` network (default password `antihunt3r123`), and open `http://192.168.4.1`. The web login is off by default. If you turned it on, log in as `admin`. The password is the network password until you set a separate web password. It has five tabs.
 
 <p align="center">
-  <img width="880" alt="Scan tab" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/scan-tab.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/scan.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/scan-phone.png">
+    <img width="880" alt="Scan tab" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/scan.png">
+  </picture></a>
 </p>
+
+1. **Status**: what the node is doing, with the time left on a scan. Click **SENTINEL** to turn Sentinel on or off.
+2. **Tabs**: the five pages of the web UI.
+3. **Scans**: pick one of the eight scans. Its settings load below.
+4. **Settings for this scan**: the scan mode, the duration or **Forever**, and switches such as **Classify BLE devices**.
+5. **Start Scan**: starts the scan on this node. On a phone the button stays at the bottom of the screen.
+6. **Schedule**: runs this scan at set times, even with the page closed. The scheduled scans are listed under it. See [Scheduled scans](Scheduled-scans).
+7. **Fleet plan**: puts scans on the schedules of other nodes, one row per node. See [Device discovery](Device-discovery#fleet-plan).
 
 ## Tabs
 
@@ -14,7 +25,34 @@ The web UI is the page the Full build serves on the node's own Wi-Fi access poin
 
 On a phone, the five tabs fit in one row at the top of the screen.
 
+## Results tab
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device-phone.png">
+    <img width="880" alt="Results tab during a device discovery scan" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device.png">
+  </picture></a>
+</p>
+
+1. **Mesh TX**: results still going out over the mesh, as sent of total. Click it to cancel the rest.
+2. **STOP**: stops the running scan.
+3. **Toolbar**: sort the list, reverse the order, hide addresses and names with **Privacy**, or **Clear** the results.
+4. **Summary**: the scan mode, the time run so far, target hits and unique devices.
+5. **Device classes**: how many devices of each kind, and the strongest signal of each.
+6. **A device**: its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
+
 ## System tab
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/system.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/system-phone.png">
+    <img width="880" alt="System tab, Diagnostics" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/system.png">
+  </picture></a>
+</p>
+
+1. **Sections**: **Diagnostics** and **Fleet**, then the settings groups. On a phone this is a menu at the top.
+2. **Diagnostics views**: **Overview**, **Hardware** and **Network**.
+3. **Overview**: uptime, frames heard on each radio, target hits, unique devices and chip temperature.
 
 | Section | What it holds |
 |---|---|
@@ -27,6 +65,50 @@ On a phone, the five tabs fit in one row at the top of the screen.
 | Settings → **Storage** | SD status and repair |
 | Settings → **Appearance** | Theme and color palette |
 | Settings → **Danger zone** | Erase key, Wipe now, auto-erase, factory reset |
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/settings.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/settings-phone.png">
+    <img width="880" alt="System tab, Settings, Scanning" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/settings.png">
+  </picture></a>
+</p>
+
+1. **Signal filter**: the **RSSI filter** drops weaker signals, and triangulation still uses all of them. **RF environment** sets how signal strength maps to distance.
+2. **Distance calibration**: listens 30 s for a device at a known distance, on this node or a mesh node. The result is kept after a reboot. Reset it when you move the node.
+
+## Data tab
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/data.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/data-phone.png">
+    <img width="880" alt="Data tab, All devices" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/data.png">
+  </picture></a>
+</p>
+
+1. **Datasets**: every log on the SD card, then **Campaigns** and **Clear all data**. On a phone this is a menu at the top.
+2. **Summary**: the row count, the first and last time, and the top vendors.
+3. **Tools**: filter the rows, pick a time range, **Refresh**, **Export**, **Clear dataset** and **Privacy**.
+4. **Rows**: the arrow marks the column the rows are sorted by.
+
+See [Data explorer](Data-explorer).
+
+## Sentinel tab
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/sentinel.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/sentinel-phone.png">
+    <img width="880" alt="Sentinel tab, Overview" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/sentinel.png">
+  </picture></a>
+</p>
+
+1. **State**: whether Sentinel is running, and what it watches.
+2. **Privacy** hides addresses on screen. **Stop Sentinel** stops it.
+3. **Sections**: the detectors turned on (14 of 15 here), **Attack response**, **Mesh & thresholds**, **Activity** and **Incidents** with its count. On a phone this is a menu.
+4. **Radio**: **Defend this AP** watches this node's channel. **Scan all channels** covers more, with gaps.
+5. **Start on boot**: runs Sentinel after a reboot.
+6. **This session**: the count for each detector in this session.
+
+See [Sentinel](Sentinel).
 
 ## Privacy Mode
 

@@ -1,8 +1,16 @@
 The node alerts, in the web UI and over the mesh, when it hears a device on your watchlist. A watchlist entry can be a full MAC address, a vendor prefix (the first three bytes of a MAC), a tracer ID (`T-xxxx`), or a network name.
 
 <p align="center">
-  <img width="880" alt="Target scan results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/target-scan.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/target-scan.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/target-scan-phone.png">
+    <img width="880" alt="Target scan results" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/target-scan.png">
+  </picture></a>
 </p>
+
+1. **Target hits**: how many watchlist devices the scan heard.
+2. **A hit**: marked **TARGET**, with its name, address and signal strength.
+3. **Distance**: estimated from signal strength, plus or minus one standard deviation.
+4. **Movement**: **Getting closer**, **Moving away** or **Steady**, from the signal change over the last minute. Tick **Movement** on the Scan tab to show it.
 
 ## How it works
 

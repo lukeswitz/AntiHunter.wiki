@@ -15,6 +15,18 @@ On a Full node, open the System tab → **Fleet**. It lists two groups:
 
 **Ping Nodes** sends `@ALL STATUS`, so every node answers and appears in the list. **Clear** empties both groups. The list holds 48 entries. A node stays on it after it goes quiet and after a reboot. Other radios drop off after 15 minutes of silence.
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/fleet.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/fleet-phone.png">
+    <img width="880" alt="System tab, Fleet" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/fleet.png">
+  </picture></a>
+</p>
+
+1. **Ping Nodes**: sends `@ALL STATUS`, so every node answers.
+2. **This node**: its ID, its type, and **Online**. A node not heard for 2 minutes shows **Stale**.
+3. **Another node**: its mode, uptime, temperature and hits. **Status**, **Stop** and **Schedules** act on that node over the mesh.
+4. **A RadarNode**: shows its detections and alarms. See [RadarNode](RadarNode).
+
 On a Full or Headless node, type `FLEET` in a USB serial monitor at `115200`. The node prints one JSON line with itself, then each node and each other radio it has heard.
 
 ## Send a command to another node

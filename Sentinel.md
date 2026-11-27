@@ -1,8 +1,18 @@
 Sentinel watches for Wi-Fi attacks in the background while no other scan is running. It reports deauth floods, evil twins, handshake and PMKID capture, beacon and probe floods, Wi-Fi Interference, and disruption of your own mesh channel. It also finds nearby Meshtastic and MeshCore radios and lists the devices that join the node's own access point. It names the tool behind a deauth frame or forged beacon when it recognizes one.
 
 <p align="center">
-  <img width="880" alt="Sentinel attack detection" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/sentinel.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/sentinel.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/sentinel-phone.png">
+    <img width="880" alt="Sentinel tab, Overview" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/sentinel.png">
+  </picture></a>
 </p>
+
+1. **State**: whether Sentinel is running, and what it watches.
+2. **Privacy** hides addresses on screen. **Stop Sentinel** stops it.
+3. **Sections**: the detectors turned on (14 of 15 here), **Attack response**, **Mesh & thresholds**, **Activity** and **Incidents** with its count. On a phone this is a menu.
+4. **Radio**: **Defend this AP** watches this node's channel. **Scan all channels** covers more, with gaps.
+5. **Start on boot**: runs Sentinel after a reboot.
+6. **This session**: the count for each detector in this session.
 
 ## How it works
 

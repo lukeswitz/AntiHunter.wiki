@@ -3,8 +3,17 @@
 Several nodes listen for the same device and record its signal strength and their own GPS position. With three or more nodes that have a GPS fix, the mesh estimates where the device is.
 
 <p align="center">
-  <img width="880" alt="Triangulation results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/triangulation.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/triangulation.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/triangulation-phone.png">
+    <img width="880" alt="Triangulation results" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/triangulation.png">
+  </picture></a>
 </p>
+
+1. **The hunt**: the target, the duration, the time run and how many nodes report. **Peer link** reads **degraded** when fewer than two thirds of the nodes have clocks within 10 ms.
+2. **A node's report**: its filtered signal, hits, quality, estimated distance, and GPS position with HDOP (GPS accuracy, lower is better). Quality rates how steady, strong and frequent the signal is.
+3. **GPS**: the node has a GPS fix. Only nodes with GPS count toward the position.
+4. **GPS-RSSI Validation**: compares the GPS distance between each pair of nodes with their signal-based distances.
+5. **Position Estimated**: latitude, longitude, confidence, uncertainty and the method. **Open in Google Maps** shows it on a map.
 
 ## How it works
 

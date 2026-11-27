@@ -2,7 +2,19 @@ The Data tab is where you read, filter, export and clear everything the node has
 
 ## The datasets
 
-Open the Data tab. The menu on the left, or the grid at the top on a phone, lists the datasets.
+Open the Data tab. The menu on the left, or the menu at the top on a phone, lists the datasets.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/data.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/data-phone.png">
+    <img width="880" alt="Data tab, All devices" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/data.png">
+  </picture></a>
+</p>
+
+1. **Datasets**: every log on the SD card, then **Campaigns** and **Clear all data**.
+2. **Summary**: the row count, the first and last time, and the top vendors.
+3. **Tools**: filter the rows, pick a time range, **Refresh**, **Export**, **Clear dataset** and **Privacy**.
+4. **Rows**: the arrow marks the column the rows are sorted by.
 
 | Dataset | What it holds |
 |---|---|

@@ -3,8 +3,17 @@
 The node alerts when something moves nearby. A wall weakens the signal but does not hide the movement. It reads the change in Wi-Fi signals that a moving body causes, using CSI (channel state information), the detail a Wi-Fi radio records about how each frame traveled. It needs ongoing Wi-Fi traffic in the area, and it detects movement, not a person standing still.
 
 <p align="center">
-  <img width="880" alt="CSI motion detection" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/csi-motion.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/csi-motion.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/csi-motion-phone.png">
+    <img width="880" alt="CSI motion detection" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/csi-motion.png">
+  </picture></a>
 </p>
+
+1. **State**: **Movement** or **All quiet**, and the movement level. `1.00x` is the alert line.
+2. **Last few seconds**: the movement level over time. The dashed line is the alert line.
+3. **Whole session**: each block covers the time shown under the strip. Brighter blocks had more movement.
+4. **Counts**: how many times movement triggered, when it last moved, and how long the scan has run.
+5. **Movement log**: each movement with its time, length and peak.
 
 ## How it works
 

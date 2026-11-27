@@ -1,8 +1,13 @@
 The device classifier labels each Bluetooth device by what it is, such as AirPods, a Tile tag, a DJI drone, or a tire-pressure sensor. It reads the device's own advertisement. It is passive and never connects to anything. It works on Bluetooth Low Energy advertisements only.
 
 <p align="center">
-  <img width="880" alt="Device classifier results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/mesh-screenshot.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device-phone.png">
+    <img width="880" alt="Device classifier results" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device.png">
+  </picture></a>
 </p>
+
+Box 5 counts the devices of each class. Each Bluetooth row below it carries its label, such as **AIRPODS**. The other boxes are explained under [Results tab](Web-UI-tour#results-tab).
 
 ## How it works
 

@@ -1,8 +1,17 @@
 The node saves Wi-Fi or Bluetooth traffic to the SD card as a pcap file that Wireshark opens.
 
 <p align="center">
-  <img width="880" alt="Packet capture" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/pcap.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/pcap.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/pcap-phone.png">
+    <img width="880" alt="Packet capture" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/pcap.png">
+  </picture></a>
 </p>
+
+1. **Settings**: the radio and the duration in seconds. **Advanced** holds the channels, the dwell time and the largest file size.
+2. **Start Capture**: starts writing the file to the SD card. On a phone the button stays at the bottom of the screen.
+3. **Recording**: the capture in progress. The dot shows it is still recording.
+4. **Download**: saves the file to your computer or phone. The bin icon deletes it.
+5. **AUTO**: a capture that attack response or a vibration scan started.
 
 ## Start
 
@@ -22,7 +31,7 @@ Each Wi-Fi packet carries the standard radiotap header, which Wireshark reads. A
 
 ## Getting the file
 
-The file lands on the SD card. Download it from the Results tab in the web UI, or pull the card and open the `.pcap` in Wireshark.
+The file lands on the SD card. Download it from the Scan tab → **Packet Capture** → **Captures** in the web UI, or pull the card and open the `.pcap` in Wireshark.
 
 > [!WARNING]
 > Stop a capture before you cut power, or the end of the file may be lost.

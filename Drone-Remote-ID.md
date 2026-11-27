@@ -1,8 +1,16 @@
 Remote ID is a message that drones broadcast with their ID, position and flight data. The node reads those broadcasts in the formats used under the US (FAA), European (EASA) and French rules. It reports the drone's ID, the operator's location, and flight data to the mesh and to `/drones.jsonl` on the SD card.
 
 <p align="center">
-  <img width="880" alt="Drone Remote ID results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/drone-rid.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/drone-rid.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/drone-rid-phone.png">
+    <img width="880" alt="Drone Remote ID results" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/drone-rid.png">
+  </picture></a>
 </p>
+
+1. **Counts**: Remote ID messages received, and unique drones.
+2. **Via BLE**: the radio that heard the drone. The tag before it is the aircraft type.
+3. **Flight data**: location, altitude, height, speed and heading, with the accuracy the drone reports.
+4. **Operator**: the operator location type, the operator ID and the drone's description.
 
 ## How it works
 

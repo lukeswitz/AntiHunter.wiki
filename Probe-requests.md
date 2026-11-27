@@ -1,8 +1,17 @@
 Phones and laptops send probe requests that name the Wi-Fi networks they are looking for. This scanner records the names each device asks for, which can show where a device has been before.
 
 <p align="center">
-  <img width="880" alt="Probe request scanner results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/probe-scanner.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/probe-requests.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/probe-requests-phone.png">
+    <img width="880" alt="Probe request scanner results" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/probe-requests.png">
+  </picture></a>
 </p>
+
+1. **Counts**: devices and probe requests in this scan, network names asked for, and devices saved on the SD card.
+2. **Saved Devices**: every device in the probe list on the SD card. **Clear** empties it.
+3. **A network name**: the devices that asked for it, grouped under it.
+4. **AP present**: a nearby access point answered that name. **Away** means none did.
+5. **Also probing**: the other names the same device asked for. A dashed tag is a name no network answered.
 
 ## How it works
 

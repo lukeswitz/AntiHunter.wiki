@@ -3,8 +3,17 @@
 Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to avoid tracking. The randomized MAC tracer links those addresses back to one device and gives it a stable ID, such as `T-00A3`. Use that ID in a [target scan](Target-scan) or [triangulation](Triangulation) like a real MAC. It tracks up to 256 devices at once.
 
 <p align="center">
-  <img width="880" alt="Randomized MAC tracer results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/randomization.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/randomization.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/randomization-phone.png">
+    <img width="880" alt="Randomized MAC tracer results" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/randomization.png">
+  </picture></a>
 </p>
+
+1. **Counts**: open sessions, linked devices, and sessions still waiting to link on each radio.
+2. **A linked device**: its address, radio, channel, vendor, network, number of linked MACs, signal and confidence.
+3. **Tracer ID**: use it in a target scan or triangulation like a MAC.
+4. **Details**: sessions, probes, signal range, timing and signal consistency, the signature, and every linked MAC.
+5. **Live sessions**: addresses heard but not linked yet.
 
 ## How it works
 

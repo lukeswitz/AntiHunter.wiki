@@ -1,8 +1,18 @@
 The node lists the Wi-Fi access points and Bluetooth devices around it. Each device shows its MAC address, name, signal strength, an estimated distance worked out from the signal strength, and its vendor. Wi-Fi devices also show their channel and encryption. Each Bluetooth device gets a label from the [classifier](Device-classifier) when its advertisement identifies it.
 
 <p align="center">
-  <img width="880" alt="Device discovery results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/mesh-screenshot.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device-phone.png">
+    <img width="880" alt="Device discovery results" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/results-device.png">
+  </picture></a>
 </p>
+
+1. **Mesh TX**: results still going out over the mesh, as sent of total. Click it to cancel the rest.
+2. **STOP**: stops the scan.
+3. **Toolbar**: sort the list, reverse the order, hide addresses and names with **Privacy**, or **Clear** the results.
+4. **Summary**: the scan mode, the time run so far, target hits and unique devices.
+5. **Device classes**: how many devices of each kind, and the strongest signal of each.
+6. **A device**: its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
 
 ## How it works
 

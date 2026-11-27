@@ -1,8 +1,16 @@
 The node learns which devices are normally around, then reports devices that are new, gone, returning, or moving closer or away. A device is gone when the node has not seen it for the **Marked Absent** time. It is returning when it shows up again within the **Seen Reappear** time. Both settings are in the table below.
 
 <p align="center">
-  <img width="880" alt="Baseline anomaly results" src="https://github.com/lukeswitz/AntiHunter/raw/main/docs/img/baseline.jpg" />
+  <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/baseline.png"><picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/baseline-phone.png">
+    <img width="880" alt="Baseline anomaly results" src="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/baseline.png">
+  </picture></a>
 </p>
+
+1. **Phase**: learning first, then monitoring, with the device counts and anomalies so far.
+2. **Anomaly counts**: new, returned and moved devices.
+3. **Events**: each anomaly with its device, radio, class or vendor, signal and the change.
+4. **Baseline Devices**: the devices in the baseline.
 
 ## How it works
 
