@@ -85,6 +85,13 @@ When you start a device discovery on another node with `FLEET_SEND`, the **Fleet
 - **Missing data**: the node running the scan numbers its messages, and `SCAN_DONE` says how many it sent. Your node asks again for any it missed, and keeps asking while answers arrive. Then it prints `[FLEET DEV] AH02 scan complete` or `scan incomplete`. `STOP` ends the asking.
 - **Out of range**: a node that passed your scan command on also passes that node's devices back to you.
 
+Measured with two nodes and about 100 devices per scan. Every device arrived in both tests.
+
+| Radio | Characters per message | Devices per message | Messages for 100 devices | Time on air for a full message |
+|---|---|---|---|---|
+| Meshtastic, LongFast | 230 | about 8 | 13 | about 2.1 s |
+| MeshCore, SF7 at 62.5 kHz | 150 | about 5 | 19 | about 0.6 s |
+
 The list holds 1,024 devices, with up to 8 nodes for each device. When it is full, the device that was heard longest ago is dropped. The list is kept until the node restarts. Devices from scans you did not start, such as scheduled scans, are added too. Your node does not ask for missing messages from those scans.
 
 ## What the nodes announce on their own
