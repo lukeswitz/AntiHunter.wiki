@@ -76,6 +76,17 @@ Every node keeps the fleet commands it hears for other nodes. If the node a comm
 
 A node that is on but missed a command asks for it. It does this when it hears two other nodes answer a command it never received. It then runs the command. A scan arrives with the time it has left. A node that was off does not get the commands it missed.
 
+## Get device results from other nodes
+
+When you start a device discovery on another node with `FLEET_SEND`, the **Fleet plan** or `/api/fleet/send`, that node sends every device it finds back over the mesh. Your node keeps one entry per device. Each entry lists the nodes that saw the device. For each node, your node shows the signal strength (RSSI) and a distance estimated from that signal.
+
+- **Results tab** (Full): a device your node also saw gets one chip per node, such as `AH02 -71 dBm ~8.4 m`. Devices that only other nodes saw are listed under **Fleet devices**. **Clear** empties the list.
+- **USB serial**: each new device prints a line such as `[FLEET DEV] AH02 saw BLE AA:BB:CC:DD:EE:FF -70 dBm ~12.3 m, new (57 devices)`. A second node that sees the same device prints a line with `also seen by`. `FLEET_DEVICES` prints the whole list.
+- **Missing data**: the node running the scan numbers its messages, and `SCAN_DONE` says how many it sent. Your node asks again for any it missed, and keeps asking while answers arrive. Then it prints `[FLEET DEV] AH02 scan complete` or `scan incomplete`. `STOP` ends the asking.
+- **Out of range**: a node that passed your scan command on also passes that node's devices back to you.
+
+The list holds 1,024 devices, with up to 8 nodes for each device. When it is full, the device that was heard longest ago is dropped. The list is kept until the node restarts. Devices from scans you did not start, such as scheduled scans, are added too. Your node does not ask for missing messages from those scans.
+
 ## What the nodes announce on their own
 
 | Line | What it is | How often |

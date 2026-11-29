@@ -24,6 +24,7 @@ The USB-only commands:
 | `SETTIME:<unix seconds>` | Sets the node's clock. The number must be after 2021 | `OK: RTC set` |
 | `FLEET` | Prints the nodes and radios this node has heard, as one JSON line | JSON |
 | `FLEET_CMDS` | Prints the fleet commands this node holds, and which nodes answered each | JSON |
+| `FLEET_DEVICES` | Prints every device other nodes reported, with each node that saw it, its signal strength and its estimated distance | One `FLEET` line per device, then `FLEET_DEVICES:END` |
 | `FLEET_SEND:<node> <command>` | Sends one command over the mesh to another node. See [Fleet management](Fleet-management) | `FLEET_SEND:200 Sent to AH02` |
 | `MESHCORE_ON`, `MESHCORE_OFF` | Beta and C5. Switches the radio link to a MeshCore radio or back to Meshtastic. See [MeshCore radio setup](MeshCore-radio-setup) | `MESHCORE_ACK:ON` |
 

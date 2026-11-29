@@ -25,7 +25,7 @@ The scan runs until its duration ends. To stop it sooner, send `@ALL STOP`. One 
 
 ## Results
 
-The Results tab shows the scan as it runs. Every device also goes into the device list on the SD card, which the Data tab shows under **All devices**. Over the mesh, the node sends each device as `DEVICE:<mac> W|B <rssi> [C<channel>] [N:<name>]`, then a summary when the scan ends: `SCAN_DONE: W=<Wi-Fi networks> B=<Bluetooth devices> U=<unique> ...`. See [Data explorer](Data-explorer) and [Results timeline](Results-timeline).
+The Results tab shows the scan as it runs. Every device also goes into the device list on the SD card, which the Data tab shows under **All devices**. Over the mesh, the node sends its devices in numbered messages. When the scan ends, it sends a summary in this form: `SCAN_DONE: W=<Wi-Fi networks> B=<Bluetooth devices> U=<unique> ... F=<messages sent>`. The format is in the [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md). When another node started the scan, the devices also show on that node. See [Fleet management](Fleet-management#get-device-results-from-other-nodes), [Data explorer](Data-explorer) and [Results timeline](Results-timeline).
 
 ## Settings
 
