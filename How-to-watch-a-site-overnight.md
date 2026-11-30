@@ -19,16 +19,16 @@ This page follows the [field exercise](Field-exercises) layout.
 1. **Learn the baseline.** Start a [baseline anomaly](Baseline-anomaly) scan before people leave for the day, so learning ends while the site is normal:
 
    ```
-   @ALL BASELINE_START:0:FOREVER
+   @ALL BLS forever
    ```
 
-   The `0` and `FOREVER` both mean no time limit. The node learns for the length of the **Baseline** setting (5, 10 or 15 minutes, 5 by default, on the Scan tab under **Baseline Anomaly Sniffer**), then monitors until you stop it. A plain `BASELINE_START:600` monitors for only 600 seconds after learning.
-2. **Turn on Sentinel.** `@ALL SENTINEL_ON` starts [Sentinel](Sentinel), which reports Wi-Fi attacks in the background while the baseline runs. Mark your own Meshtastic radios as known first, so they raise no alerts.
+   `forever` means no time limit. The node learns for the length of the **Baseline** setting (5, 10 or 15 minutes, 5 by default, on the Scan tab under **Baseline Anomaly Sniffer**), then monitors until you stop it. `@ALL BLS 10m` monitors for only 10 minutes after learning.
+2. **Turn on Sentinel.** `@ALL SE1` starts [Sentinel](Sentinel), which reports Wi-Fi attacks in the background while the baseline runs. Mark your own Meshtastic radios as known first, so they raise no alerts.
 3. **Movement.** If someone could reach the node, turn on the [movement alert](Vibration-and-tamper) and a scan on a bump:
 
    ```
-   @AH01 VIBRATION_ON
-   @AH01 VIBSCAN_SET:1:device-scan:300:600
+   @AH01 V1
+   @AH01 VSS devices 5m cooldown 10m
    ```
 4. **Power.** On battery, Battery Saver stops scanning between heartbeats. Leave it off for a continuous watch.
 

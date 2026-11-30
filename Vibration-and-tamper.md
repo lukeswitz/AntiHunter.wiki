@@ -7,29 +7,28 @@ The sensor is a small switch on the board that reacts to a knock or a lift. Each
 ## Start
 
 - **Web UI:** System → Settings → **Sensors & power**. **Mesh alert** and **Scan on vibration** are there.
-- **Over mesh:** `@AH01 VIBRATION_ON` turns the alert on, and `@AH01 VIBSCAN_SET:1:device-scan:300:600` turns the scan on. `@AH01 VIBRATION_STATUS` and `@AH01 VIBSCAN_STATUS` report the settings.
+- **Over mesh:** `@AH01 V1` turns the alert on, and `@AH01 VSS devices 5m cooldown 10m` turns the scan on. `@AH01 VQ` and `@AH01 VSQ` report the settings.
 
 ## Settings
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Mesh alert** | Sends `VIBRATION: Movement detected at <time>` to every radio on your channel. It sends at most one alert every 3 seconds. `@AH01 VIBRATION_OFF` turns it off | On |
+| **Mesh alert** | Sends `VIBRATION: Movement detected at <time>` to every radio on your channel. It sends at most one alert every 3 seconds. `@AH01 V0` turns it off | On |
 | **Scan on vibration** | Runs one scan when the node is disturbed | Off |
 | **Auto-erase** | Wipes the node's settings and SD files when it is moved. It needs an SD card and the erase key | Off |
 
 ## Scan on vibration
 
-Pick the scan, how long it runs, and how long to wait before it can run again. `@AH01 VIBSCAN_SET:1:pcap:300:600` turns it on and runs a 300-second packet capture, with a 600-second cooldown. The node replies `VIBSCAN_ACK:OK En:1 Mode:8 Dur:300s Cd:600s Pre:0`.
+Pick the scan, how long it runs, and how long to wait before it can run again. `@AH01 VSS pcap 5m cooldown 10m` turns it on and runs a 5-minute packet capture, with a 10-minute cooldown. The node replies `VIBSCAN_ACK:OK En:1 Mode:8 Dur:300s Cd:600s Pre:0`.
 
-| Value | Meaning |
+| What you type | Meaning |
 |---|---|
-| `1` | On (`0` off) |
-| `pcap` | Which scan: `device-scan`, `probe-scan`, `randomization-detection` (MAC tracer), `target-scan`, `drone-detection`, `deauth`, `baseline`, or `pcap` (packet capture). `none` starts none. The numbers `1` to `8` in that order, and `0`, also work |
-| `300` | Scan length in seconds. `0` runs until `STOP`, except packet capture, which needs a set number |
-| `600` | Seconds before it can trigger again, 5 to 86400 |
-| `1` (fifth, optional) | `1` lets the vibration scan interrupt a [scheduled scan](Scheduled-scans). The interrupted scan resumes afterward if at least 10 seconds of it were left. `0` means a vibration during any running scan does not start a new one. Left out, the node keeps the stored setting |
+| scan | `devices`, `probes`, `random` (MAC tracer), `targets`, `drone`, `deauth`, `baseline`, or `pcap` (packet capture) |
+| time | Scan length, such as `5m`. `forever` runs until `X`, except packet capture, which needs a length. Left out, 5 minutes |
+| `cooldown` and a time | Time before it can trigger again, 5 seconds to 1 day. Left out, the node keeps the stored setting |
+| `interrupt on` or `interrupt off` | `on` lets the vibration scan interrupt a [scheduled scan](Scheduled-scans). The interrupted scan resumes afterward if at least 10 seconds of it were left. `off` means a vibration during any running scan does not start a new one. Needs `cooldown` in the same line. Left out, the node keeps the stored setting |
 
-`@AH01 VIBSCAN_SET:0:0:0` turns the scan off. A packet capture that a vibration starts is an automatic capture, held to the limits on [Packet capture](Packet-capture). Battery Saver stops scanning, so a vibration does not start a scan while it is on. See [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver).
+`@AH01 VSS off` turns the scan off. A packet capture that a vibration starts is an automatic capture, held to the limits on [Packet capture](Packet-capture). Battery Saver stops scanning, so a vibration does not start a scan while it is on. See [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver).
 
 See [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle) for the full exercise.
 

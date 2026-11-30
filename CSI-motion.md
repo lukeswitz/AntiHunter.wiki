@@ -23,7 +23,7 @@ While it runs, the node sends `CSI_MOTION: CH=<n> N=<transmitters> S=<score>` wh
 ## Start
 
 - **Web UI:** Scan tab → **CSI Motion Detection** → **Start Scan**.
-- **Over mesh:** `@ALL CSI_MOTION_START:0:FOREVER` runs until `@ALL STOP`.
+- **Over mesh:** `@ALL CIM forever` runs until `@ALL X`.
 
 ## Sensitivity
 
@@ -35,7 +35,7 @@ While it runs, the node sends `CSI_MOTION: CH=<n> N=<transmitters> S=<score>` wh
 
 A transmitter is a device or access point whose Wi-Fi frames the node measures. The trigger is the score a link must pass. The dwell is how many seconds the change must last.
 
-Set it with `@AH01 CSI_CFG:SENSITIVITY=LOW` (or `MEDIUM`, `HIGH`, or a number). `@AH01 CSI_RECAL` returns to the default. In the web UI, the sensitivity menu is on the Scan tab → **CSI Motion Detection**. **Advanced** under it holds the trigger level, the dwell, the number of devices that must agree, **Listen only, never transmit** and **Per-packet score to serial**.
+Set it with `@AH01 CIC sensitivity low` (or `medium`, `high`, or a number). `@AH01 CIR` returns to the default. In the web UI, the sensitivity menu is on the Scan tab → **CSI Motion Detection**. **Advanced** under it holds the trigger level, the dwell, the number of devices that must agree, **Listen only, never transmit** and **Per-packet score to serial**.
 
 ## If it alerts in an empty room
 

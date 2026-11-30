@@ -18,7 +18,7 @@ This page follows the [field exercise](Field-exercises) layout.
 
 1. **Build.** For the smallest radio footprint, flash the Headless build. It has no Wi-Fi access point. See [Full or Headless](Full-or-Headless).
 2. **Movement alert.** It is on by default. Confirm it in System → Settings → **Sensors & power** → **Mesh alert**, or send `@AH01 VIBRATION_ON`.
-3. **Scan on a bump.** Choose the recording the node starts when it moves. In the web UI, open System → Settings → **Sensors & power** → **Scan on vibration**. Over the mesh, send `@AH01 VIBSCAN_SET:1:pcap:300:600`. This runs a 300-second packet capture and then waits 600 seconds before it can run again.
+3. **Scan on a bump.** Choose the recording the node starts when it moves. In the web UI, open System → Settings → **Sensors & power** → **Scan on vibration**. Over the mesh, send `@AH01 VSS pcap 5m cooldown 10m`. This runs a 5-minute packet capture and then waits 10 minutes before it can run again.
 4. **Check.** Send `@AH01 VIBSCAN_STATUS`. The node replies `VIBSCAN_STATUS: En:1 Mode:8 Dur:300s Cd:600s Pre:0`.
 
 ## Injects

@@ -19,17 +19,17 @@ A probe request is a short message a device broadcasts to find a Wi-Fi network i
 ## Start
 
 - **Web UI:** Scan tab → **Probe Request Scanner** → **Start Scan**.
-- **Over mesh:** `@ALL PROBE_START:2:300`. The `2` is the radio (both) and `300` is the duration in seconds. By default the node sends only watchlist devices to the mesh. Add `:+ALL` to send every probe it hears. [Device discovery](Device-discovery) can also collect probes, with `+PROBE`.
+- **Over mesh:** `@ALL PS both 5m`. `both` is the radio and `5m` is the run time. By default the node sends only watchlist devices to the mesh. Add `all` to send every probe it hears. [Device discovery](Device-discovery) can also collect probes, with `probes`.
 
-Stop a scan early with `@ALL STOP`. One scan runs at a time.
+Stop a scan early with `@ALL X`. One scan runs at a time.
 
 ## Settings
 
 | Setting | What it does | Default |
 |---|---|---|
-| Radio | `0` Wi-Fi, `1` Bluetooth, `2` both | both |
-| Duration | Seconds, 0 to 86400. `0` runs until `STOP` | You set it each time |
-| `+ALL` | Sends every probe to the mesh, not only watchlist devices | off |
+| Radio | `wifi`, `ble`, or `both` | both |
+| Duration | A time such as `5m`, up to 1 day. `forever` runs until `X` | 60s |
+| `all` | Sends every probe to the mesh, not only watchlist devices | off |
 
 ## Reading the results
 

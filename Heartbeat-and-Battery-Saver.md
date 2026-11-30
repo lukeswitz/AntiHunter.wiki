@@ -12,8 +12,8 @@ The `GPS` part appears only when the node has a fix. The line also prints on the
 
 | Setting | Value |
 |---|---|
-| Turn on or off | System tab → **Settings** → **Node & mesh** → **Mesh** must be on, then **Status heartbeat**. Or `@AH01 HB_ON` and `@AH01 HB_OFF` |
-| Interval | 1 to 60 minutes. The default is 30. Set it in the same row, or with `@AH01 HB_INTERVAL:10` |
+| Turn on or off | System tab → **Settings** → **Node & mesh** → **Mesh** must be on, then **Status heartbeat**. Or `@AH01 HB1` and `@AH01 HB0` |
+| Interval | 1 to 60 minutes. The default is 30. Set it in the same row, or with `@AH01 HBI 10m` |
 
 The node does not send the heartbeat while a triangulation runs.
 
@@ -31,10 +31,10 @@ It shows `GPS:N/A` when the node has no fix.
 
 | Setting | Value |
 |---|---|
-| Start | System tab → **Settings** → **Sensors & power** → **Battery saver**. Or `@AH01 BATTERY_SAVER_START:10` |
+| Start | System tab → **Settings** → **Sensors & power** → **Battery saver**. Or `@AH01 BSS 10m` |
 | Interval | 1 to 30 minutes. The default is 30 |
-| Stop | The same switch, or `@AH01 BATTERY_SAVER_STOP`. The clock returns to 240 MHz and Sentinel resumes |
-| Check | `@AH01 BATTERY_SAVER_STATUS` replies with `Enabled`, the interval and the time to the next heartbeat |
+| Stop | The same switch, or `@AH01 BSX`. The clock returns to 240 MHz and Sentinel resumes |
+| Check | `@AH01 BSQ` replies with `Enabled`, the interval and the time to the next heartbeat |
 
 Because scanning stops, a movement alert cannot start a scan while Battery Saver is on. See [Vibration and tamper](Vibration-and-tamper). To keep watching and still save power, pick the **Relaxed** scan profile instead. See [Settings](Settings).
 

@@ -19,7 +19,7 @@ It listens for Wi-Fi Remote ID on channel 6. It reads Bluetooth 4 broadcasts. Wi
 ## Start
 
 - **Web UI:** Scan tab → **Drone RID Detection** → **Start Scan**.
-- **Over mesh:** `@ALL DRONE_START:300` listens for 300 seconds. `0` runs until you send `@ALL STOP`. One scan runs at a time.
+- **Over mesh:** `@ALL DR 5m` listens for 5 minutes. `@ALL DR forever` runs until you send `@ALL X`. One scan runs at a time.
 
 A drone goes over the mesh as `DRONE: <mac> ID:<uavId> R<rssi>`, with its position, altitude, speed and the operator's location when it sends them. `DRONE_LOST: <mac> AGE:<s>` follows when it stops broadcasting. The Data tab keeps them under **Drone detections**. See [Data explorer](Data-explorer).
 
@@ -35,7 +35,7 @@ The node has one 2.4 GHz radio. When it listens for Wi-Fi and Bluetooth together
 
 A drone scan started over mesh always uses **Wi-Fi + BLE**.
 
-**BLE long range** splits the Bluetooth time again, between ordinary Bluetooth and Bluetooth 5 long range. In one bench test, an S3 heard about 25 ordinary Bluetooth devices per scan window (one pass of listening) with it on and 31 with it off. It has no effect in **Wi-Fi Only**. Turn it on only if you expect drones that broadcast Bluetooth 5 long range. Set it with the switch at the top of the Scan tab, or with `@ALL BLE_LONGRANGE:1`.
+**BLE long range** splits the Bluetooth time again, between ordinary Bluetooth and Bluetooth 5 long range. In one bench test, an S3 heard about 25 ordinary Bluetooth devices per scan window (one pass of listening) with it on and 31 with it off. It has no effect in **Wi-Fi Only**. Turn it on only if you expect drones that broadcast Bluetooth 5 long range. Set it with the switch at the top of the Scan tab, or with `@ALL BL5 on`.
 
 ## Reading the results
 

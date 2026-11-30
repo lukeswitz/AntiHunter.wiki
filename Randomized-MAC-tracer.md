@@ -25,7 +25,7 @@ The signals it scores, and the research each one comes from, are listed under [R
 ## Start
 
 - **Web UI:** Scan tab → **Randomized MAC Tracer** → **Start Scan**.
-- **Over mesh:** `@ALL RANDOMIZATION_START:2:300` traces for 300 seconds. The `2` is the radio (both) and `300` is the duration in seconds. Stop it early with `@ALL STOP`. One scan runs at a time.
+- **Over mesh:** `@ALL RS both 5m` traces for 5 minutes. `both` is the radio and `5m` is the run time. Stop it early with `@ALL X`. One scan runs at a time.
 
 | Setting | What it does | Default |
 |---|---|---|

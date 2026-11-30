@@ -59,7 +59,7 @@ Unregulated batteries cause voltage instability that can reset the node mid-scan
 
 The **Rebuild an unmountable card** switch is off by default. When it is on, the node reformats a card that will not mount at start, which erases it.
 
-Over the mesh, `@AH01 SD_REPAIR:NOW` does the same as **Repair now**, and `SD_REPAIR:ON` and `SD_REPAIR:OFF` set the switch.
+Over the mesh, `@AH01 SDR now` does the same as **Repair now**, and `@AH01 SDR on` and `@AH01 SDR off` set the switch.
 
 ## More help
 

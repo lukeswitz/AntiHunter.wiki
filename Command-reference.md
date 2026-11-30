@@ -2,14 +2,21 @@ The command reference lists the commands a node accepts over the mesh and on its
 
 ## How to address a node
 
-Start the message with the target, then the command. Arguments follow the command name after a `:`.
+Start the message with the target, then the command's short name, then any settings as words with spaces between them, such as `@ALL DS both 5m`.
 
 | Target | Reaches | Example |
 |---|---|---|
-| `@ALL` | Every node that hears the message | `@ALL STATUS` |
-| `@AH01` | One node, by its node ID | `@AH01 INCIDENTS:50` |
+| `@ALL` | Every node that hears the message | `@ALL ST` |
+| `@AH01` | One node, by its node ID | `@AH01 IN 50` |
 
-A node ID is 2 to 5 letters or digits. Command names and node IDs are not case sensitive. Type argument keywords, such as `FOREVER`, in uppercase. A line is at most 230 characters.
+| Setting | Words | Example |
+|---|---|---|
+| Radio | `wifi`, `ble`, or `both`. Left out, the node uses both | `wifi` |
+| Time | A number with `s`, `m`, `h`, or `d`. `forever` runs until `X` | `30s`, `10m`, `forever` |
+| Channels | `ch`, then a list or a range | `ch 1,6,11`, `ch 1-11` |
+| Switch | `on` or `off` | `on` |
+
+A node ID is 2 to 5 letters or digits. Nothing you type is case sensitive. A line is at most 230 characters.
 
 Every node that receives a command replies with its node ID first, such as `AH01: <reply>`. A node ignores a line that does not start with a target.
 

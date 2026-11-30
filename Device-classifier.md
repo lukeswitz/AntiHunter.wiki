@@ -28,7 +28,7 @@ The classifier runs inside every scan that hears Bluetooth. It is on by default.
 
 | Setting | What it does | Default | How to change |
 |---|---|---|---|
-| Classify BLE devices | Labels Bluetooth devices by type | On | Scan tab switch, or `BLE_CLASSIFY:0` / `1` |
+| Classify BLE devices | Labels Bluetooth devices by type | On | Scan tab switch, or `@ALL BC off` / `on` |
 
 Turning it off saves processing time and memory on a busy channel. Labels already found stay. The setting is saved on the node.
 

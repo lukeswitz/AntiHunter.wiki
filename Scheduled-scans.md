@@ -4,23 +4,26 @@ The node can run a scan at a set time, once or on a repeat from every 10 minutes
 
 - **Web UI:** set up a scan on the Scan tab, then **Schedule this scan**.
 - **Several nodes:** Scan tab → **Schedule** → **Fleet plan**, one row per node. See [How to run several nodes](How-to-run-several-nodes#6-plan-what-each-node-scans).
-- **Over mesh:** `@AH01 SCHED_ADD:2027-06-01T21:00|86400|/scan|mode=2&secs=600` runs a 10-minute target scan every day at 21:00.
+- **Over mesh:** `@AH01 SA targets at 21:00 daily for 10m` runs a 10-minute target scan every day at 21:00.
 
-| Value | Meaning |
+After `SA`, type the scan first, then any of the others:
+
+| What you type | Meaning |
 |---|---|
-| `2027-06-01T21:00` | First start, in the node's local time |
-| `86400` | Seconds between runs. `0` runs once. Minimum 600, maximum 2678400 (31 days) |
-| `/scan` | Which scan: `/scan` target scan, `/sniffer` device discovery and the other `/sniffer` scans, `/drone` drone detection |
-| `mode=2&secs=600` | The scan's own settings, joined with `&`. Here: radio (`0` Wi-Fi, `1` Bluetooth, `2` both) and run length in seconds |
+| scan | `targets`, `devices`, `probes`, `random`, `drone`, `deauth`, `baseline`, or `pcap` |
+| `at` and a time of day | First start, in the node's local time, such as `at 21:00` or `at 9pm`. It is the next time that hour comes round. Add `tomorrow`, or a date such as `2027-06-01`, to pick the day |
+| repeat | `once` (the default), `hourly`, `daily`, `weekly`, or `every` and a time, such as `every 6h`. From 10 minutes to 31 days |
+| `for` and a time | How long the scan runs, such as `for 10m`. `for forever` runs until `X`. Left out, 5 minutes |
+| radio | `wifi`, `ble`, or `both`. Left out, both |
+| `ch` and channels | Wi-Fi channels, such as `ch 1-11` |
+| `all` | With `probes`, sends every probe request to the mesh |
 
-The settings depend on the scan. Two more examples:
+Two more examples:
 
-- `@AH01 SCHED_ADD:2027-06-01T21:00|86400|/sniffer|detection=baseline&secs=32400` runs a baseline anomaly scan. `/sniffer` takes `detection=` with `device-scan` (the default), `deauth`, `baseline`, `randomization-detection`, `probe-scan`, `drone-detection` or `pcap`. It also takes `deviceScanMode` for device discovery.
-- `@AH01 SCHED_ADD:2027-06-01T06:00|86400|/drone|droneScanMode=2&secs=57600` runs drone detection for 16 hours. `droneScanMode` is `0` Wi-Fi, `1` Bluetooth, or any other value for both.
+- `@AH01 SA baseline at 21:00 daily for 9h` runs a baseline anomaly scan every night.
+- `@AH01 SA drone at 06:00 daily for 16h` runs drone detection for 16 hours every day.
 
-The [API reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md) lists every setting for each scan.
-
-`@AH01 SCHED_LIST` sends one `SCHED_ITEM:<entry>:<next start>|<repeat>|<path>|<settings>` line per entry, then `SCHED_LIST:<n>` with the number of entries. The entries also print on the node's USB serial port. `@AH01 SCHED_DEL:1` deletes entry 1 and replies `SCHED_ACK:DELETED`, or `SCHED_ACK:NOT_FOUND`. `SCHED_ADD` replies `SCHED_ACK:OK`, or `SCHED_ACK:ERR` with the reason, such as `Schedule full` when the node already holds eight entries.
+`@AH01 SL` sends one `SCHED_ITEM:<entry>:<next start>|<repeat>|<path>|<settings>` line per entry, then `SCHED_LIST:<n>` with the number of entries. The entries also print on the node's USB serial port. `@AH01 SD 1` deletes entry 1 and replies `SCHED_ACK:DELETED`, or `SCHED_ACK:NOT_FOUND`. `SA` replies `SCHED_ACK:OK`, or `SCHED_ACK:ERR` with the reason, such as `Schedule full` when the node already holds eight entries.
 
 ## The clock
 

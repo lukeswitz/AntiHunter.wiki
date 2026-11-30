@@ -21,13 +21,13 @@ This page follows the [field exercise](Field-exercises) layout.
 1. **GPS.** On each node, check System → Diagnostics for a GPS fix, or send `@ALL STATUS`. A node without a fix adds no reading.
 2. **Target.** Get the device's MAC address from a scan, or a tracer ID (`T-xxxx`) from the [randomized MAC tracer](Randomized-MAC-tracer).
 3. **Environment.** Pick the number that matches the site from the [triangulation](Triangulation) table. The default is `2`, indoor.
-4. **Calibrate (optional).** Hold the target at a known distance from each node and send `@AH01 CALIBRATE:AA:BB:CC:DD:EE:FF:5` for 5 meters. After you move a node, send `@AH01 CALIBRATE_RESET`.
+4. **Calibrate (optional).** Hold the target at a known distance from each node and send `@AH01 CAL AA:BB:CC:DD:EE:FF 5m` for 5 meters. After you move a node, send `@AH01 CALX`.
 
 ## Injects
 
 | Time | Inject | What the nodes send | Operator decision |
 |---|---|---|---|
-| T+0 | The operator starts the hunt: `@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:120` | Each node reports its readings: `T_D: <mac> RSSI:<n> Hits=<n> Type:WiFi\|BLE` | Is every node reporting? If one is silent, check its GPS fix. |
+| T+0 | The operator starts the hunt: `@AH01 TS AA:BB:CC:DD:EE:FF 2m` | Each node reports its readings: `T_D: <mac> RSSI:<n> Hits=<n> Type:WiFi\|BLE` | Is every node reporting? If one is silent, check its GPS fix. |
 | T+2 min | The hunt ends. The operator sends `@AH01 TRIANGULATE_RESULTS` | `T_F: ... GPS=<lat>,<lon> CONF=<pct> UNC=<m>`, then `T_C: MAC=<mac> Nodes=<n> ... URL=<link>` | Is the error (`UNC`, in meters) small enough to walk to? |
 | T+5 min | The red cell moves the device to the far side of the area. | Run the hunt again. | Did the estimate follow the device? |
 

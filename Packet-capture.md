@@ -15,14 +15,14 @@ The node saves Wi-Fi or Bluetooth traffic to the SD card as a pcap file that Wir
 ## Start
 
 - **Web UI:** Scan tab → **Packet Capture** → **Start Capture**.
-- **Over mesh:** `@ALL PCAP_START:0:300:0:CH1,6,11` captures Wi-Fi for 300 seconds on channels 1, 6, and 11. `@ALL PCAP_STOP` stops it.
+- **Over mesh:** `@ALL PCS wifi 5m ch 1,6,11` captures Wi-Fi for 5 minutes on channels 1, 6, and 11. `@ALL PCX` stops it.
 
-| Value | Meaning |
+| What you type | Meaning |
 |---|---|
-| Radio | `0` Wi-Fi, `1` Bluetooth |
-| Duration | Seconds. Required |
-| Band | `0` 2.4 GHz, `1` 5 GHz, `2` both. 5 GHz needs the [C5 board](DIGI-C5) |
-| Channels | Optional, such as `CH1,6,11` |
+| Radio | `wifi` or `ble`. Left out, Wi-Fi |
+| Time | How long it captures, such as `5m`. A capture needs a length. Left out, 5 minutes |
+| `band` and `2.4`, `5`, or `both` | Wi-Fi band. 5 GHz needs the [C5 board](DIGI-C5). Left out, 2.4 GHz |
+| `ch` and channels | Optional, such as `ch 1,6,11` |
 
 ## What the file holds
 
@@ -43,8 +43,8 @@ Some captures start without you. [Attack response](Attack-response) starts one a
 
 | Setting | What it does | Default | Range | How to change |
 |---|---|---|---|---|
-| File size limit | Largest size of one capture file. The web UI calls it **Max capture file** | 100 MB | 8 to 300 MB | Sentinel tab → **Attack response** → **Max capture file**, or `@ALL PCAP_LIMITS:150` |
-| Auto-capture budget | Total space that automatic captures may use | 512 MB | 16 to 262144 MB | Sentinel tab → **Attack response** → **Auto-capture budget**, or `@AH01 PCAP_AUTO:512,256` |
+| File size limit | Largest size of one capture file. The web UI calls it **Max capture file** | 100 MB | 8 to 300 MB | Sentinel tab → **Attack response** → **Max capture file**, or `@ALL PCL 150` |
+| Auto-capture budget | Total space that automatic captures may use | 512 MB | 16 to 262144 MB | Sentinel tab → **Attack response** → **Auto-capture budget**, or `@AH01 PCA 512 256` |
 | Keep free | Free space the node leaves on the card | 256 MB | 0 to 262144 MB | Sentinel tab → **Attack response** → **Keep free**, or the second number in `PCAP_AUTO` |
 
 Send `PCAP_LIMITS` or `PCAP_AUTO` with no value to read the current setting. The node replies `PCAP_LIMITS_ACK:MAXFILE=<n>MB` or `PCAP_AUTO_ACK:BUDGET=<n>MB FLOOR=<n>MB`. A value outside the range gets `PCAP_LIMITS_ACK:INVALID`. A `PCAP_AUTO` value with no comma gets `PCAP_AUTO_ACK:INVALID`, and a budget or floor outside its range is moved to the nearest limit. The node saves the values.

@@ -9,7 +9,7 @@ While a campaign runs, each line the node writes to its SD log starts with `[C:<
 ## Start
 
 - **Web UI:** Data tab → **Campaigns** → enter a **Name** → **Start campaign**. Check other nodes under **Nodes** to start the campaign on them too. A REC badge shows in the header while a campaign runs.
-- **Over mesh:** `@ALL CAMPAIGN_START:site-a` starts a campaign named `site-a`. `@ALL CAMPAIGN_STOP` ends it. `@ALL CAMPAIGN_STATUS` reports whether one is running.
+- **Over mesh:** `@ALL CS site-a` starts a campaign named `site-a`. `@ALL CX` ends it. `@ALL CQ` reports whether one is running.
 
 A name is 1 to 23 characters long and uses only letters, digits, `-`, and `_`. Any other name gets `CAMPAIGN_ACK:INVALID`, and the node starts no campaign. Starting a campaign while another one runs stops the first one.
 

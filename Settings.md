@@ -26,21 +26,21 @@ Relaxed saves power and misses brief signals. Aggressive hears more and uses mor
 
 ## Signal filter and channels
 
-- **Signal filter:** the node ignores devices weaker than this. Default −95 dBm. Change it in the web UI, or with `@ALL CONFIG_RSSI:-80`.
-- **Channels:** which Wi-Fi channels a hopping scan uses. Default 1 to 11. Change them with `@ALL CONFIG_CHANNELS:1,6,11`.
+- **Signal filter:** the node ignores devices weaker than this. Default −95 dBm. Change it in the web UI, or with `@ALL CR -80`.
+- **Channels:** which Wi-Fi channels a hopping scan uses. Default 1 to 11. Change them with `@ALL CC 1,6,11`.
 - **RF environment:** how fast the node expects a signal to fade with distance, used by [triangulation](Triangulation).
-- **Wi-Fi band (C5 only):** `0` for 2.4 GHz, `1` for 5 GHz, `2` for both. Set it in the web UI, or with `@AH01 CONFIG_BAND:2`. See [DIGI C5](DIGI-C5).
+- **Wi-Fi band (C5 only):** 2.4 GHz, 5 GHz, or both. Set it in the web UI, or with `@AH01 CB both` (or `2.4` or `5`). See [DIGI C5](DIGI-C5).
 
 ## Node and mesh settings
 
-- **Node ID:** 2 to 5 letters or digits. The node starts every message it sends with it. Set it under **Node & mesh**, or with `@AH41 CONFIG_NODEID:AH02`.
+- **Node ID:** 2 to 5 letters or digits. The node starts every message it sends with it. Set it under **Node & mesh**, or with `@AH41 CN AH02`.
 - **Mesh:** turns the link to the radio on or off. Fleet commands and the heartbeat need it on.
 - **MeshCore radio (Beta and C5):** turn it on when the node's radio runs MeshCore, and off for Meshtastic. See [MeshCore radio setup](MeshCore-radio-setup).
-- **Heartbeat:** the node sends a periodic status to the mesh. Set the interval or turn it off under **Node & mesh**, or with `@AH01 HB_OFF`, `@AH01 HB_ON`, and `@AH01 HB_INTERVAL:10`. The heartbeat is off by default. The interval is 1 to 60 minutes, and the default is 30. See [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver).
-- **Cross-scan dedup:** the node does not resend a device it sent in the last 5 minutes. Change it with `@ALL CONFIG_DEDUP_TTL:<seconds>` (0 to 3600). Alerts are always sent.
-- **Session dedup:** when you turn it on with `@ALL CONFIG_SESSION_DEDUP:1`, the node sends each device once and does not send it again until you clear its memory, however much time passes. It is off by default, and it needs the cross-scan dedup time to be above 0. `@ALL CONFIG_SESSION_DEDUP:0` turns it off.
-- **Clear the dedup memory:** `@ALL MESH_DEDUP_CLEAR` empties the list of devices the node has sent, so it reports known devices again.
-- **Cancel queued messages:** `@ALL MESH_TX_CANCEL` drops the messages waiting to be sent, except triangulation messages. A running scan continues. The node replies `MESH_TX_CANCEL_ACK:EMPTY` if nothing is queued.
+- **Heartbeat:** the node sends a periodic status to the mesh. Set the interval or turn it off under **Node & mesh**, or with `@AH01 HB0`, `@AH01 HB1`, and `@AH01 HBI 10m`. The heartbeat is off by default. The interval is 1 to 60 minutes, and the default is 30. See [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver).
+- **Cross-scan dedup:** the node does not resend a device it sent in the last 5 minutes. Change it with `@ALL CDT 10m` (up to 1 hour, `0` turns it off). Alerts are always sent.
+- **Session dedup:** when you turn it on with `@ALL CSD on`, the node sends each device once and does not send it again until you clear its memory, however much time passes. It is off by default, and it needs the cross-scan dedup time to be above 0. `@ALL CSD off` turns it off.
+- **Clear the dedup memory:** `@ALL MDC` empties the list of devices the node has sent, so it reports known devices again.
+- **Cancel queued messages:** `@ALL MTC` drops the messages waiting to be sent, except triangulation messages. A running scan continues. The node replies `MESH_TX_CANCEL_ACK:EMPTY` if nothing is queued.
 
 ## Clearing saved data
 
@@ -48,11 +48,11 @@ These commands delete what the node has learned. Send one to a node ID, or to `@
 
 | Command | What it deletes | Reply |
 |---|---|---|
-| `@AH01 DEVICE_DB_CLEAR` | The device database, in memory and on the SD card | `DEVICE_DB_CLEAR_ACK:OK` |
-| `@AH01 PROBE_DB_CLEAR` | The probe database, in memory and on the SD card | `PROBE_DB_CLEAR_ACK:OK` |
-| `@AH01 BASELINE_RESET` | The learned [baseline](Baseline-anomaly), in memory and on the SD card | `BASELINE_RESET_ACK:OK`, or `:BUSY` while a scan runs |
-| `@AH01 RANDOMIZATION_RESET` | The devices the [MAC tracer](Randomized-MAC-tracer) follows | `RANDOMIZATION_RESET_ACK:OK`, or `:BUSY` while a scan runs |
-| `@AH01 DETECT_CLEAR` | The [Sentinel](Sentinel) state and detector logs | `DETECT_CLEAR_ACK:OK` |
+| `@AH01 DBX` | The device database, in memory and on the SD card | `DEVICE_DB_CLEAR_ACK:OK` |
+| `@AH01 PDX` | The probe database, in memory and on the SD card | `PROBE_DB_CLEAR_ACK:OK` |
+| `@AH01 BLR` | The learned [baseline](Baseline-anomaly), in memory and on the SD card | `BASELINE_RESET_ACK:OK`, or `:BUSY` while a scan runs |
+| `@AH01 RRX` | The devices the [MAC tracer](Randomized-MAC-tracer) follows | `RANDOMIZATION_RESET_ACK:OK`, or `:BUSY` while a scan runs |
+| `@AH01 DCX` | The [Sentinel](Sentinel) state and detector logs | `DETECT_CLEAR_ACK:OK` |
 
 In the web UI, the Data tab has a **Clear dataset** button for each dataset, and **Clear all data** for every dataset at once. See [Data explorer](Data-explorer). The Scan tab has **Reset** for the baseline.
 
@@ -82,7 +82,7 @@ Changing the web password needs the current one. Five wrong passwords lock chang
 
 ## Battery Saver
 
-Battery Saver stops scanning and sends only a heartbeat. It pauses Sentinel, turns off Bluetooth, and lowers the CPU clock from 240 MHz to 80 MHz. Turn it on under **Sensors & power**, or with `@AH01 BATTERY_SAVER_START:10` for a 10-minute heartbeat. Its heartbeat is 1 to 30 minutes, and the default is 30. `@AH01 BATTERY_SAVER_STOP` returns the node to normal operation, restores the clock, and resumes Sentinel. `@AH01 BATTERY_SAVER_STATUS` reports the state.
+Battery Saver stops scanning and sends only a heartbeat. It pauses Sentinel, turns off Bluetooth, and lowers the CPU clock from 240 MHz to 80 MHz. Turn it on under **Sensors & power**, or with `@AH01 BSS 10m` for a 10-minute heartbeat. Its heartbeat is 1 to 30 minutes, and the default is 30. `@AH01 BSX` returns the node to normal operation, restores the clock, and resumes Sentinel. `@AH01 BSQ` reports the state.
 
 ## Reference
 

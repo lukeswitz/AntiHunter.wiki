@@ -21,9 +21,9 @@ Steps 1 to 6 set this up. The injects and debrief follow.
 ## 1. Start Sentinel
 
 - **Web UI:** Sentinel tab → **Start Sentinel**.
-- **Over mesh:** `@AH01 SENTINEL_ON`. The node replies `SENTINEL_ACK:ON`, followed by `run=` and 0 or 1.
+- **Over mesh:** `@AH01 SE1`. The node replies `SENTINEL_ACK:ON`, followed by `run=` and 0 or 1.
 
-To start Sentinel at every power-on, send `@AH01 SENTINEL_BOOT:1`. To check it, send `@AH01 SENTINEL_STATUS`. `en=1` means you switched it on. `run=1` means the detectors are running now.
+To start Sentinel at every power-on, send `@AH01 SEB on`. To check it, send `@AH01 SEQ`. `en=1` means you switched it on. `run=1` means the detectors are running now.
 
 ## 2. Choose how it listens
 
@@ -34,11 +34,11 @@ Sentinel tab → **Overview** → **Listening** → **Radio**:
 | **Defend this AP** | Stays on the channel of the node's own access point. |
 | **Scan all channels** | Hops across channels, so it covers more but with gaps. |
 
-Over the mesh, `@AH01 SENTINEL_MODE:defend` or `SENTINEL_MODE:scan`. After a reboot a Full node always starts in `defend`. A Headless node starts in the mode it last had.
+Over the mesh, `@AH01 SEM defend` or `@AH01 SEM scan`. After a reboot a Full node always starts in `defend`. A Headless node starts in the mode it last had.
 
 ## 3. Pick the detectors
 
-Sentinel tab → **Detectors**. Turn a group on or off with its button: **DoS**, **Rogue AP**, **Recon**, **Physical**, **Mesh**, or **Mesh Radios**. **All On**, **All Off**, and **Quiet** are presets. Over the mesh, `@AH01 GROUP:recon:off`. The [Sentinel](Sentinel) page lists what each group detects.
+Sentinel tab → **Detectors**. Turn a group on or off with its button: **DoS**, **Rogue AP**, **Recon**, **Physical**, **Mesh**, or **Mesh Radios**. **All On**, **All Off**, and **Quiet** are presets. Over the mesh, `@AH01 GR recon off`. The [Sentinel](Sentinel) page lists what each group detects.
 
 ## 4. Cut false alarms from your own gear
 
@@ -47,7 +47,7 @@ Sentinel tab → **Detectors**. Turn a group on or off with its button: **DoS**,
 **Your own radios.** An unknown Meshtastic or MeshCore radio raises a `RADIO_DETECTED` alert. Mark each of yours as known, by its MAC address and type:
 
 ```
-@AH01 RADIO_KNOWN_ADD:AA:BB:CC:DD:EE:FF:Meshtastic:MyRadio
+@AH01 RKA AA:BB:CC:DD:EE:FF meshtastic MyRadio
 ```
 
 Sentinel tab → **Detectors** → **Mesh Radios Nearby** shows `(known)` after the type of each known radio. [Sentinel](Sentinel) explains how each known radio is matched and lists the commands that add, remove, and clear them.
@@ -65,8 +65,8 @@ Sentinel tab → **Detectors** → **Mesh Radios Nearby** shows `(known)` after 
 | `deauth_targeted_thresh` | Deauth frames at one client | 10 |
 
 ```
-@AH01 DETECT_CFG:{"jam_nf_db":10}
-@AH01 DETECT_CFG:{"jam":false}
+@AH01 DC {"jam_nf_db":10}
+@AH01 DC {"jam":false}
 ```
 
 The node replies `DETECT_CFG_ACK:OK`. A switch is on for `true` or `1` and off for anything else.
@@ -78,8 +78,8 @@ Attack response is off until you turn it on. After Sentinel confirms an attack, 
 A node with no web UI takes the same settings over the mesh with `DETECT_CFG`. [Attack response](Attack-response) lists the action names. Triangulation has its own switch:
 
 ```
-@AH01 DETECT_CFG:{"attack_resp":"pcap,device-scan","ar_secs_pcap":300}
-@AH01 ATTACKER_TRILAT:1
+@AH01 DC {"attack_resp":"pcap,device-scan","ar_secs_pcap":300}
+@AH01 AT on
 ```
 
 The first line runs a 300-second capture and a device discovery after each confirmed attack. The second turns on locating the attacker. See [Attack response](Attack-response) and [Packet capture](Packet-capture).

@@ -46,12 +46,12 @@ Sentinel finds a Pwnagotchi by its advertisement and logs it. A sighting counts 
 
 | Command | What it does |
 |---|---|
-| `@ALL SENTINEL_ON` / `SENTINEL_OFF` | Starts or stops Sentinel |
-| `@ALL SENTINEL_BOOT:1` | Starts Sentinel at every power-on. An explicit stop clears this until you set it again |
-| `@ALL SENTINEL_MODE:scan` | Watches all channels. `defend` watches only the node's own channel. After a reboot a Full node always starts in `defend`, because hopping channels would break its own access point. A Headless node starts in the mode it last had, which is `scan` until you change it |
-| `@ALL GROUP:recon:on` | Turns a detector group on or off: `dos` (DoS), `rogue` (Rogue AP), `recon` (Recon), `physical` (Physical), `mesh` (Mesh), `devices` (Mesh Radios), or `all` |
-| `@AH01 DETECT_CFG:{"meshradio":true}` | Changes one detector setting |
-| `@AH01 SENTINEL_STATUS` | Reports `en=1` when you switched Sentinel on and `run=1` when the detectors are running now. A scan pauses the detectors, so `run` can be `0` while `en` stays `1` |
+| `@ALL SE1` / `SE0` | Starts or stops Sentinel |
+| `@ALL SEB on` | Starts Sentinel at every power-on. An explicit stop clears this until you set it again |
+| `@ALL SEM scan` | Watches all channels. `defend` watches only the node's own channel. After a reboot a Full node always starts in `defend`, because hopping channels would break its own access point. A Headless node starts in the mode it last had, which is `scan` until you change it |
+| `@ALL GR recon on` | Turns a detector group on or off: `dos` (DoS), `rogue` (Rogue AP), `recon` (Recon), `physical` (Physical), `mesh` (Mesh), `devices` (Mesh Radios), or `all` |
+| `@AH01 DC {"meshradio":true}` | Changes one detector setting |
+| `@AH01 SEQ` | Reports `en=1` when you switched Sentinel on and `run=1` when the detectors are running now. A scan pauses the detectors, so `run` can be `0` while `en` stays `1` |
 
 `SENTINEL_MODE` replies `SENTINEL_MODE_ACK:FAIL` for any value other than `scan` or `defend`.
 
@@ -61,11 +61,11 @@ Two of these commands answer with a length and print the data on the node's USB 
 
 | Command | What it does |
 |---|---|
-| `@AH01 DETECT_COUNTS` | Reports the tracker counts. `karmaCand` and `karmaConf` are the Karma candidates and confirmed ones, `pwna` the Pwnagotchi, `meshradio` the mesh radios, `tsf` the access points seen on two channels, `pg` the probe graph entries, `tof` the peers tracked for mesh link timing, `hunts` the attacker hunts, `hshk` the handshakes, `peers` the mesh peers, and `arPending` a waiting [attack response](Attack-response) |
-| `@AH01 DETECT_CFG_GET` | Prints every detector setting on USB serial |
-| `@AH01 INCIDENTS:50` | Prints the most recent incidents on USB serial. The number is 1 to 200, and the default is 20 |
-| `@AH01 INCIDENTS_CLEAR` | Deletes the incident log |
-| `@AH01 DETECT_CLEAR` | Clears all detector state and deletes the detector logs on the SD card, including the incident log |
+| `@AH01 DCN` | Reports the tracker counts. `karmaCand` and `karmaConf` are the Karma candidates and confirmed ones, `pwna` the Pwnagotchi, `meshradio` the mesh radios, `tsf` the access points seen on two channels, `pg` the probe graph entries, `tof` the peers tracked for mesh link timing, `hunts` the attacker hunts, `hshk` the handshakes, `peers` the mesh peers, and `arPending` a waiting [attack response](Attack-response) |
+| `@AH01 DCG` | Prints every detector setting on USB serial |
+| `@AH01 IN 50` | Prints the most recent incidents on USB serial. The number is 1 to 200, and the default is 20 |
+| `@AH01 INX` | Deletes the incident log |
+| `@AH01 DCX` | Clears all detector state and deletes the detector logs on the SD card, including the incident log |
 
 ## Clearing results
 
@@ -81,13 +81,13 @@ Three cards on the Sentinel tab show what the node is seeing right now:
 
 ### Marking a radio as known
 
-The radios attached to your nodes are skipped without any setup. Each node learns a peer's radio name from the peer's mesh messages and tells the peer its own radio name with `FLEET_RADIO`. A node keeps what it learned across reboots. Other radios of yours still show up in **Mesh Radios Nearby**, and so does a node's own radio when it runs with no peer. Mark those known so they stop raising alerts. Set the prefix of your node's own radio name with `@AH01 SELF_RADIO_SET:Meshtastic`. The prefix is 1 to 12 characters.
+The radios attached to your nodes are skipped without any setup. Each node learns a peer's radio name from the peer's mesh messages and tells the peer its own radio name with `FLEET_RADIO`. A node keeps what it learned across reboots. Other radios of yours still show up in **Mesh Radios Nearby**, and so does a node's own radio when it runs with no peer. Mark those known so they stop raising alerts. Set the prefix of your node's own radio name with `@AH01 SRS Meshtastic`. The prefix is 1 to 12 characters.
 
-| Command | Alias | What it does |
+| Command | Long name | What it does |
 |---|---|---|
-| `@AH01 RADIO_KNOWN_ADD:AA:BB:CC:DD:EE:FF:Meshtastic:MyRadio` | `RKA` | Adds a radio to the known list, by MAC, type, and an optional name |
-| `@AH01 RADIO_KNOWN_DEL:AA:BB:CC:DD:EE:FF` | `RKD` | Removes one radio |
-| `@AH01 RADIO_KNOWN_CLEAR` | `RKX` | Clears the known list |
+| `@AH01 RKA AA:BB:CC:DD:EE:FF meshtastic MyRadio` | `RADIO_KNOWN_ADD` | Adds a radio to the known list, by MAC, type, and an optional name |
+| `@AH01 RKD AA:BB:CC:DD:EE:FF` | `RADIO_KNOWN_DEL` | Removes one radio |
+| `@AH01 RKX` | `RADIO_KNOWN_CLEAR` | Clears the known list |
 
 An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<rssi>:<name>` on the mesh, at most once every 10 minutes for each radio. On a Full node, `/api/meshradio` lists the radios. A radio with a fixed address is matched by its MAC. A radio that rotates its address is matched by its type and advertised name. The list holds up to 32 radios.
 
@@ -96,7 +96,7 @@ An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<r
 - **Attack response** triangulates, captures packets, or starts a scan after a confirmed attack. See [Attack response](Attack-response).
 - **Karma bait** sends one probe request every 8 seconds to lure fake access points. It is the only detector that transmits. Each probe uses a new random source address and a new random network name of 8 to 16 characters, so a probe does not carry the node ID or the node's own address.
 - **Meshtastic / MeshCore** detection adds a Bluetooth scan. It skips the radios of your nodes. Mark any other radio of yours known.
-- **Interference Baseline** alerts when a busy channel suddenly goes silent in `defend` mode. Turn it on with `DETECT_CFG:{"jam_baseline":true}`. The alert is `JAMMING_BASELINE:<ch>:silence:<fps>`, where `fps` is the channel's usual number of frames per second.
+- **Interference Baseline** alerts when a busy channel suddenly goes silent in `defend` mode. Turn it on with `@AH01 DC {"jam_baseline":true}`. The alert is `JAMMING_BASELINE:<ch>:silence:<fps>`, where `fps` is the channel's usual number of frames per second.
 
 **Wi-Fi Interference** is on by default. It alerts when a channel's noise level jumps. The alert is `JAMMING:<ch>:noise_rise:<db>`, where `db` is how far the noise level rose above the level the node learned. It watches channels 1 to 13. The rise that raises an alert is 8 dB by default. Change it with `DETECT_CFG:{"jam_nf_db":10}`, from 3 to 30. If you move the node, turn it off and on so it relearns the noise level.
 

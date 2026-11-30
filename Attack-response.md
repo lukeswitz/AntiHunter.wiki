@@ -33,7 +33,7 @@ Turn on **Interrupt scheduled scans** to let a pending response stop a running s
 A Headless node has no web UI. Name the actions you want in one command:
 
 ```
-@AH01 DETECT_CFG:{"attack_resp":"pcap,device-scan","ar_secs_pcap":300}
+@AH01 DC {"attack_resp":"pcap,device-scan","ar_secs_pcap":300}
 ```
 
 The names are `pcap`, `device-scan`, `probe-scan`, `drone-detection`, and `interrupt` for interrupting scheduled scans. `none` turns them all off. `ar_secs_pcap`, `ar_secs_device`, `ar_secs_probe`, `ar_secs_drone`, and `ar_secs_trilat` set each length in seconds, and `hunt_cooldown_ms` sets the cooldown. Triangulation has its own switch, `ATTACKER_TRILAT`, below.

@@ -35,14 +35,14 @@ One Full node can control Headless nodes from its web UI. A fleet with no Full n
 | From | How | Build |
 |---|---|---|
 | The web UI | **Status**, **Stop** and **Schedules** on each node in the **Fleet** card. Scan tab → **Schedule** → **Fleet plan** for scans. The scheduler's node picker. Campaigns on several nodes. Remote calibration | Full |
-| USB serial | `FLEET_SEND:<node> <command>`, with a space between the node and the command | Full and Headless |
+| USB serial | `FLEET_SEND`, the node ID, then the command as you would type it after `@<node>` | Full and Headless |
 | HTTP | `POST /api/fleet/send` with `node` and `cmd`. See the [API reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md) | Full |
-| A radio on your channel, or the [Command Center](Command-Center) | The command with `@<node>` in front, such as `@AH02 STATUS`. This is an ordinary mesh command, not a fleet command | Full and Headless |
+| A radio on your channel, or the [Command Center](Command-Center) | The command with `@<node>` in front, such as `@AH02 ST`. This is an ordinary mesh command, not a fleet command | Full and Headless |
 
-For example, type this in a USB serial monitor on AH01:
+For example, type this in a USB serial monitor on AH01 to run a 5-minute device scan on AH02:
 
 ```
-FLEET_SEND:AH02 DEVICE_SCAN_START:2:300
+FLEET_SEND AH02 DS both 5m
 ```
 
 AH01 replies `FLEET_SEND:200 Sent to AH02`. AH02's answer then appears on the same monitor as `[MESH RX] AH02: DEVICE_SCAN_ACK:STARTED`. In the web UI, the answers show on the **Fleet plan** rows and the node's **Schedules** list.

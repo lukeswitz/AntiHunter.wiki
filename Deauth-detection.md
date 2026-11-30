@@ -9,7 +9,7 @@ The scan flags every broadcast deauth (one sent to every device), and 10 deauths
 ## Start
 
 - **Web UI:** Scan tab → **Deauth Detection** → **Start Scan**.
-- **Over mesh:** `@ALL DEAUTH_START:300` listens for 300 seconds. `0` runs until you send `@ALL STOP`. One scan runs at a time.
+- **Over mesh:** `@ALL DA 5m` listens for 5 minutes. `@ALL DA forever` runs until you send `@ALL X`. One scan runs at a time.
 
 The scan hops the Wi-Fi channels in your channel list, 1 to 11 by default. See [Settings](Settings).
 

@@ -18,7 +18,7 @@ The scan learns first: for a set time it records every device it hears as the ba
 ## Start
 
 - **Web UI:** Scan tab → **Baseline Anomaly Sniffer** → pick the learning time → **Start Scan**.
-- **Over mesh:** `@ALL BASELINE_START:300` monitors for 300 seconds after the learning phase. The number sets the monitor time, not the learning time; learning runs for the **Baseline** setting (5, 10, or 15 minutes). `@ALL BASELINE_START:0:FOREVER` monitors until you stop it. The `0` means no time limit, and `FOREVER` says the same thing again, so either one alone works. `@ALL BASELINE_STATUS` reports progress, and `@ALL STOP` ends the scan. One scan runs at a time.
+- **Over mesh:** `@ALL BLS 5m` monitors for 5 minutes after the learning phase. The time sets the monitor time, not the learning time; learning runs for the **Baseline** setting (5, 10, or 15 minutes). `@ALL BLS forever` monitors until you stop it. `@ALL BLQ` reports progress, and `@ALL X` ends the scan. One scan runs at a time.
 
 Alerts go over the mesh as `ANOMALY-NEW`, `ANOMALY-RETURN` and `ANOMALY-RSSI` lines. They show on the Results tab. The Data tab shows the baseline's device count and settings under **Baseline stats**. See [Data explorer](Data-explorer).
 

@@ -19,9 +19,9 @@ The node sweeps the channels you set and records every Wi-Fi access point and Bl
 ## Start
 
 - **Web UI:** Scan tab → **Device Discovery** → **Start Scan**. Tick **Capture Probes** to collect probe requests too.
-- **Over mesh:** `@ALL DEVICE_SCAN_START:2:300:+PROBE`. The `2` is the radio (both), `300` is the duration in seconds, and `+PROBE` is optional.
+- **Over mesh:** `@ALL DS both 5m probes`. `both` is the radio, `5m` is the run time, and `probes` is optional.
 
-The scan runs until its duration ends. To stop it sooner, send `@ALL STOP`. One scan runs at a time, so a second start gets `DEVICE_SCAN_ACK:BUSY`.
+The scan runs until its time ends. To stop it sooner, send `@ALL X`. One scan runs at a time, so a second start gets `DEVICE_SCAN_ACK:BUSY`.
 
 ## Results
 
@@ -31,10 +31,10 @@ The Results tab shows the scan as it runs. Every device also goes into the devic
 
 | Setting | What it does | Default |
 |---|---|---|
-| Radio | `0` Wi-Fi, `1` Bluetooth, `2` both | both |
-| Duration | Seconds, or `FOREVER` | 60 |
-| Capture Probes | Also collect probe requests | off |
-| BLE long range | Also hears Bluetooth 5 long range devices. Ordinary Bluetooth gets less listening time. Scan tab switch, or `@ALL BLE_LONGRANGE:1` | off |
+| Radio | `wifi`, `ble`, or `both` | both |
+| Duration | A time such as `5m`, or `forever` | 60s |
+| Capture Probes | Also collect probe requests. Over the mesh, add `probes` | off |
+| BLE long range | Also hears Bluetooth 5 long range devices. Ordinary Bluetooth gets less listening time. Scan tab switch, or `@ALL BL5 on` | off |
 
 ## Fleet plan
 
@@ -44,6 +44,6 @@ The Results tab shows the scan as it runs. Every device also goes into the devic
 
 While a scan runs, the node keeps the devices it hears in memory. If its extra memory chip (PSRAM) runs low on a busy site, it moves the devices it heard longest ago to the SD card and keeps scanning. When the scan ends, it saves the rest and frees the memory. The device database keeps every device in `/devicedb.bin`. A device the node has seen before picks up where it left off, so its counts keep growing from scan to scan.
 
-The probe list and the baseline save their devices the same way. On very large sites the device total is close but not exact. To keep only closer devices, raise the signal filter with `@ALL CONFIG_RSSI:-70`. The filter is the weakest signal the node accepts, so `-70` drops anything weaker than that. See [Settings](Settings).
+The probe list and the baseline save their devices the same way. On very large sites the device total is close but not exact. To keep only closer devices, raise the signal filter with `@ALL CR -70`. The filter is the weakest signal the node accepts, so `-70` drops anything weaker than that. See [Settings](Settings).
 
 Without an SD card, or with a full one, the node can't save devices. It counts what it couldn't save and shows a warning.

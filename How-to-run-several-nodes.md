@@ -32,15 +32,15 @@ Nodes between you and a distant node relay your messages, 3 hops by default. Run
 A node picks a random ID from `AH10` to `AH99` the first time it starts, so two nodes can share one. Set each ID yourself. An ID is 2 to 5 letters or digits.
 
 - **Web UI:** System tab → **Settings** → **Node & mesh** → **Node ID** → **Update**.
-- **Over mesh:** `@AH41 CONFIG_NODEID:AH02`. The node replies `CONFIG_ACK:NODE_ID:OK`.
+- **Over mesh:** `@AH41 CN AH02`. The node replies `CONFIG_ACK:NODE_ID:OK`.
 
-Address the command to one node by its current ID. `@ALL CONFIG_NODEID:AH02` would give every node the same ID. Do not give a Meshtastic radio a short name that matches a node ID, because the node ignores a message whose sender name equals its own ID.
+Address the command to one node by its current ID. `@ALL CN AH02` would give every node the same ID. Do not give a Meshtastic radio a short name that matches a node ID, because the node ignores a message whose sender name equals its own ID.
 
 ## 3. Check that every node answers
 
-Send `@ALL STATUS`. Each node replies with its own ID, as in `AH01: STATUS: Mode:WiFi+BLE Scan:IDLE Hits:0 ...`.
+Send `@ALL ST`. Each node replies with its own ID, as in `AH01: STATUS: Mode:WiFi+BLE Scan:IDLE Hits:0 ...`.
 
-On a Full node, System tab → **Fleet** lists the nodes heard on the channel. **Ping Nodes** sends `@ALL STATUS` for you.
+On a Full node, System tab → **Fleet** lists the nodes heard on the channel. **Ping Nodes** sends `@ALL ST` for you.
 
 On a Full or Headless node, type `FLEET` in a USB serial monitor. The node prints one JSON line listing itself, then each node it has heard on the channel and each other radio heard in the last 15 minutes, up to 48. Nodes stay listed after they go quiet and after a reboot. An entry heard in the last 2 minutes shows `"alive":true`.
 
@@ -49,26 +49,26 @@ On a Full or Headless node, type `FLEET` in a USB serial monitor. The node print
 Any node can start, stop, and check scans on the other nodes. You give the command to one node, and it puts the command on the mesh. The radios carry it to the node you name, or to every node with `ALL`. A Full node takes the command from its web UI, its USB serial port, or its HTTP API. A Headless node takes it on its USB serial port. The Command Center sends commands to each node over the mesh. [Fleet management](Fleet-management) lists every way in. This section uses USB serial:
 
 1. Open a USB serial monitor on the node at `115200`.
-2. Type `FLEET_SEND:<node> <command>`, with a space between the node and the command:
+2. Type `FLEET_SEND`, the node, then the command as you would type it after `@<node>`:
 
 ```
-FLEET_SEND:AH02 STATUS
-FLEET_SEND:ALL DEVICE_SCAN_START:2:300
-FLEET_SEND:ALL STOP
+FLEET_SEND AH02 ST
+FLEET_SEND ALL DS both 5m
+FLEET_SEND ALL X
 ```
 
 3. The node replies `FLEET_SEND:200 Sent to AH02`. The other nodes' answers then appear on the same serial monitor, as in `[MESH RX] AH02: STATUS: ...`.
 
 | Part | What it is |
 |---|---|
-| `<node>` | A node ID of 2 to 5 letters or digits, or `ALL`. It cannot be this node's own ID |
-| `<command>` | One of `STATUS`, `STOP`, `DEVICE_SCAN_START:`, `SCAN_START:`, `SCHED_ADD:`, `SCHED_LIST`, `SCHED_DEL:`, `CAMPAIGN_START:`, `CAMPAIGN_STOP`, `CAMPAIGN_STATUS`, `BLE_CLASSIFY:`, `CALIBRATE:`, or `CALIBRATE_RESET` |
+| node | A node ID of 2 to 5 letters or digits, or `ALL`. It cannot be this node's own ID |
+| command | One of `ST`, `X`, `DS`, `SS`, `SA`, `SL`, `SD`, `CS`, `CX`, `CQ`, `BC`, `CAL`, or `CALX`, with its settings |
 
 The node refuses every other command, including erase and settings commands, with `FLEET_SEND:400 Command not allowed`. It replies `409` when mesh is off, `413` when the line is too long for one mesh message, and `503` when the mesh is busy.
 
 On a Full node, the web UI sends through the same path: **Fleet plan**, the scheduler's node picker, the **Status**, **Stop** and **Schedules** buttons on each node in **Fleet**, campaigns on several nodes, and remote calibration. Scripts can call it at `/api/fleet/send`. See the [API reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md).
 
-**Nodes out of range.** Every node keeps the commands it hears for other nodes. If the node a command is for doesn't answer within 8 to 16 seconds, a node that heard the command sends it on, up to 3 hops. The answer comes back the same way. A node runs each command once, however many copies reach it. This works the same with Meshtastic and MeshCore radios.
+**Nodes out of range.** Every node keeps the commands it hears for other nodes. If the node a command is for doesn't answer within 8 to 16 seconds, a node that heard the command sends it again. A command can be sent again 3 times. For example, you send a command from AH01 to AH05. AH02, AH03 and AH04 each send it again, and AH05 runs it. The answer comes back the same way. A node runs each command once, however many copies reach it. This works the same with Meshtastic and MeshCore radios.
 
 **Nodes that missed a command.** A node that is on but hears two others answer a command it never got asks one of them for it, and runs it. A scan comes with the time it has left. A node that was off does not get commands it missed while off.
 
@@ -98,20 +98,20 @@ On a Full node: Scan tab → **Schedule** → **Fleet plan**. Each row puts one 
 
 To see or delete another node's schedule, pick it under **Schedules on another node** and click **Show**. A node out of range gets its row through the nodes in between.
 
-Over the mesh, send each node its own `SCHED_ADD`. This runs a daily 10-minute Wi-Fi device scan on AH02 and Drone RID on AH03:
+Over the mesh, send each node its own `SA`. This runs a daily 10-minute Wi-Fi device scan on AH02 and Drone RID on AH03, both at 21:00:
 
 ```
-@AH02 SCHED_ADD:2027-06-01T21:00|86400|/sniffer|detection=device-scan&deviceScanMode=0&secs=600
-@AH03 SCHED_ADD:2027-06-01T21:00|86400|/drone|secs=600
+@AH02 SA devices wifi at 21:00 daily for 10m
+@AH03 SA drone at 21:00 daily for 10m
 ```
 
-See [Scheduled scans](Scheduled-scans) for every field. The same `SCHED_ADD` sent twice adds one entry.
+See [Scheduled scans](Scheduled-scans) for every setting. The same schedule sent twice adds one entry.
 
 ## 7. Locate a device with triangulation
 
 ```
-@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60
-@AH01 TRIANGULATE_RESULTS
+@AH01 TS AA:BB:CC:DD:EE:FF 60s
+@AH01 TR
 ```
 
 For the full procedure, see [Locate a device](How-to-locate-a-device) and [Triangulation](Triangulation).
@@ -124,12 +124,12 @@ Give each Command Center install its own `SITE_ID`, as set out in [Several sites
 
 | Time | Inject | What the nodes send | Operator decision |
 |---|---|---|---|
-| T+0 | The operator sends `@ALL STATUS`. | One `STATUS` reply per node, each under its own ID | Is any node missing or sharing an ID? |
+| T+0 | The operator sends `@ALL ST`. | One `STATUS` reply per node, each under its own ID | Is any node missing or sharing an ID? |
 | T+5 min | The operator sends a Fleet plan: a device scan on each node at its corner. | Each node answers `SCHED_ACK:OK`, then scans at the planned time. Device discovery ends with `SCAN_DONE: W=<n> B=<n> U=<n> ...` | Did every row show **On ...'s schedule**? |
 | T+10 min | The operator plans a scan on the node farthest away, out of the operator's radio range. | A nearer node passes the row on as `FLEET_CMD`. The far node answers `SCHED_ACK:OK`, and the nearer node passes the answer back | Did the far node's row show **On ...'s schedule**? Which node passed it on? |
 | T+20 min | The red cell stops near one edge of the site with a Bluetooth tag they own. | The tag appears in that node's Bluetooth results | Which node heard it first, and how strongly? |
-| T+25 min | The operator hunts the tag: `@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60` | `T_D` readings from each node, then `T_C` with a map link | Does the map put the tag where the red cell stands? |
-| Tabletop | One node goes silent mid-exercise. | No reply to `@ALL STATUS` from that node | Lost power, lost radio, or taken? Who goes to check? |
+| T+25 min | The operator hunts the tag: `@AH01 TS AA:BB:CC:DD:EE:FF 60s` | `T_D` readings from each node, then `T_C` with a map link | Does the map put the tag where the red cell stands? |
+| Tabletop | One node goes silent mid-exercise. | No reply to `@ALL ST` from that node | Lost power, lost radio, or taken? Who goes to check? |
 
 ## Debrief
 

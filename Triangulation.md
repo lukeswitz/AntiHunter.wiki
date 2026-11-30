@@ -22,27 +22,27 @@ Signal strength falls with distance. Each node that hears the target reports the
 ## Start
 
 - **Web UI:** Scan tab → **Target Scan**. Tick **Triangulate** and pick the **RF Environment**. Then press **Start Scan**. The **Distance Tuning** sliders scale the Wi-Fi and Bluetooth distances.
-- **Over mesh:** send the hunt to one node, which runs it with every other node on the mesh. One scan runs at a time on each node, so stop other scans first with `@ALL STOP`.
+- **Over mesh:** send the hunt to one node, which runs it with every other node on the mesh. One scan runs at a time on each node, so stop other scans first with `@ALL X`.
 
-- `@AH01 TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60` hunts the given MAC for 60 seconds. You can use a tracer ID (`T-xxxx`) instead of a MAC.
-- `@AH01 TRIANGULATE_STOP` ends the run early. Each node sends its last readings before it leaves the run. If the node is still waiting for the other nodes to acknowledge the start, the command cancels the run.
-- `@AH01 TRIANGULATE_RESULTS` returns the coordinates, the estimated error in meters, and a map link.
+- `@AH01 TS AA:BB:CC:DD:EE:FF 60s` hunts the given MAC for 60 seconds. You can use a tracer ID (`T-xxxx`) instead of a MAC.
+- `@AH01 TX` ends the run early. Each node sends its last readings before it leaves the run. If the node is still waiting for the other nodes to acknowledge the start, the command cancels the run.
+- `@AH01 TR` returns the coordinates, the estimated error in meters, and a map link.
 
 ## RF environment
 
-Add an environment number after the duration, such as `TRIANGULATE_START:AA:BB:CC:DD:EE:FF:60:3`. It sets how fast the signal is expected to fade with distance.
+Add the surroundings after the time, such as `@AH01 TS AA:BB:CC:DD:EE:FF 60s dense`. They set how fast the signal is expected to fade with distance. `wifi 1.5` or `ble 1.5` on the same line scales the distance estimates for that radio.
 
-| Value | Environment | Use for |
+| Word | Environment | Use for |
 |---|---|---|
-| `0` | Open sky | Clear line of sight |
-| `1` | Suburban | Light foliage, scattered buildings |
-| `2` | Indoor (default) | Typical rooms, some walls |
-| `3` | Indoor dense | Offices, many partitions |
-| `4` | Industrial | Heavy obstruction, machinery |
+| `open` | Open sky | Clear line of sight |
+| `suburban` | Suburban | Light foliage, scattered buildings |
+| `indoor` | Indoor (default) | Typical rooms, some walls |
+| `dense` | Indoor dense | Offices, many partitions |
+| `industrial` | Industrial | Heavy obstruction, machinery |
 
 ## Calibration
 
-For a better estimate, calibrate each node. Put a Wi-Fi access point or Bluetooth device a measured distance away, then send `@AH01 CALIBRATE:AA:BB:CC:DD:EE:FF:5` for 5 meters. The distance must be 0.5 to 100 meters. You can also use System → Settings → **Scanning** → **Distance calibration**, which calibrates this node or any mesh node.
+For a better estimate, calibrate each node. Put a Wi-Fi access point or Bluetooth device a measured distance away, then send `@AH01 CAL AA:BB:CC:DD:EE:FF 5m` for 5 meters. The distance must be 0.5 to 100 meters. You can also use System → Settings → **Scanning** → **Distance calibration**, which calibrates this node or any mesh node.
 
 The node you send `CALIBRATE` to listens for 30 seconds. To calibrate every node, send it to each node in turn, or use the web UI option for a mesh node. It needs at least 10 readings from the device, and it calibrates Wi-Fi and Bluetooth separately. The node answers in this order:
 
