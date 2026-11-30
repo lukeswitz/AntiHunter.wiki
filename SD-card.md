@@ -64,3 +64,9 @@ The card has no protection against power loss. If you reset or unplug a node whi
 The node then runs with no storage. It has no logging, no baseline and no captures. Stop the capture first with `@AH01 PCAP_STOP`, or stop every scan with `@AH01 STOP`.
 
 To erase a node's data on purpose, use [Secure wipe](Secure-wipe).
+
+---
+
+The data holds real addresses, network names and positions. Before you show the screen to anyone, hide them with privacy mode.
+
+← [Campaigns](Campaigns) | **Part 8: Data** | [Privacy mode](Privacy-mode) →

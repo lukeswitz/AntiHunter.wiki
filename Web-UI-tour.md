@@ -1,3 +1,5 @@
+This part covers the three ways you control a node yourself: the web UI on this page, then USB serial and mesh commands. Every scan in the later parts starts from one of them.
+
 The web UI is the page the Full build serves on the node's own Wi-Fi access point. Join the `Antihunter` network (default password `antihunt3r123`), and open `http://192.168.4.1`. The web login is off by default. If you turned it on, log in as `admin`. The password is the network password until you set a separate web password. It has five tabs.
 
 <p align="center">
@@ -109,3 +111,9 @@ The **Privacy** button hides MAC addresses, network names, and GPS on screen, fo
 ## Appearance
 
 The default is **Paper dark**, a dark theme with a lime accent. A blue palette and a light theme are under Settings → **Appearance**. The browser remembers your choice.
+
+---
+
+The next page covers the node's USB port. You need it to see the node's log, to set the clock on a Headless node, and to command other nodes when no radio is at hand.
+
+← [First setup](First-setup) | **Part 3: Controls** | [USB serial](USB-serial) →

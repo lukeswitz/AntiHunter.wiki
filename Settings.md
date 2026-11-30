@@ -87,3 +87,9 @@ Battery Saver stops scanning and sends only a heartbeat. It pauses Sentinel, tur
 ## Reference
 
 The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md) lists every config command.
+
+---
+
+You can now run scans. Part 4 starts with device discovery, which lists every device the node can hear from where it sits.
+
+← [Command reference](Command-reference) | **Part 3: Controls** | [Device discovery](Device-discovery) →

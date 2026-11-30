@@ -2,7 +2,7 @@ The DIGI node is the standard AntiHunter node. It is a Seeed XIAO ESP32-S3 on th
 
 ## What it runs
 
-Every detector in this wiki runs on the DIGI node. [CSI motion](CSI-motion) needs the Beta build. The full list is under [What it detects](Home#what-it-detects).
+Every detector in this wiki runs on the DIGI node. [CSI motion](CSI-motion) needs the Beta build. Parts 4 to 6 of this wiki cover them, starting with [Device discovery](Device-discovery).
 
 ## Pinout (XIAO ESP32-S3)
 
@@ -24,4 +24,8 @@ Every detector in this wiki runs on the DIGI node. [CSI motion](CSI-motion) need
 
 Flash the Full or Headless build from the [Web Flasher](https://lukeswitz.github.io/AntiHunter/). See [Flash a node](Flash-a-node) and [Full or Headless](Full-or-Headless).
 
-For 2.4 and 5 GHz, use the [DIGI C5](DIGI-C5). For a radar-triggered node, see [RadarNode](RadarNode).
+---
+
+If your node has a XIAO ESP32-C5 in place of the S3, the next page covers what changes. If you have an S3, skip to [Full or Headless](Full-or-Headless).
+
+← [Hardware and BOM](Hardware-and-BOM) | **Part 1: Hardware** | [DIGI C5](DIGI-C5) →

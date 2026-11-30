@@ -24,10 +24,20 @@ Use nodes only where you have permission to monitor. See the [legal disclaimer](
 
 ## The exercises
 
-- [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle)
-- [Locate a device](How-to-locate-a-device)
-- [Overnight watch](How-to-watch-a-site-overnight)
-- [Drone overwatch](How-to-watch-for-drones)
-- [Defend your Wi-Fi](How-to-protect-your-wifi)
-- [Multi-node perimeter](How-to-run-several-nodes)
-- [Alerts on your phone](How-to-get-alerts-on-your-phone)
+The exercises start with one node and build up to a fleet. Run them in this order the first time.
+
+| Exercise | Nodes | What you practice |
+|---|---|---|
+| [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle) | 1 | A movement alert and a recording that starts on its own |
+| [Overnight watch](How-to-watch-a-site-overnight) | 1 | A baseline of who belongs, then reports on who comes and goes |
+| [Defend your Wi-Fi](How-to-protect-your-wifi) | 1 or more | Sentinel, false alarms from your own gear, and attack response |
+| [Drone overwatch](How-to-watch-for-drones) | 1 or more | Drone Remote ID on the node and on the Command Center map |
+| [Multi-node perimeter](How-to-run-several-nodes) | 2 or more | One channel, unique IDs, and a scan plan for each node |
+| [Locate a device](How-to-locate-a-device) | 3 or more, with GPS | Triangulating a hidden device |
+| [Alerts on your phone](How-to-get-alerts-on-your-phone) | Any | Sending node alerts to your phone |
+
+---
+
+Start with the vehicle tripwire, which needs a single node.
+
+← [Several sites](Several-sites) | **Part 10: Field exercises** | [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle) →

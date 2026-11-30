@@ -37,3 +37,9 @@ The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/d
 - If the monitor shows nothing, check that the cable carries data and that no other program holds the port.
 - If a command gets no reply, check that it starts with `@` and a node ID, or `@ALL`. The USB-only commands take no `@`.
 - If `FLEET_SEND` replies `409`, turn the mesh on under System tab → **Settings** → **Node & mesh**. On a Headless node, set **Mesh Enabled** on the [Web Flasher](https://lukeswitz.github.io/AntiHunter/).
+
+---
+
+The commands you type here also work as text messages from any radio on your channel. The next page shows how to address and write them.
+
+← [Web UI tour](Web-UI-tour) | **Part 3: Controls** | [Command reference](Command-reference) →

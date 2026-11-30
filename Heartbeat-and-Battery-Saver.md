@@ -42,3 +42,9 @@ Because scanning stops, a movement alert cannot start a scan while Battery Saver
 
 - If no heartbeat arrives, check that **Mesh** is on and that the radio has a LoRa region. See [Meshtastic radio setup](Meshtastic-radio-setup).
 - If you see nothing after you turned Battery Saver on, check that **Mesh** is on. The node sends `BATTERY_SAVER: ENABLED Interval:<n>min` when it starts, and the first `HEARTBEAT` right after.
+
+---
+
+After a node has run for a while, you want to read what it logged. Part 8 covers that data, starting with the Data tab.
+
+← [Time and clock](Time-and-clock) | **Part 7: Unattended operation** | [Data explorer](Data-explorer) →

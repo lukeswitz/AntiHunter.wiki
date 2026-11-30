@@ -29,3 +29,9 @@ Flash from the **Beta - ESP32-C5 (single-core)** channel of the [Web Flasher](ht
 ## Full reference
 
 The pinout (pad-by-pad against the S3), the build details, and the chip-level notes are in [ESP32-C5.md](https://github.com/lukeswitz/AntiHunter/blob/main/docs/ESP32-C5.md) and [ESP32-C5-firmware-notes.md](https://github.com/lukeswitz/AntiHunter/blob/main/docs/ESP32-C5-firmware-notes.md).
+
+---
+
+The next page covers the RadarNode, a C5 board with a radar in place of the clock. If you do not have one, skip to [Full or Headless](Full-or-Headless).
+
+← [DIGI node](DIGI-node) | **Part 1: Hardware** | [RadarNode](RadarNode) →

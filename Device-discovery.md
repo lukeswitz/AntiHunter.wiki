@@ -1,3 +1,5 @@
+Run device discovery first at any new site. It lists what the node can hear from where it sits.
+
 The node lists the Wi-Fi access points and Bluetooth devices around it. Each device shows its MAC address, name, signal strength, an estimated distance worked out from the signal strength, and its vendor. Wi-Fi devices also show their channel and encryption. Each Bluetooth device gets a label from the [classifier](Device-classifier) when its advertisement identifies it.
 
 <p align="center">
@@ -47,3 +49,9 @@ While a scan runs, the node keeps the devices it hears in memory. If its extra m
 The probe list and the baseline save their devices the same way. On very large sites the device total is close but not exact. To keep only closer devices, raise the signal filter with `@ALL CR -70`. The filter is the weakest signal the node accepts, so `-70` drops anything weaker than that. See [Settings](Settings).
 
 Without an SD card, or with a full one, the node can't save devices. It counts what it couldn't save and shows a warning.
+
+---
+
+The labels on Bluetooth rows, such as **AIRPODS**, come from the device classifier. The next page explains how it reads them and why some devices have none.
+
+← [Settings](Settings) | **Part 4: Device detection** | [Device classifier](Device-classifier) →

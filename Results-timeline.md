@@ -33,3 +33,9 @@ The **↻** button loads the logs again. The page does this itself when you open
 - Device events load 200 at most per range. Pick a shorter range to see older device events.
 - **Privacy** hides MAC addresses and names in the list. See [Web UI tour](Web-UI-tour#privacy-mode).
 - Without an SD card there is no device list, so the card shows only the other events.
+
+---
+
+When one node logs several jobs, the records mix together. A campaign tags each job's records with a name, so you can pull one job back out later.
+
+← [Data explorer](Data-explorer) | **Part 8: Data** | [Campaigns](Campaigns) →

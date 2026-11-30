@@ -1,4 +1,4 @@
-The node saves Wi-Fi or Bluetooth traffic to the SD card as a pcap file that Wireshark opens.
+Use a packet capture when you need the traffic itself, not only an alert. The node saves Wi-Fi or Bluetooth traffic to the SD card as a pcap file that Wireshark opens.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/pcap.png"><picture>
@@ -53,4 +53,10 @@ The Results tab lists every capture on the card, with a download button and a de
 
 ## If the capture is empty or short
 
-Capture on the channel the traffic is on; a capture pinned to channel 1 sees nothing on channel 6. A capture that ends when power is cut may lose its last writes, so stop it first. On a slow card, a very busy channel can drop frames.
+Capture on the channel the traffic is on. A capture pinned to channel 1 sees nothing on channel 6. A capture that ends when power is cut may lose its last writes, so stop it first. On a slow card, a very busy channel can drop frames.
+
+---
+
+You do not have to start a capture by hand. Attack response starts one, or a triangulation or a scan, as soon as Sentinel confirms an attack.
+
+← [Deauth detection](Deauth-detection) | **Part 6: Attack detection** | [Attack response](Attack-response) →

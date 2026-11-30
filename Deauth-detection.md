@@ -24,3 +24,9 @@ An alert goes over the mesh as `ATTACK: DEAUTH BROADCAST SRC:<mac> DST:<mac> RSS
 ## If it never alerts
 
 Deauth frames are sent on the attacked network's channel. Make sure that channel is in your channel list. A single deauth to one device is not flagged. The alert needs 10 within 10 seconds, or a broadcast deauth.
+
+---
+
+An alert tells you an attack happened. To keep a record of the traffic itself, capture it to the SD card.
+
+← [Sentinel](Sentinel) | **Part 6: Attack detection** | [Packet capture](Packet-capture) →

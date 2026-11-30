@@ -40,3 +40,9 @@ The node sends one command to every other node on the mesh, so you start the hun
 - Did the node layout leave a blind side?
 
 See [Triangulation](Triangulation) for every setting and the environment table.
+
+---
+
+The last exercise sends the alerts from all of these scenarios to your phone.
+
+← [Multi-node perimeter](How-to-run-several-nodes) | **Part 10: Field exercises** | [Alerts on your phone](How-to-get-alerts-on-your-phone) →

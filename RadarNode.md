@@ -23,3 +23,9 @@ Flash `radarnode-c5-v0.1.0-radarexp2.factory.bin` from the **Beta - ESP32-C5 (si
 ## Full reference
 
 The wiring, the pinout, every configuration setting, the mesh commands, and the detection-record format are in [RADARNODE.md](https://github.com/lukeswitz/AntiHunter/blob/main/docs/RADARNODE.md).
+
+---
+
+You now know which board you have. Part 2 puts AntiHunter on it, starting with the choice between the two builds.
+
+← [DIGI C5](DIGI-C5) | **Part 1: Hardware** | [Full or Headless](Full-or-Headless) →

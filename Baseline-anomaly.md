@@ -1,4 +1,4 @@
-The node learns which devices are normally around, then reports devices that are new, gone, returning, or moving closer or away. A device is gone when the node has not seen it for the **Marked Absent** time. It is returning when it shows up again within the **Seen Reappear** time. Both settings are in the table below.
+Use the baseline anomaly scan when you need to know what changed at a site, not only what is there. The node learns which devices are normally around, then reports devices that are new, gone, returning, or moving closer or away. A device is gone when the node has not seen it for the **Marked Absent** time. It is returning when it shows up again within the **Seen Reappear** time. Both settings are in the table below.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/baseline.png"><picture>
@@ -43,3 +43,9 @@ To delete the learned baseline from the node's memory and from the SD card, pres
 ## If everything shows as new
 
 The baseline was still learning, or it was cleared. Let the learning phase finish before you press **Compare from now**. On a busy site, raise the RSSI filter to keep only devices that are reliably present.
+
+---
+
+A baseline sees a person only through a device they carry. CSI motion detects the movement of a body from changes in the Wi-Fi signals around the node.
+
+← [Drone Remote ID](Drone-Remote-ID) | **Part 5: Area monitoring** | [CSI motion](CSI-motion) →

@@ -39,3 +39,9 @@ Review any file before you post it publicly or attach it to a report.
 
 - The mode is saved in each browser, not on the node. A new browser starts with the mode off.
 - You cannot save the allowlist while the mode is on. The web UI asks you to turn **Privacy** off first.
+
+---
+
+Privacy mode only changes the screen. If a node could be lost or taken, you can erase its data, on command or automatically when it is moved.
+
+← [SD card](SD-card) | **Part 8: Data** | [Secure wipe](Secure-wipe) →

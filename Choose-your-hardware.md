@@ -1,4 +1,4 @@
-Buy a node ready to run, buy a kit or a bare board to assemble, or build one from parts. No tier comes with AntiHunter installed. You flash it yourself. See [Flash a node](Flash-a-node).
+AntiHunter runs on a node, a small board with Wi-Fi, Bluetooth and a LoRa radio. You can buy a node ready to run, buy a kit or a bare board and assemble it, or build one from parts. Whichever you pick, AntiHunter is not on it yet. You flash it yourself in part 2.
 
 ## Buy a node
 
@@ -29,3 +29,9 @@ The full parts list, the pinout, and the enclosure files are on [Hardware and BO
 ## Which board
 
 Use the [DIGI node](DIGI-node) (ESP32-S3) for the stable 2.4 GHz build. Use the [DIGI C5](DIGI-C5) for 2.4 and 5 GHz, which is in testing. The [RadarNode](RadarNode) adds a 24 GHz radar.
+
+---
+
+The next page lists every part of a node and how to power it. Read its power and antenna sections even if you bought a finished node.
+
+← [Home](Home) | **Part 1: Hardware** | [Hardware and BOM](Hardware-and-BOM) →

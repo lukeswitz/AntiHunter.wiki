@@ -1,4 +1,4 @@
-AntiHunter comes in two builds. Full runs a Wi-Fi access point with a web UI on it. Headless has no access point, and you control it over the mesh or USB serial. Both run the same detectors, with one exception in the table.
+Before you flash, decide which build to put on the node. AntiHunter comes in two builds. Full runs a Wi-Fi access point with a web UI on it. Headless has no access point, and you control it over the mesh or USB serial. Both run the same detectors, with one exception in the table.
 
 | | Full | Headless |
 |---|---|---|
@@ -45,4 +45,10 @@ Scheduled scans need the clock. A Headless node sets it from GPS, or from `SETTI
 
 ## Changing your mind
 
-The build is set when you flash. To switch, reflash the node with the other build from the [Web Flasher](https://lukeswitz.github.io/AntiHunter/). Your settings are stored on the node; flashing with **Erase device** on clears them and makes a new erase key.
+The build is set when you flash. To switch, reflash the node with the other build from the [Web Flasher](https://lukeswitz.github.io/AntiHunter/). Your settings are stored on the node. Flashing with **Erase device** on clears them and makes a new erase key.
+
+---
+
+With a build chosen, flash it onto the node from your browser.
+
+← [RadarNode](RadarNode) | **Part 2: Installation** | [Flash a node](Flash-a-node) →

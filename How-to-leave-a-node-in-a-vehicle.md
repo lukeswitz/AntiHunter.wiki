@@ -50,3 +50,9 @@ The values after `VIBSCAN_SET` and the scan names are in the table on [Vibration
 - A bump starts no scan while Battery Saver is on. The movement alert still goes out.
 
 See [Vibration and tamper](Vibration-and-tamper) for every setting.
+
+---
+
+The next exercise also uses one node, left to watch a site overnight.
+
+← [Field exercises](Field-exercises) | **Part 10: Field exercises** | [Overnight watch](How-to-watch-a-site-overnight) →

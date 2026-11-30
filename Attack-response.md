@@ -47,3 +47,9 @@ The triangulation action has its own mesh command. `@ALL ATTACKER_TRILAT:1` turn
 ## If it does not fire
 
 Attack response runs only after Sentinel confirms an attack, so Sentinel must be on and the detector for that attack must be enabled. An action that is turned off does not run. Check the incident log to confirm the attack was confirmed, not just seen.
+
+---
+
+Part 7 covers leaving a node to work without you: scans that start on a timer, the clock they depend on, and making the battery last.
+
+← [Packet capture](Packet-capture) | **Part 6: Attack detection** | [Scheduled scans](Scheduled-scans) →

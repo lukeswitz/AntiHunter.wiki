@@ -47,3 +47,9 @@ Each drone shows its UAV ID, type, signal strength, altitude, speed, heading, an
 ## If no drones appear
 
 The node reads Wi-Fi Remote ID only on channel 6. It hears Bluetooth 5 long range only with **BLE long range** on. See [Choosing a scan mode](#choosing-a-scan-mode). A drone with Remote ID turned off, or one built before Remote ID rules took effect, broadcasts nothing.
+
+---
+
+The scans in this part tell you what is around the node right now. Part 5 watches an area over time and tells you what changed, starting with the baseline anomaly scan.
+
+← [Randomized MAC tracer](Randomized-MAC-tracer) | **Part 4: Device detection** | [Baseline anomaly](Baseline-anomaly) →

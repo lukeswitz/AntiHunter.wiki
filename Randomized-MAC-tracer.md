@@ -67,3 +67,9 @@ Signal strength distribution adds weight as a heuristic without a single source.
 - Martin et al. *A Study of MAC Address Randomization in Mobile Devices and When it Fails.* PoPETs 2017(4). [doi:10.1515/popets-2017-0054](https://doi.org/10.1515/popets-2017-0054)
 - Becker, Li, Starobinski. *Tracking Anonymized Bluetooth Devices.* PoPETs 2019(3). [doi:10.2478/popets-2019-0036](https://doi.org/10.2478/popets-2019-0036)
 - Fenske, Brown, Martin, Mayberry, Ryan, Rye. *Three Years Later: A Study of MAC Address Randomization In Mobile Devices And When It Succeeds.* PoPETs 2021(3). [doi:10.2478/popets-2021-0042](https://doi.org/10.2478/popets-2021-0042)
+
+---
+
+The last device scan listens for drones, which broadcast their own ID and position.
+
+← [Target scan](Target-scan) | **Part 4: Device detection** | [Drone Remote ID](Drone-Remote-ID) →

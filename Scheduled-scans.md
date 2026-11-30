@@ -1,4 +1,4 @@
-The node can run a scan at a set time, once or on a repeat from every 10 minutes to every 31 days, even with the web page closed. It holds up to eight schedules.
+A schedule lets a node run scans while nobody is with it, such as a drone watch every morning or a baseline every night. The node can run a scan at a set time, once or on a repeat from every 10 minutes to every 31 days, even with the web page closed. It holds up to eight schedules.
 
 ## Start
 
@@ -34,3 +34,9 @@ A schedule runs on the node's local time. A Headless node runs schedules once it
 Confirm the node's clock is set and the time is in the future. The minimum interval for a repeating schedule is 600 seconds. A scan that is already running when a schedule comes due is not interrupted. The schedule waits and starts when that scan ends. The movement scan can interrupt a scheduled scan if you turn on **Interrupt scheduled scans**. See [Vibration and tamper](Vibration-and-tamper).
 
 To see or delete schedules in the web UI, use the list beside **Schedule this scan**. For another node, use **Schedules on another node** under **Fleet plan**.
+
+---
+
+A schedule fires only when the node knows the time. The next page explains how the node keeps its clock and how to set it.
+
+← [Attack response](Attack-response) | **Part 7: Unattended operation** | [Time and clock](Time-and-clock) →

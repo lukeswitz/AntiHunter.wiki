@@ -1,4 +1,4 @@
-A node is an ESP32 board on the AntiHunter PCB with a Meshtastic radio and a few peripherals. Buy one ready to run, or build it from the parts here. See [Choose your hardware](Choose-your-hardware) for the tiers.
+A node is an ESP32 board on the AntiHunter PCB with a Meshtastic radio and a few peripherals. This page lists those parts, how to power them, and where the build files are. If you bought a finished node, read the power and antenna sections before you switch it on.
 
 ## Core components
 
@@ -29,3 +29,9 @@ The [DIGI node](DIGI-node) page has the XIAO ESP32-S3 pinout. The C5 pinout uses
 ## Antennas
 
 A node has three antennas: Wi-Fi/Bluetooth, LoRa, and GPS. Attach all three before you power on. Running the LoRa transceiver without a matched antenna can damage it.
+
+---
+
+The next three pages describe the node types. Read the one for your board to learn what it runs and how it is wired.
+
+← [Choose your hardware](Choose-your-hardware) | **Part 1: Hardware** | [DIGI node](DIGI-node) →

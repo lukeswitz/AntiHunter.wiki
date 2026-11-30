@@ -39,3 +39,9 @@ Auto-erase wipes the node's settings and SD files if it is moved while auto-eras
 ## If a scan starts on its own too often
 
 Raise the cooldown, so a bumpy ride or a breeze does not start a scan every few seconds. The cooldown sets how often the node acts. For a sensor that fires too often or never, tune the trimpot in place, on the real mount.
+
+---
+
+Part 6 covers attacks on the Wi-Fi networks near the node, starting with Sentinel.
+
+← [CSI motion](CSI-motion) | **Part 5: Area monitoring** | [Sentinel](Sentinel) →

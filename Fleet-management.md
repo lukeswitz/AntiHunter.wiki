@@ -1,4 +1,4 @@
-Fleet management lets one node see every node on your channel and send commands to them. Each node keeps a list of the nodes and radios it hears. When you give a node a command for another node, it puts the command on the mesh, and the radios carry it across.
+One node covers one spot. To cover a site, you place several nodes and control them from one place. Fleet management lets one node see every node on your channel and send commands to them. Each node keeps a list of the nodes and radios it hears. When you give a node a command for another node, it puts the command on the mesh, and the radios carry it across.
 
 ## What you need
 
@@ -109,3 +109,9 @@ The list holds 1,024 devices, with up to 8 nodes for each device. When it is ful
 - If `FLEET_SEND` replies `409`, turn the mesh on under **Node & mesh**.
 
 See [How to run several nodes](How-to-run-several-nodes) for a full exercise, [Scheduled scans](Scheduled-scans) for the schedule fields, and the [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md) for every command.
+
+---
+
+With three or more nodes that have a GPS fix, the fleet can estimate where a device is. The next page shows how.
+
+← [Secure wipe](Secure-wipe) | **Part 9: Multiple nodes** | [Triangulation](Triangulation) →

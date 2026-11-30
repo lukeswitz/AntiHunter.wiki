@@ -71,3 +71,9 @@ Over the mesh, the token expires after 5 minutes. Request a new one if it expire
 ## Reference
 
 The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md) lists every erase command.
+
+---
+
+Everything so far works on a single node. Part 9 puts several nodes on one channel and commands them from one place.
+
+← [Privacy mode](Privacy-mode) | **Part 8: Data** | [Fleet management](Fleet-management) →

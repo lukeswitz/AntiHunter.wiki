@@ -40,3 +40,9 @@ A device that probes for a home or office network name suggests a place it has c
 ## If no names appear
 
 Many phones probe less often, and some leave the network name out. Wake the target device, or run the scan longer.
+
+---
+
+Once you know which devices matter to you, put them on a watchlist. The target scan then alerts you whenever the node hears one.
+
+← [Device classifier](Device-classifier) | **Part 4: Device detection** | [Target scan](Target-scan) →

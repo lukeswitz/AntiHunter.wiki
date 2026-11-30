@@ -52,3 +52,9 @@ Nodes between you and a distant node relay your messages, [3 hops by default and
 ## If the node never answers over the mesh
 
 Check that a LoRa region is set, the Serial module is on in TEXTMSG mode at 115200, and the RX/TX pins match your board. Make sure your radio is on the same channel and the same LoRa frequency slot as the node.
+
+---
+
+If your radio runs MeshCore instead of Meshtastic, the next page replaces this one. If it runs Meshtastic, skip to [First setup](First-setup).
+
+← [Flash a node](Flash-a-node) | **Part 2: Installation** | [MeshCore radio setup](MeshCore-radio-setup) →

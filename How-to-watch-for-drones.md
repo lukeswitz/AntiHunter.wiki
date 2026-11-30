@@ -46,4 +46,10 @@ The `GPS`, `ALT`, `SPD`, and `OP` fields appear only when the drone sent them.
 - Did every node hear the drone? While the scan runs, a node stays on Wi-Fi channel 6, so a drone on another channel goes unheard. See [Choosing a scan mode](Drone-Remote-ID#choosing-a-scan-mode) and **BLE long range**.
 - If the drone showed on the node but not on the Map, its line had no `GPS` position.
 - If the Map showed no drawer, the drone was last heard more than 15 minutes ago.
-- Should a drone scan start on its own? Set the vibration scan to `5` ([Vehicle tripwire](How-to-leave-a-node-in-a-vehicle)), or tick **Drone RID** under Sentinel tab → **Attack response** ([Defend your Wi-Fi](How-to-protect-your-wifi)).
+- Should a drone scan start on its own? Set the vibration scan to `drone` ([Vehicle tripwire](How-to-leave-a-node-in-a-vehicle)), or tick **Drone RID** under Sentinel tab → **Attack response** ([Defend your Wi-Fi](How-to-protect-your-wifi)).
+
+---
+
+The next exercise sets up several nodes on one private channel to cover a whole site.
+
+← [Defend your Wi-Fi](How-to-protect-your-wifi) | **Part 10: Field exercises** | [Multi-node perimeter](How-to-run-several-nodes) →

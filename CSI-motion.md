@@ -47,3 +47,9 @@ Turn on **Per-packet score to serial**, note the highest `sig` value with the ro
 ## On a C5 board
 
 A C5 separates movement from background less cleanly than an S3, and its trigger scale is different. Do not copy a trigger value between the two boards. See [DIGI C5](DIGI-C5).
+
+---
+
+The last thing to watch is the node itself. Its vibration sensor tells you when someone moves it, and can start a scan when that happens.
+
+← [Baseline anomaly](Baseline-anomaly) | **Part 5: Area monitoring** | [Vibration and tamper](Vibration-and-tamper) →

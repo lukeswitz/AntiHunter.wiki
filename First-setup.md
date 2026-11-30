@@ -1,6 +1,9 @@
-Every unit comes with the same published defaults. Change them before you deploy, or anyone who knows the defaults can reach your node.
+This page is the last step before you use the node. Every unit comes with the same published defaults. Change them before you deploy, or anyone who knows the defaults can reach your node.
 
 ## Setup order for a new node
+
+If you followed the pages before this one, steps 1 and 2 are done.
+
 
 1. **Flash the firmware.** See [Flash a node](Flash-a-node).
 2. **Set the LoRa region.** Without it, the radio never transmits. See [Meshtastic radio setup](Meshtastic-radio-setup).
@@ -26,3 +29,9 @@ Set the signal filter and the Wi-Fi channels under [Settings](Settings).
 ## If you cannot reach the node
 
 For Full, confirm you joined the `Antihunter` network and opened `http://192.168.4.1`. For the mesh, the radio needs its LoRa region set. See [Troubleshooting](Troubleshooting).
+
+---
+
+The node is set up. Part 3 shows the ways you control it, starting with the web UI. If you flashed Headless, it has no web UI, so skip to [USB serial](USB-serial).
+
+← [MeshCore radio setup](MeshCore-radio-setup) | **Part 2: Installation** | [Web UI tour](Web-UI-tour) →

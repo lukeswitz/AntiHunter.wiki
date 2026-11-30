@@ -62,3 +62,9 @@ Under **Collect**, **Campaigns** starts a campaign on this node or several, and 
 - If **Clear all data** reports that some datasets failed to clear, check the SD card under System tab → **Settings** → **Storage**, then try again.
 
 See the [HTTP API](https://github.com/lukeswitz/AntiHunter/blob/main/docs/api-reference.md) for the routes behind each dataset.
+
+---
+
+The Data tab shows each log on its own. To see events from every log in time order, such as to match a detection to camera footage, use the Events card.
+
+← [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver) | **Part 8: Data** | [Results timeline](Results-timeline) →

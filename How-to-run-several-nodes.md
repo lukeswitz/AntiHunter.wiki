@@ -143,3 +143,9 @@ If a node is missing:
 - If two nodes both answer `@AH01`, they share an ID. Change one over USB serial or from its web UI.
 - If **Fleet plan** lists no other node, click **Ping Nodes**, or pick **Type a node ID**.
 - If a row says **No answer from AH02 yet**, no answer came within 3 minutes. Check its schedule later with **Show**.
+
+---
+
+With several nodes in place, the next exercise hunts a hidden device and puts it on a map.
+
+← [Drone overwatch](How-to-watch-for-drones) | **Part 10: Field exercises** | [Locate a device](How-to-locate-a-device) →

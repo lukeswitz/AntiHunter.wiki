@@ -49,3 +49,9 @@ When GPS places the node inside one of these zones, the node shows local time wi
 - Eastern Europe
 
 Outside these zones, and before the first GPS fix after boot, the node shows UTC.
+
+---
+
+When a node is out of sight, you want to know it is still running. A heartbeat tells you, and Battery Saver makes a battery last longer while the node waits.
+
+← [Scheduled scans](Scheduled-scans) | **Part 7: Unattended operation** | [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver) →

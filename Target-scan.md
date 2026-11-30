@@ -50,3 +50,9 @@ Confirm the device is on a channel you are scanning, and that it is not on the a
 ## Reference
 
 The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md) lists every scan command and value.
+
+---
+
+Many phones change their MAC address on a schedule, so a watchlist entry for one address stops matching. The randomized MAC tracer links those addresses back to one device and gives it an ID you can put on the watchlist.
+
+← [Probe requests](Probe-requests) | **Part 4: Device detection** | [Randomized MAC tracer](Randomized-MAC-tracer) →

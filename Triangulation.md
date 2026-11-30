@@ -55,3 +55,9 @@ The node you send `CALIBRATE` to listens for 30 seconds. To calibrate every node
 ## If the estimate is far off
 
 Use three or more nodes with a GPS fix, spread around the target and not in a line. Pick the environment that matches the site, and calibrate each node at a known distance. A target that transmits rarely gives few readings, so run the hunt longer.
+
+---
+
+To see every node and its detections on one map, run the Command Center on a computer with a radio on your channel.
+
+← [Fleet management](Fleet-management) | **Part 9: Multiple nodes** | [Command Center](Command-Center) →

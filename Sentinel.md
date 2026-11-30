@@ -1,4 +1,6 @@
-Sentinel watches for Wi-Fi attacks in the background while no other scan is running. It reports deauth floods, evil twins, handshake and PMKID capture, beacon and probe floods, Wi-Fi Interference, and disruption of your own mesh channel. It also finds nearby Meshtastic and MeshCore radios and lists the devices that join the node's own access point. It names the tool behind a deauth frame or forged beacon when it recognizes one.
+Sentinel is the node's attack detector. Turn it on when you want to know whether someone is attacking a Wi-Fi network near the node. It runs in the background while no other scan is running.
+
+It reports deauth floods (frames that knock devices off a network), evil twins (a fake copy of a real network), handshake and PMKID capture (attempts to collect what is needed to crack a Wi-Fi password), beacon and probe floods, Wi-Fi interference, and disruption of your own mesh channel. It also finds nearby Meshtastic and MeshCore radios and lists the devices that join the node's own access point. It names the tool behind a deauth frame or forged beacon when it recognizes one.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/sentinel.png"><picture>
@@ -113,3 +115,9 @@ In `defend` mode on a busy channel, the Interference Baseline can fire when the 
 ## Reference
 
 The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md) lists every Sentinel command, detector setting, and alert.
+
+---
+
+Sentinel watches for deauth frames along with everything else. The next page covers the separate scan that watches only for deauth frames, for when Sentinel is off.
+
+← [Vibration and tamper](Vibration-and-tamper) | **Part 6: Attack detection** | [Deauth detection](Deauth-detection) →

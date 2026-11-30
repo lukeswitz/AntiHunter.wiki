@@ -38,4 +38,10 @@ A device shows no label when its advertisement carries nothing that identifies i
 
 ## Reference
 
-Names of attack tools come from [Sentinel](Sentinel), not from the classifier. [Device discovery](Device-discovery) shows how a scan presents the labels. Vendor names for Wi-Fi and Bluetooth MACs come from the built-in OUI table, shown as `V=` on each row.
+Names of attack tools come from [Sentinel](Sentinel), not from the classifier. [Device discovery](Device-discovery) shows how a scan presents the labels. Vendor names for Wi-Fi and Bluetooth MACs come from the built-in vendor table, shown as `V=` on each row.
+
+---
+
+A label tells you what a device is. The networks a phone or laptop asks for can tell you where it has been. The probe request scanner records them.
+
+← [Device discovery](Device-discovery) | **Part 4: Device detection** | [Probe requests](Probe-requests) →

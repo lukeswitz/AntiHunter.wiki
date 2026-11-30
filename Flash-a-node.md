@@ -1,4 +1,4 @@
-You flash AntiHunter from your browser, with nothing to install. You can also build it from source.
+Flashing puts the AntiHunter build you chose onto the node. You do it from your browser, with nothing to install. You can also use a script, or build it from source.
 
 ## From the browser
 
@@ -31,4 +31,10 @@ Set the LoRa region, or the radio never transmits. See [Meshtastic radio setup](
 
 ## If the flasher does not see the node
 
-Use Chrome or Edge on a desktop; phone browsers and other desktop browsers cannot flash. Try a different USB cable, since some are charge-only. Close any serial monitor that is holding the port.
+Use Chrome or Edge on a desktop. Phone browsers and other desktop browsers cannot flash. Try a different USB cable, since some are charge-only. Close any serial monitor that is holding the port.
+
+---
+
+The node now runs AntiHunter, but its LoRa radio has no region and cannot transmit yet. Set the radio up next.
+
+← [Full or Headless](Full-or-Headless) | **Part 2: Installation** | [Meshtastic radio setup](Meshtastic-radio-setup) →

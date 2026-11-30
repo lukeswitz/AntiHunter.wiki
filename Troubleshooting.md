@@ -64,3 +64,9 @@ Over the mesh, `@AH01 SDR now` does the same as **Repair now**, and `@AH01 SDR o
 ## More help
 
 Ask in [Discussions](https://github.com/lukeswitz/AntiHunter/discussions) or on [Discord](https://discord.gg/AYFzUurfmh). Report a bug in [Issues](https://github.com/lukeswitz/AntiHunter/issues).
+
+---
+
+If you want to change the firmware itself, the last page shows how to build it from source.
+
+← [Alerts on your phone](How-to-get-alerts-on-your-phone) | **Part 11: Help** | [Build from source](Build-from-source) →

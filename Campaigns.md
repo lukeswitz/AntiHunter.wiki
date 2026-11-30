@@ -29,3 +29,9 @@ python3 scripts/campaign_report.py <sd_dir> --campaign site-a
 ## If records are not tagged
 
 A campaign tags only the records written while it is running. Start the campaign before the scan, and confirm it is running with `CAMPAIGN_STATUS`. Records written before the start or after the stop are not tagged.
+
+---
+
+Every log, capture and database in this part is a file on the SD card. The next page lists those files and what to do when the card will not mount.
+
+← [Results timeline](Results-timeline) | **Part 8: Data** | [SD card](SD-card) →

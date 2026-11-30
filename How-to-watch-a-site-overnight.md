@@ -53,3 +53,9 @@ Pull the results from the [Data tab](Web-UI-tour), or send `@AH01 SUMMARY`. The 
 - Would a second node have covered a blind side?
 
 A baseline survives a reboot when the node has an SD card, so a short power cut does not lose it. To erase the node if it is taken, turn on auto-erase on tamper. See [Secure wipe](Secure-wipe).
+
+---
+
+The next exercise uses Sentinel and attack response to defend a Wi-Fi network.
+
+← [Vehicle tripwire](How-to-leave-a-node-in-a-vehicle) | **Part 10: Field exercises** | [Defend your Wi-Fi](How-to-protect-your-wifi) →

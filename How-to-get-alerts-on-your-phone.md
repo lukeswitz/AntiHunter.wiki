@@ -103,3 +103,9 @@ Each channel can also be preset on first start. The saved settings win after tha
 - If the phone push box does not appear, the page is not on HTTPS or the browser has no web push.
 - If you see "Turn on two-factor authentication first", turn it on under Account → **Security**.
 - If a channel fails, the Command Center sends a phone push that names the channel and the reason.
+
+---
+
+If something in this wiki did not work as described, the troubleshooting page lists the usual causes in the order you meet them.
+
+← [Locate a device](How-to-locate-a-device) | **Part 10: Field exercises** | [Troubleshooting](Troubleshooting) →

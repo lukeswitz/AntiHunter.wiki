@@ -112,3 +112,9 @@ If Sentinel stays quiet:
 - If the attack type you expect never appears, check that its group is on under Sentinel tab → **Detectors**. Attack response runs only for a confirmed attack, so also check Sentinel tab → **Incidents**.
 - If an attack response does nothing, check that its action has a tick, the attacker's MAC was known, and (for packet capture) an SD card is in the node. `PCAP_ACK:NOSD` means there is no card.
 - If it alerts on a Meshtastic radio that is yours, add it with `RADIO_KNOWN_ADD`.
+
+---
+
+In the next exercise, your nodes read the Remote ID that a drone broadcasts.
+
+← [Overnight watch](How-to-watch-a-site-overnight) | **Part 10: Field exercises** | [Drone overwatch](How-to-watch-for-drones) →
