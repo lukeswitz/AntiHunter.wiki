@@ -102,7 +102,7 @@ An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<r
 
 ## If Sentinel alerts on your own gear
 
-Full nodes announce their access point MAC to the other nodes with `FLEET_AP`, about 10 seconds after boot and every 30 minutes. They also announce it within 30 seconds of hearing a new node or a changed MAC address from a known node. A second Full node on the same network name is therefore not reported as an evil twin. A new access point with your network name is reported only after the node has seen it for 60 seconds, which covers a peer that rebooted a moment ago.
+Full nodes announce their access point MAC to the other nodes with `FLEET_AP`, 12 to 15 seconds after boot and every 3 hours. They also announce it within 30 seconds of hearing a new node or a changed MAC address from a known node. Each send waits a random 2 to 5 seconds, so nodes that start together do not send at the same moment. A second Full node on the same network name is therefore not reported as an evil twin. A new access point with your network name is reported only after the node has seen it for 60 seconds, which covers a peer that rebooted a moment ago.
 
 If your node uses the default network name, it logs an encrypted access point with that name once every 30 minutes and sends no alert. This covers another AntiHunter node that shares no mesh channel with yours. An open access point with that name still alerts. To get alerts for encrypted copies too, set your own network name.
 

@@ -98,8 +98,8 @@ The list holds 1,024 devices, with up to 8 nodes for each device. When it is ful
 
 | Line | What it is | How often |
 |---|---|---|
-| `FLEET_AP:<mac>` | A Full node's access point address. The other nodes use it to avoid flagging that access point as an evil twin | About 10 seconds after boot, then every 30 minutes. Also when it hears a new node or a changed address, at least 30 seconds after its last send |
-| `FLEET_RADIO:<node>:<name>` | The short name a node's Meshtastic radio puts in front of each line. Sentinel uses it to skip your own radios | When a node first sees a peer's name, then at most every 30 minutes per peer |
+| `FLEET_AP:<mac>` | A Full node's access point address. The other nodes use it to avoid flagging that access point as an evil twin | 12 to 15 seconds after boot, then every 3 hours. Also 2 to 5 seconds after it hears a new node or a changed address, at least 30 seconds after its last send |
+| `FLEET_RADIO:<node>:<name>` | The short name a node's Meshtastic radio puts in front of each line. Sentinel uses it to skip your own radios | 2 to 5 seconds after a node first sees a peer's name, then at most every 3 hours per peer |
 | `Time:... Temp:... GPS:...` | The status heartbeat | Off by default. Turn it on and set the interval under **Node & mesh** → **Status heartbeat**, from 1 to 60 minutes. The default is 30 |
 
 ## If something does not work
