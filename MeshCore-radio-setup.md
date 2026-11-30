@@ -28,7 +28,7 @@ meshcore-cli -s PORT -b 115200 set radio 910.525,62.5,7,5 set_channel 0 MyTeam K
 
 Unplug the Heltec. Plug in the node's USB, open a serial monitor at 115200 baud, and type `MESHCORE_ON` with no `@` in front. See [USB serial](USB-serial). The node replies `MESHCORE_ACK:ON` and keeps the setting after a reboot. On Full, **Settings** → **Node & mesh** → **MeshCore radio** does the same. `MESHCORE_OFF` switches back. Neither command works over the mesh.
 
-If MeshCore is on but the node has a Meshtastic radio, the node switches back to Meshtastic and saves it as soon as the radio passes on a message from another node.
+If MeshCore is on but the node has a Meshtastic radio, the node switches back to Meshtastic and saves it as soon as the radio passes on a message from another AntiHunter node.
 
 ## Read or change radio settings later
 
