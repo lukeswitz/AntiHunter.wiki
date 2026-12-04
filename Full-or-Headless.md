@@ -14,7 +14,7 @@ Before you flash, decide which build to put on the node. AntiHunter comes in two
 
 Both builds set a new random Wi-Fi station address, Wi-Fi access point address, and Bluetooth address every time they start, before the radios turn on. The node's own scans and probes therefore do not send the addresses burned into the chip.
 
-## Which to flash
+## Choosing a build
 
 Flash **Headless** when the node must not show up as a Wi-Fi network, or when you control it from a Command Center or a radio on your channel.
 
@@ -43,7 +43,7 @@ The Command Center keeps and exports the detections the nodes send it. Full logs
 
 Scheduled scans need the clock. A Headless node sets it from GPS, or from `SETTIME:<unix seconds>` on USB serial. See [Time and clock](Time-and-clock).
 
-## Changing your mind
+## Switching builds
 
 The build is set when you flash. To switch, reflash the node with the other build from the [Web Flasher](https://lukeswitz.github.io/AntiHunter/). Your settings are stored on the node. Flashing with **Erase device** on clears them and makes a new erase key.
 

@@ -35,7 +35,7 @@ Relaxed saves power and misses brief signals. Aggressive hears more and uses mor
 
 - **Node ID:** 2 to 5 letters or digits. The node starts every message it sends with it. Set it under **Node & mesh**, or with `@AH41 CN AH02`.
 - **Mesh:** turns the link to the radio on or off. Fleet commands and the heartbeat need it on.
-- **MeshCore radio (Beta and C5):** turn it on when the node's radio runs MeshCore, and off for Meshtastic. See [MeshCore radio setup](MeshCore-radio-setup).
+- **MeshCore radio (Beta only):** turn it on when the node's radio runs MeshCore, and off for Meshtastic. See [MeshCore radio setup](MeshCore-radio-setup).
 - **Heartbeat:** the node sends a periodic status to the mesh. Set the interval or turn it off under **Node & mesh**, or with `@AH01 HB0`, `@AH01 HB1`, and `@AH01 HBI 10m`. The heartbeat is off by default. The interval is 1 to 60 minutes, and the default is 30. See [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver).
 - **Cross-scan dedup:** the node does not resend a device it sent in the last 5 minutes. Change it with `@ALL CDT 10m` (up to 1 hour, `0` turns it off). Alerts are always sent.
 - **Session dedup:** when you turn it on with `@ALL CSD on`, the node sends each device once and does not send it again until you clear its memory, however much time passes. It is off by default, and it needs the cross-scan dedup time to be above 0. `@ALL CSD off` turns it off.
@@ -54,7 +54,7 @@ These commands delete what the node has learned. Send one to a node ID, or to `@
 | `@AH01 RRX` | The devices the [MAC tracer](Randomized-MAC-tracer) follows | `RANDOMIZATION_RESET_ACK:OK`, or `:BUSY` while a scan runs |
 | `@AH01 DCX` | The [Sentinel](Sentinel) state and detector logs | `DETECT_CLEAR_ACK:OK` |
 
-In the web UI, the Data tab has a **Clear dataset** button for each dataset, and **Clear all data** for every dataset at once. See [Data explorer](Data-explorer). The Scan tab has **Reset** for the baseline.
+In the web UI, the Data tab has a **Clear dataset** button for each dataset, and **Clear all data** for every dataset except **Baseline stats**. See [Data explorer](Data-explorer). The Scan tab has **Reset** for the baseline.
 
 ## Access point and web login
 

@@ -2,7 +2,7 @@ Building from source means compiling the firmware yourself with PlatformIO and f
 
 ## What you need
 
-[PlatformIO Core](https://platformio.org/install/cli), Git, and a USB data cable. The C5 builds need PlatformIO Core 6.2.0 or later. If `pio` finds more than one board, set the port: `pio run -e AntiHunter-full -t upload --upload-port <port>`.
+[PlatformIO Core](https://platformio.org/install/cli), Git, and a USB data cable. The C5 builds need the pioarduino release of PlatformIO Core, 6.2.0 or later. CI installs it with `pip install "https://github.com/pioarduino/platformio-core/archive/refs/tags/v6.2.0.zip"`. If `pio` finds more than one board, set the port: `pio run -e AntiHunter-full -t upload --upload-port <port>`.
 
 ## Build and flash
 
@@ -18,9 +18,8 @@ The first build downloads the tools and takes a few minutes.
 
 ## Branches
 
-- `main` — the stable S3 build.
-- `beta` — adds [CSI motion](CSI-motion) and the [MeshCore radio](MeshCore-radio-setup) link.
-- `feat/c5` — the [ESP32-C5](DIGI-C5) builds. Run `git checkout feat/c5`, then use the `AntiHunter-c5-full` and `AntiHunter-c5-headless` environments.
+- `main` is the stable build. It builds the S3 with `AntiHunter-full` and `AntiHunter-headless`, and the [ESP32-C5](DIGI-C5) with `AntiHunter-c5-full` and `AntiHunter-c5-headless`.
+- `beta` has the same four environments, plus [CSI motion](CSI-motion) and the [MeshCore radio](MeshCore-radio-setup) link.
 
 ## Checks before a pull request
 

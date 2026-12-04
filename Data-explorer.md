@@ -37,7 +37,7 @@ Pick a dataset. The tiles above the table give the row count, the number of uniq
 - Click a column heading to sort. The table shows 50 rows at a time. Use **Previous** and **Next**.
 - **Privacy** hides MAC addresses, names and GPS on screen. See [Web UI tour](Web-UI-tour#privacy-mode).
 
-**All devices** and **Probe devices** load one page of 50 rows at a time. The node sorts, searches and filters the whole list on its SD card and sends only that page. **Next**, **Prev**, a column header and the search box each load a new page. After a long scan, the node first saves the new devices to its SD card, so the first page can take a few seconds.
+**All devices** and **Probe devices** load one page of 50 rows at a time. The node sorts, searches and filters the whole list on its SD card and sends only that page. **Next**, **Previous**, a column header and the search box each load a new page. After a long scan, the node first saves the new devices to its SD card, so the first page can take a few seconds.
 
 **Probe events**, **Deauth attacks**, **Drone detections**, **Vibration events** and **Sentinel incidents** work the same way, newest first. Search and column sorting cover the whole log, not only the rows on screen.
 

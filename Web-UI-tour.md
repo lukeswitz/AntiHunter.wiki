@@ -9,19 +9,19 @@ The web UI is the page the Full build serves on the node's own Wi-Fi access poin
   </picture></a>
 </p>
 
-1. **Status**: what the node is doing, with the time left on a scan. Click **SENTINEL** to turn Sentinel on or off.
-2. **Scans**: pick one of the eight scans. Its settings load below.
-3. **Settings for this scan**: the scan mode, the duration or **Forever**, and switches such as **Classify BLE devices**.
+1. **Status** shows what the node is doing, and the time left on a scan. Click **SENTINEL** to turn Sentinel on or off.
+2. **Scans**: pick one of the nine scans. Its settings load below.
+3. **Settings for this scan** holds the scan mode, the duration or **Forever**, and switches such as **Classify BLE devices**.
 4. **Schedule**: runs this scan at set times, even with the page closed. The scheduled scans are listed under it. See [Scheduled scans](Scheduled-scans).
 5. **Fleet plan**: puts scans on the schedules of other nodes, one row per node. See [Device discovery](Device-discovery#fleet-plan).
 
 ## Tabs
 
-- **Scan** — pick a scan, the radio, and a duration, then **Start Scan**. This is where every detector starts.
-- **Results** — the output of the running or last scan, formatted per scan type. Packet-capture files download from here. An [Events](Results-timeline) card under the results lists every logged event by date and time.
-- **System** — diagnostics, the fleet, and all settings. See below.
-- **Data** — the logs stored on SD. The menu on the left lists the datasets: **All devices**, **Probe devices**, **Probe events**, **Deauth attacks**, **Drone detections**, **Vibration events**, **Baseline stats**, **System log**, and **Sentinel incidents**. Under **Collect**, **Campaigns** starts and exports [campaigns](Campaigns). Each dataset has a filter box, a time range, **Export**, and **Clear dataset**. A campaign and a From and To time also filter every dataset. **Clear all data** clears every dataset at once. See [Data explorer](Data-explorer).
-- **Sentinel** — background attack detection, its detectors, the activity cards, and the incident log. See [Sentinel](Sentinel).
+- **Scan**: pick a scan, the radio, and a duration, then press **Start Scan**. Every detector starts here.
+- **Results** shows the output of the running or last scan, laid out for each scan type. Packet-capture files download from here. An [Events](Results-timeline) card under the results lists every logged event by date and time.
+- **System** holds diagnostics, the fleet, and all settings. See below.
+- **Data** shows the logs stored on the SD card. The menu on the left lists the datasets: **All devices**, **Probe devices**, **Probe events**, **Deauth attacks**, **Drone detections**, **Vibration events**, **Baseline stats**, **System log**, and **Sentinel incidents**. Under **Collect**, **Campaigns** starts and exports [campaigns](Campaigns). Each dataset has a filter box, a time range, **Export**, and **Clear dataset**. A campaign and a From and To time also filter every dataset. **Clear all data** clears every dataset except **Baseline stats**. See [Data explorer](Data-explorer).
+- **Sentinel** runs attack detection in the background, and holds its detectors, the activity cards, and the incident log. See [Sentinel](Sentinel).
 
 On a phone, the five tabs fit in one row at the top of the screen.
 
@@ -34,10 +34,10 @@ On a phone, the five tabs fit in one row at the top of the screen.
   </picture></a>
 </p>
 
-1. **Mesh TX**: results still going out over the mesh, as sent of total. Click it to cancel the rest.
-2. **Toolbar**: sort the list, reverse the order, hide addresses and names with **Privacy**, or **Clear** the results.
-3. **Device classes**: how many devices of each kind, and the strongest signal of each.
-4. **A device**: its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
+1. **Mesh TX** shows how many results have gone out over the mesh, out of the total. Click it to cancel the rest.
+2. The toolbar sorts the list, reverses the order, hides addresses and names with **Privacy**, and **Clear** empties the results.
+3. The device classes show how many devices of each kind the scan found, and the strongest signal of each.
+4. Each device shows its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
 
 ## System tab
 

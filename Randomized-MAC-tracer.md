@@ -1,6 +1,6 @@
 > **Experimental.** The tracer may link the wrong devices or miss a link. Treat its results as leads, not proof.
 
-Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to avoid tracking. The randomized MAC tracer links those addresses back to one device and gives it a stable ID, such as `T-00A3`. Use that ID in a [target scan](Target-scan) or [triangulation](Triangulation) like a real MAC. It tracks up to 256 devices at once.
+Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to avoid tracking. The randomized MAC tracer links those addresses back to one device and gives it a stable ID, such as `T-00A3`. Use that ID in a [target scan](Target-scan) or [triangulation](Triangulation) like a real MAC. It has no fixed device limit: when memory fills, the oldest devices move to the SD card.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/randomization.png"><picture>

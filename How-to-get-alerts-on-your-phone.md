@@ -1,4 +1,4 @@
-Get a node's alerts on your phone. The quickest way needs no server: a Meshtastic app on your channel shows every message the node sends (see [Alerts with no Command Center](#alerts-with-no-command-center)). The [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) adds real notifications: phone push, ntfy, Signal, Matrix, webhooks, Apple Home and Google Home, and email. Email works only for the ADS-B and ACARS alert rules today, not for node alerts.
+Get a node's alerts on your phone. The quickest way needs no server: a Meshtastic app on your channel shows every message the node sends (see [Alerts with no Command Center](#alerts-with-no-command-center)). The [Command Center](https://github.com/TheRealSirHaXalot/AntiHunter-Command-Control-PRO) adds real notifications: phone push, ntfy, Signal, Matrix, webhooks, Apple Home and Google Home, and email. Email works only for the ADS-B (aircraft position) and ACARS (aircraft message) alert rules today, not for node alerts.
 
 ## What you need
 
@@ -66,7 +66,7 @@ The Command Center creates a private group named **AntiHunter Alerts** and sends
 2. Pick a **Preset** (**Discord**, **Slack**, **IFTTT**, **Home Assistant / Apple Home**, or **Custom URL**), paste the address into **Destination URL**, and click **Create**.
 3. Click **Test** on the row in **Registered webhooks**. **Edit** shows **Recent deliveries**.
 
-**Secret (optional)** signs each request: the body's HMAC-SHA256, in the `x-webhook-signature` header. Under **Advanced (TLS & client certificates)** you can turn off **Verify server certificates** and add **Client certificate (PEM)**, **Client private key (PEM)**, and **Custom CA bundle (optional)**. Every enabled webhook gets every row you ticked in **Alert sources**.
+**Secret (optional)** signs each request. The signature is an HMAC-SHA256 of the body (a hash keyed with your secret), sent in the `x-webhook-signature` header. Under **Advanced (TLS & client certificates)** you can turn off **Verify server certificates** and add **Client certificate (PEM)**, **Client private key (PEM)**, and **Custom CA bundle (optional)**. Every enabled webhook gets every row you ticked in **Alert sources**.
 
 **Apple Home and Google Home**
 

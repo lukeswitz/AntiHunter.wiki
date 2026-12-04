@@ -6,7 +6,7 @@ One node covers one spot. To cover a site, you place several nodes and control t
 - Every radio on the same channel and key. See [Meshtastic radio setup](Meshtastic-radio-setup).
 - A different node ID on each node. See [How to run several nodes](How-to-run-several-nodes#2-give-each-node-a-unique-id).
 
-## See who is on the channel
+## Nodes on the channel
 
 On a Full node, open the System tab → **Fleet**. It lists two groups:
 
@@ -22,13 +22,13 @@ On a Full node, open the System tab → **Fleet**. It lists two groups:
   </picture></a>
 </p>
 
-1. **Ping Nodes**: sends `@ALL STATUS`, so every node answers.
-2. **This node**: its ID, its type, and **Online**. A node not heard for 2 minutes shows **Stale**.
-3. **Another node**: its mode, uptime, temperature and hits. **Status**, **Stop** and **Schedules** act on that node over the mesh.
+1. **Ping Nodes** sends `@ALL STATUS`, and every node answers.
+2. **This node** shows its ID, its type and **Online**. A node not heard for 2 minutes shows **Stale**.
+3. **Another node** shows its mode, uptime, temperature and hits. **Status**, **Stop** and **Schedules** act on that node over the mesh.
 
 On a Full or Headless node, type `FLEET` in a USB serial monitor at `115200`. The node prints one JSON line with itself, then each node and each other radio it has heard.
 
-## Send a command to another node
+## Commands to another node
 
 One Full node can control Headless nodes from its web UI. A fleet with no Full node works from the other rows. See [Full or Headless](Full-or-Headless#with-several-nodes).
 
@@ -68,15 +68,15 @@ The node refuses every other command, including erase and settings commands. The
 | `413` | The line is too long for one mesh message |
 | `503` | The mesh is busy. Send it again |
 
-## Reach a node that is out of range
+## Nodes out of range
 
 Every node keeps the fleet commands it hears for other nodes. If the node a command is for does not answer within 8 to 16 seconds, a node that heard the command sends it on, up to 3 hops. The answer comes back the same way. A node runs each command once, however many copies reach it. This works the same with Meshtastic and MeshCore radios.
 
-## Catch a node up
+## Missed commands
 
 A node that is on but missed a command asks for it. It does this when it hears two other nodes answer a command it never received. It then runs the command. A scan arrives with the time it has left. A node that was off does not get the commands it missed.
 
-## Get device results from other nodes
+## Device results from other nodes
 
 When you start a device discovery on another node with `FLEET_SEND`, the **Fleet plan** or `/api/fleet/send`, that node sends every device it finds back over the mesh. Your node keeps one entry per device. Each entry lists the nodes that saw the device. For each node, your node shows the signal strength (RSSI) and a distance estimated from that signal.
 

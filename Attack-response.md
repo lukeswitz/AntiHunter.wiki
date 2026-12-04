@@ -40,13 +40,13 @@ The names are `pcap`, `device-scan`, `probe-scan`, `drone-detection`, and `inter
 
 The packet capture an attack response starts is an automatic capture, and it is held to the budget and free-space limits on [Packet capture](Packet-capture).
 
-## Turn triangulation on or off over the mesh
+## Triangulation over the mesh
 
 The triangulation action has its own mesh command. `@ALL ATTACKER_TRILAT:1` turns it on and `@ALL ATTACKER_TRILAT:0` turns it off. `on` and `off` work as well. The node replies `ATTACKER_TRILAT_ACK:ON` or `:OFF`, and replies `:INVALID` for any other value without changing the setting. `@AH01 ATTACKER_TRILAT_STATUS` reports the setting.
 
 ## If it does not fire
 
-Attack response runs only after Sentinel confirms an attack, so Sentinel must be on and the detector for that attack must be enabled. An action that is turned off does not run. Check the incident log to confirm the attack was confirmed, not just seen.
+Attack response runs only after Sentinel confirms an attack, so Sentinel must be on and the detector for that attack must be enabled. An action that is turned off does not run. The incident log shows whether Sentinel confirmed the attack.
 
 ---
 

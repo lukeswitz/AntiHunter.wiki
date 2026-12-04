@@ -1,4 +1,4 @@
-Use the baseline anomaly scan when you need to know what changed at a site, not only what is there. The node learns which devices are normally around, then reports devices that are new, gone, returning, or moving closer or away. A device is gone when the node has not seen it for the **Marked Absent** time. It is returning when it shows up again within the **Seen Reappear** time. Both settings are in the table below.
+Use the baseline anomaly scan when you need to know what changed at a site since the scan learned it. The node learns which devices are normally around, then reports devices that are new, gone, returning, or moving closer or away. A device is gone when the node has not seen it for the **Marked Absent** time. It is returning when it shows up again within the **Seen Reappear** time. Both settings are in the table below.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/lukeswitz/AntiHunter/images/baseline.png"><picture>
@@ -7,13 +7,13 @@ Use the baseline anomaly scan when you need to know what changed at a site, not 
   </picture></a>
 </p>
 
-1. **Phase**: learning first, then monitoring, with the device counts and anomalies so far.
-2. **Anomaly counts**: new, returned and moved devices.
-3. **Events**: each anomaly with its device, radio, class or vendor, signal and the change.
+1. **Phase** shows whether the scan is learning or monitoring, with the device counts and anomalies so far.
+2. **Anomaly counts** show the new, returned and moved devices.
+3. **Events** lists each anomaly with its device, radio, class or vendor, signal and the change.
 
 ## How it works
 
-The scan learns first: for a set time it records every device it hears as the baseline, except devices weaker than the **RSSI** setting and devices on the [allow list](Target-scan#allowlist). It then monitors and flags anything that does not fit the baseline. With an SD card, the baseline survives a reboot.
+The scan learns first: for a set time it records every device it hears as the baseline, except devices weaker than the **RSSI** (signal strength) setting and devices on the [allow list](Target-scan#allowlist). It then monitors and flags anything that does not fit the baseline. With an SD card, the baseline survives a reboot.
 
 ## Start
 
@@ -26,7 +26,7 @@ Once learning ends, the **Compare from now** button (or `@ALL BASELINE_WATCH`) s
 
 The node replies `BASELINE_ACK:WATCHING` to `BASELINE_WATCH`, or `BASELINE_ACK:NOT_RUNNING` if no baseline scan is monitoring. If you marked a moment, the node sends a summary to the mesh when the baseline scan ends: `BASELINE_WATCH: New=<n> Gone=<n> Moved=<n> Both=<n>`.
 
-## Start over
+## Resetting the baseline
 
 To delete the learned baseline from the node's memory and from the SD card, press **Reset** on the Scan tab, or send `@AH01 BASELINE_RESET`. The node replies `BASELINE_RESET_ACK:OK`, or `BASELINE_RESET_ACK:BUSY` while a scan runs.
 
@@ -46,6 +46,6 @@ The baseline was still learning, or it was cleared. Let the learning phase finis
 
 ---
 
-A baseline sees a person only through a device they carry. CSI motion detects the movement of a body from changes in the Wi-Fi signals around the node.
+A baseline sees a person only through a device they carry. CSI motion (from Wi-Fi channel state information) detects the movement of a body from changes in the Wi-Fi signals around the node.
 
 ← [Drone Remote ID](Drone-Remote-ID) | **Part 5: Area monitoring** | [CSI motion](CSI-motion) →

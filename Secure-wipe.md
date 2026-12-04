@@ -4,7 +4,7 @@ The node can erase its settings and SD files on command, or on its own if someon
 
 Every wipe needs the **erase key**, a password that authorizes the wipe. The node makes one on first start. After you flash, the web flasher shows it when you press **Show my erase key**. The command-line flash script (`flashAntihunter.sh`, see [Flash a node](Flash-a-node)) and `pio run -t upload` (PlatformIO, see [Build from source](Build-from-source)) print it. **Write it down.** If you flash with **Erase device** on, the node makes a new key. You can change the key under System → Settings → **Danger zone**.
 
-Until you change the key, the node prints it in a banner on its USB serial port at every start, and a Full node shows it under **Danger zone** → **Your erase key**. After you change the key, the node no longer shows it. If you lose the key, reflash the node with **Erase device** on to get a new one. To change the key in the web UI, enter the current key under **Current key** and the new key under **New erase key**. To change it over the mesh, use `CONFIG_ERASE_PSK` (see below).
+Until you change the key, the node prints it in a banner on its USB serial port at every start, and a Full node shows it under **Danger zone** → **Your erase key**. After you change the key, the node no longer shows it. If you lose the key, reflash the node with **Erase device** on to get a new one. To change the key in the web UI, enter the current key under **Current key** and the new key under **New erase key**. To change it over the mesh, use `CEP` (see below).
 
 ## Wipe from the web UI
 
@@ -12,17 +12,17 @@ Open System tab → **Settings** → **Danger zone**. Enter the key under **Eras
 
 ## Wipe over the mesh
 
-A wipe command never sends your key. The node gives you a one-time token, and you answer it. Only `CONFIG_ERASE_PSK`, which changes the key, sends it in clear text. See below.
+A wipe command never sends your key. The node gives you a one-time token, and you answer it. Only `CEP`, which changes the key, sends it in clear text. See below.
 
 1. Send `@AH01 ER`. The node replies with a token.
 2. Paste the token and your key into **Erase Answer** on the [Web Flasher page](https://lukeswitz.github.io/AntiHunter/). It computes the answer.
 3. Send `@AH01 EF <answer>` within 5 minutes.
 
-Five wrong answers lock erase commands for 10 minutes. A node answers one `ERASE_REQUEST` every 20 seconds, and each token works for one attempt only.
+Five wrong answers lock erase commands for 10 minutes. A node answers one `ER` request every 20 seconds, and each token works for one attempt only.
 
 ## Erase commands over the mesh
 
-Every command below takes an answer, which you compute from a fresh token as shown above, except `AUTOERASE_STATUS` and `CONFIG_ERASE_PSK`. `CONFIG_ERASE_PSK` carries the key itself in clear text, so send it only on your own encrypted channel.
+Every command below takes an answer, which you compute from a fresh token as shown above, except `AUTOERASE_STATUS` and `CEP`. `CEP` carries the key itself in clear text, so send it only on your own encrypted channel.
 
 | Command | What it does |
 |---|---|

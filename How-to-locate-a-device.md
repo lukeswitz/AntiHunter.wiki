@@ -27,7 +27,7 @@ This page follows the [field exercise](Field-exercises) layout.
 
 | Time | Inject | What the nodes send | Operator decision |
 |---|---|---|---|
-| T+0 | The operator starts the hunt: `@AH01 TS AA:BB:CC:DD:EE:FF 2m` | Each node reports its readings: `T_D: <mac> RSSI:<n> Hits=<n> Type:WiFi\|BLE` | Is every node reporting? If one is silent, check its GPS fix. |
+| T+0 | The operator starts the hunt: `@AH01 TS AA:BB:CC:DD:EE:FF 2m` | Each node reports its readings: `T_D: <mac> Hits=<n> RSSI:<n>`, with GPS and HDOP when the node has a fix | Is every node reporting? If one is silent, check its GPS fix. |
 | T+2 min | The hunt ends. The operator sends `@AH01 TRIANGULATE_RESULTS` | `T_F: ... GPS=<lat>,<lon> CONF=<pct> UNC=<m>`, then `T_C: MAC=<mac> Nodes=<n> ... URL=<link>` | Is the error (`UNC`, in meters) small enough to walk to? |
 | T+5 min | The red cell moves the device to the far side of the area. | Run the hunt again. | Did the estimate follow the device? |
 

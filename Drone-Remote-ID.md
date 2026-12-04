@@ -7,8 +7,8 @@ Remote ID is a message that drones broadcast with their ID, position and flight 
   </picture></a>
 </p>
 
-1. **Via BLE**: the radio that heard the drone. The tag before it is the aircraft type.
-2. **Operator**: the operator location type, the operator ID and the drone's description.
+1. **Via BLE** names the radio that heard the drone. The tag before it is the aircraft type.
+2. **Operator** shows the operator location type, the operator ID and the drone's description.
 
 ## How it works
 

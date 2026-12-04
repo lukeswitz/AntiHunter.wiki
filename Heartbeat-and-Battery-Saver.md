@@ -21,7 +21,7 @@ Use a longer interval when many nodes share one channel. Every heartbeat uses Lo
 
 ## Battery Saver
 
-Battery Saver stops all scans, turns off Bluetooth, lowers the CPU clock from 240 MHz to 80 MHz, and pauses Sentinel. The mesh and the access point stay on. The node reads GPS once a minute. It sends this line at the interval you choose, in place of the status heartbeat:
+Battery Saver stops all scans, turns off Bluetooth, lowers the CPU clock from 240 MHz to 80 MHz, and pauses Sentinel. The mesh and the access point stay on. The node keeps reading GPS about twice a second. It sends this line at the interval you choose, in place of the status heartbeat:
 
 ```
 AH01: HEARTBEAT: Temp:41C GPS:<lat>,<lon> Battery:SAVER

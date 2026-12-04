@@ -60,7 +60,7 @@ Sentinel tab → **Detectors** → **Mesh Radios Nearby** shows `(known)` after 
 
 | Setting | What raises the alert | Default |
 |---|---|---|
-| `jam_nf_db` | A channel's noise floor rises this many dB above its learned level, from 3 to 30 | 8 |
+| `jam_nf_db` | A channel's noise floor rises this many dB above its learned level, 1 to 255 (web UI 3 to 30) | 8 |
 | `probe_single_thresh` | Probe requests from one device in 5 seconds | 60 |
 | `deauth_targeted_thresh` | Deauth frames at one client | 10 |
 

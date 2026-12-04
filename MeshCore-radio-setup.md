@@ -1,6 +1,6 @@
 Read this page only if you want the node's radio to run MeshCore. If it runs Meshtastic, go on to [First setup](First-setup).
 
-MeshCore is another open firmware for LoRa mesh radios. Beta and C5 firmware can use a Heltec V3 running MeshCore instead of Meshtastic. The node sends and reads only channel 0.
+MeshCore is another open firmware for LoRa mesh radios. Beta firmware can use a Heltec V3 running MeshCore instead of Meshtastic. The node sends and reads only channel 0.
 
 A node uses one radio type at a time. MeshCore and Meshtastic radios can't hear each other, so put every node in a group on the same type.
 

@@ -19,7 +19,7 @@ This page follows the [field exercise](Field-exercises) layout.
 1. **Build.** For the smallest radio footprint, flash the Headless build. It has no Wi-Fi access point. See [Full or Headless](Full-or-Headless).
 2. **Movement alert.** It is on by default. Confirm it in System → Settings → **Sensors & power** → **Mesh alert**, or send `@AH01 VIBRATION_ON`.
 3. **Scan on a bump.** Choose the recording the node starts when it moves. In the web UI, open System → Settings → **Sensors & power** → **Scan on vibration**. Over the mesh, send `@AH01 VSS pcap 5m cooldown 10m`. This runs a 5-minute packet capture and then waits 10 minutes before it can run again.
-4. **Check.** Send `@AH01 VIBSCAN_STATUS`. The node replies `VIBSCAN_STATUS: En:1 Mode:8 Dur:300s Cd:600s Pre:0`.
+4. **Check.** Send `@AH01 VIBSCAN_STATUS`. The node replies `AH01: VIBSCAN_STATUS: En:1 Mode:8 Dur:300s Cd:600s Pre:0`.
 
 ## Injects
 
@@ -36,7 +36,7 @@ To stage it live, have the red cell tap or lift the node. Use only phones and de
 
 - How long after the first bump did the alert reach you?
 - Did a bumpy road or a closing door set it off? If so, retune the sensor ([Vibration and tamper](Vibration-and-tamper)) or lengthen the wait.
-- Was a packet capture the right recording? Device discovery (`device-scan`) lists the phones and tags that were present instead.
+- Was a packet capture the right recording? Device discovery lists the phones and tags that were present instead.
 - If the node is taken, should it erase itself? See [Secure wipe](Secure-wipe).
 
 Read the results with `@AH01 SUMMARY`, or from the [Data tab](Web-UI-tour) on a Full node.

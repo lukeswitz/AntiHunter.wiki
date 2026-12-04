@@ -10,9 +10,9 @@ It reports deauth floods (frames that knock devices off a network), evil twins (
 </p>
 
 1. **Privacy** hides addresses on screen. **Stop Sentinel** stops it.
-2. **Sections**: the detectors turned on (14 of 15 here), **Attack response**, **Mesh & thresholds**, **Activity** and **Incidents** with its count. On a phone this is a menu.
-3. **Radio**: **Defend this AP** watches this node's channel. **Scan all channels** covers more, with gaps.
-4. **This session**: the count for each detector in this session.
+2. **Sections** lists the detectors turned on (14 of 15 here), then **Attack response**, **Mesh & thresholds**, **Activity** and **Incidents** with its count. On a phone this is a menu.
+3. **Radio** picks the channels. **Defend this AP** watches this node's channel. **Scan all channels** covers more, with gaps.
+4. **This session** shows the count for each detector in this session.
 
 ## How it works
 
@@ -22,8 +22,8 @@ The detectors are grouped. You turn a whole group on or off with one command.
 
 | Group | Detectors |
 |---|---|
-| **DoS** | SAE DoS, association-sleep |
-| **Rogue AP** | Evil twin, OWE abuse, Karma / MANA |
+| **DoS** | SAE (WPA3 handshake) DoS, association-sleep |
+| **Rogue AP** | Evil twin, OWE (open Wi-Fi encryption) abuse, Karma / MANA |
 | **Recon** | PMKID harvest, probe flood, forced handshake, Pwnagotchi |
 | **Physical** | FragAttacks, two-channel twin, Wi-Fi Interference, Interference Baseline |
 | **Mesh** | Mesh channel disruption (self-spoof, channel flood, command audit) |
@@ -33,7 +33,7 @@ Deauth flood, deauth forge, beacon flood, and auth flood run alongside these.
 
 ## Tool attribution
 
-For a deauth frame, Sentinel names the tool it recognizes: **Marauder** and a Michael TKIP attack by their frame fingerprint, and **MDK4**, an **ESP Deauther**, **aireplay-ng**, and **bettercap** by their behavior. For a forged beacon, it names the pattern, such as a Karma or Bruce beacon. For a PMKID capture attempt, it names **hcxdumptool** by its handshake replay counter.
+For a deauth frame, Sentinel names the tool it recognizes: **Marauder** and a Michael attack on TKIP (the older WPA encryption) by their frame fingerprint, and **MDK4**, an **ESP Deauther**, **aireplay-ng**, and **bettercap** by their behavior. For a forged beacon, it names the pattern, such as a Karma or Bruce beacon. For a PMKID capture attempt, it names **hcxdumptool** by its handshake replay counter.
 
 - **Confirmed on hardware:** deauth flood, deauth forge, AP-targeted deauth, beacon flood, auth flood, assoc-sleep, SAE DoS, karma, evil twin, probe flood, forced handshake, Meshtastic radios.
 - **Experimental:** OWE abuse, PMKID harvest, FragAttacks, two-channel twin, Wi-Fi Interference, Interference Baseline, mesh disruption, MeshCore radios.
@@ -77,9 +77,9 @@ On the Sentinel tab, **Clear Session** marks the current line count of each dete
 
 Three cards on the Sentinel tab show what the node is seeing right now:
 
-- **AP Clients** — the devices that have joined this node's Wi-Fi access point, with how many times each one connected.
-- **Mesh Radios Nearby** — the Meshtastic and MeshCore radios the node hears. A radio you mark as known never raises an alert and shows **(known)** after its type.
-- **Mesh command audit** — every command seen on your own Meshtastic channel, with the radio that sent it. The node logs the source instead of alerting, because a command on a shared channel cannot be told apart from a real one.
+- **AP Clients** lists the devices that have joined this node's Wi-Fi access point, with how many times each one connected.
+- **Mesh Radios Nearby** lists the Meshtastic and MeshCore radios the node hears. A radio you mark as known never raises an alert and shows **(known)** after its type.
+- **Mesh Commands** lists every command seen on your own Meshtastic channel, with the radio that sent it. The node logs the source instead of alerting, because a command on a shared channel cannot be told apart from a real one.
 
 ### Marking a radio as known
 
@@ -91,7 +91,7 @@ The radios attached to your nodes are skipped without any setup. Each node learn
 | `@AH01 RKD AA:BB:CC:DD:EE:FF` | `RADIO_KNOWN_DEL` | Removes one radio |
 | `@AH01 RKX` | `RADIO_KNOWN_CLEAR` | Clears the known list |
 
-An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<rssi>:<name>` on the mesh, at most once every 10 minutes for each radio. On a Full node, `/api/meshradio` lists the radios. A radio with a fixed address is matched by its MAC. A radio that rotates its address is matched by its type and advertised name. The list holds up to 32 radios.
+An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<rssi>:<name>` on the mesh, at most once every 10 minutes for each radio. On a Full node, `/api/meshradio` lists the radios. A radio with a fixed address is matched by its MAC. A radio that rotates its address is matched by its type and advertised name. The list holds up to 64 radios.
 
 ## Options that are off until you turn them on
 
@@ -100,11 +100,11 @@ An unknown radio raises the alert `RADIO_DETECTED:<Meshtastic|MeshCore>:<mac>:<r
 - **Meshtastic / MeshCore** detection adds a Bluetooth scan. It skips the radios of your nodes. Mark any other radio of yours known.
 - **Interference Baseline** alerts when a busy channel suddenly goes silent in `defend` mode. Turn it on with `@AH01 DC {"jam_baseline":true}`. The alert is `JAMMING_BASELINE:<ch>:silence:<fps>`, where `fps` is the channel's usual number of frames per second.
 
-**Wi-Fi Interference** is on by default. It alerts when a channel's noise level jumps. The alert is `JAMMING:<ch>:noise_rise:<db>`, where `db` is how far the noise level rose above the level the node learned. It watches channels 1 to 13. The rise that raises an alert is 8 dB by default. Change it with `DETECT_CFG:{"jam_nf_db":10}`, from 3 to 30. If you move the node, turn it off and on so it relearns the noise level.
+**Wi-Fi Interference** is on by default. It alerts when a channel's noise level jumps. The alert is `JAMMING:<ch>:noise_rise:<db>`, where `db` is how far the noise level rose above the level the node learned. It watches channels 1 to 13. The rise that raises an alert is 8 dB by default. Change it with `DETECT_CFG:{"jam_nf_db":10}`. The command takes 1 to 255 dB, and the web UI takes 3 to 30. If you move the node, turn it off and on so it relearns the noise level.
 
 ## If Sentinel alerts on your own gear
 
-Full nodes announce their access point MAC to the other nodes with `FLEET_AP`, 12 to 15 seconds after boot and every 3 hours. They also announce it within 30 seconds of hearing a new node or a changed MAC address from a known node. Each send waits a random 2 to 5 seconds, so nodes that start together do not send at the same moment. A second Full node on the same network name is therefore not reported as an evil twin. A new access point with your network name is reported only after the node has seen it for 60 seconds, which covers a peer that rebooted a moment ago.
+Full nodes announce their access point MAC to the other nodes with `FLEET_AP`, 12 to 15 seconds after boot and every 3 hours. They also announce it when they hear a new node or a changed MAC address from a known node, once 30 seconds have passed since their last announcement. Each send waits a random 2 to 5 seconds, so nodes that start together do not send at the same moment. A second Full node on the same network name is therefore not reported as an evil twin. A new access point with your network name is reported only after the node has seen it for 60 seconds.
 
 If your node uses the default network name, it logs an encrypted access point with that name once every 30 minutes and sends no alert. This covers another AntiHunter node that shares no mesh channel with yours. An open access point with that name still alerts. To get alerts for encrypted copies too, set your own network name.
 
@@ -118,6 +118,6 @@ The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/d
 
 ---
 
-Sentinel watches for deauth frames along with everything else. The next page covers the separate scan that watches only for deauth frames, for when Sentinel is off.
+The next page covers the separate scan that watches only for deauth frames, for when Sentinel is off.
 
 ← [Vibration and tamper](Vibration-and-tamper) | **Part 6: Attack detection** | [Deauth detection](Deauth-detection) →

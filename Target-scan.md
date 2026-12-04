@@ -34,7 +34,7 @@ A hit shows on the Results tab and goes over the mesh as `<node>: Target: <mac> 
 |---|---|---|
 | Watchlist | MACs, vendor prefixes, tracer IDs, or network names to alert on | empty |
 | Radio | `wifi`, `ble`, or `both` | both |
-| Channels | Which Wi-Fi channels to scan, 1 to 14 | 1 to 11 |
+| Channels | Which Wi-Fi channels to scan, 1 to 14, and on a C5 also 36 to 165 | 1 to 11 on an S3. 1, 6, 11 and the non-DFS 5 GHz channels on a C5 |
 | Duration | A time such as `5m`, up to 1 day. `forever` runs until `X` | 5 minutes |
 
 Each target sends at most one mesh alert every 30 seconds, unless its signal changes by 5 dB or the node moves.

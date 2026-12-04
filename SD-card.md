@@ -57,7 +57,7 @@ Send `SD_REPAIR` to a node. Its alias is `SDR`. See [Command reference](Command-
 
 A rebuild erases everything on the card. Copy the logs and captures you need before you run **Repair now** or `@AH01 SDR now`.
 
-## Stop a capture before you cut power
+## Power loss during a capture
 
 The card has no protection against power loss. If you reset or unplug a node while it writes a capture, the card can become unreadable until you reformat it.
 

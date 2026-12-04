@@ -33,7 +33,7 @@ Stop a scan early with `@ALL X`. One scan runs at a time.
 
 ## Reading the results
 
-The Results tab shows each device with the networks it probed for. The Data tab keeps them under **Probe devices** and **Probe events**. See [Data explorer](Data-explorer). A probe from a watchlist device goes over the mesh as `PROBE_HIT <mac> RSSI=<n> CH=<n> SSID="<name>"`.
+The Results tab shows each device with the networks it probed for. The Data tab keeps them under **Probe devices** and **Probe events**. See [Data explorer](Data-explorer). A probe from a watchlist device goes over the mesh as `AH01: PROBE_HIT <mac> <vendor> RSSI=<n> CH=<n>`, with `SSID="<name>"` added when the probe names a network. A randomized address shows `Randomized` in place of the vendor.
 
 A device that probes for a home or office network name suggests a place it has connected to before. A device that only sends wildcard probes, with no name, gives nothing away.
 

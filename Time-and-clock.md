@@ -1,4 +1,4 @@
-A node keeps the time with a DS3231 real-time clock, a chip that keeps counting while the node has no power. The clock keeps UTC. The node shows local time once GPS places it in a known time zone.
+A node keeps the time with a DS3231 real-time clock, a chip that keeps counting while the node has no power. The clock keeps UTC (Coordinated Universal Time). The node shows local time once GPS places it in a known time zone.
 
 ## Why the clock matters
 

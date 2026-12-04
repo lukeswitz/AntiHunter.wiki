@@ -32,7 +32,7 @@ Every node that receives a command replies with its node ID first, such as `AH01
 | Tamper and vibration | Movement alerts and a scan that starts when the node moves | [Tamper and vibration](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#tamper-and-vibration) |
 | Power | Battery Saver and the status heartbeat | [Power](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#power) |
 | Sentinel | Starting and tuning detectors, incidents, and known radios | [Sentinel](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#sentinel) |
-| CSI motion | Motion detection, in Beta and C5 firmware | [CSI motion](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#csi-motion-beta-c5) |
+| CSI motion | Motion detection, in Beta firmware on the S3 and the C5 | [CSI motion](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#csi-motion-beta) |
 | USB serial only | Fleet listing and sending a command to another node from the USB port | [USB serial only](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#usb-serial-only) |
 
 The USB serial only commands take no `@` prefix. You type them on the USB port.

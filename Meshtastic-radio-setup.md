@@ -43,7 +43,7 @@ Send a text message that starts with the target: `@AH01 STATUS` for one node, or
 
 ## Other clients
 
-Commands and alerts are ordinary Meshtastic text messages, so any client works, including [ATAK](https://meshtastic.org/docs/software/integrations/integrations-atak-plugin/) and [MQTT](https://meshtastic.org/docs/software/integrations/mqtt/).
+Commands and alerts are ordinary Meshtastic text messages, so any client works, including [ATAK](https://meshtastic.org/docs/software/integrations/integrations-atak-plugin/) and [MQTT](https://meshtastic.org/docs/software/integrations/mqtt/) (a message broker that forwards mesh traffic over the internet).
 
 ## Reaching a node you cannot hear
 

@@ -31,10 +31,10 @@ The wiki is one path, from choosing a node to running a fleet of them. The first
 
 You control a node in any of these ways. Part 3 covers the first three, and part 9 covers the Command Center.
 
-- **Web UI**: a web page the node serves on its own Wi-Fi access point. Full builds only.
-- **Mesh commands**: text messages sent from any Meshtastic radio on the node's channel. Full and Headless builds.
-- **USB serial**: a serial monitor at 115200 baud.
-- **Command Center**: a server that draws a whole fleet of nodes on one map and automates their scans. Full and Headless builds.
+- **Web UI**: the node serves a web page on its own Wi-Fi access point. Only Full builds have it.
+- **Mesh commands**: you send text messages from any Meshtastic radio on the node's channel. Full and Headless builds take them.
+- **USB serial**: you open a serial monitor at 115200 baud on the USB port.
+- **Command Center**: a server draws a whole fleet of nodes on one map and automates their scans. It works with Full and Headless builds.
 
 One node works on its own. Several nodes on the same mesh share scans and, with GPS, triangulate a device's position.
 

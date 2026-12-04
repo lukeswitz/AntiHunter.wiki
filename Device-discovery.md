@@ -9,10 +9,10 @@ The node lists the Wi-Fi access points and Bluetooth devices around it. Each dev
   </picture></a>
 </p>
 
-1. **Mesh TX**: results still going out over the mesh, as sent of total. Click it to cancel the rest.
-2. **Toolbar**: sort the list, reverse the order, hide addresses and names with **Privacy**, or **Clear** the results.
-3. **Device classes**: how many devices of each kind, and the strongest signal of each.
-4. **A device**: its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
+1. **Mesh TX** shows how many results have gone out over the mesh, out of the total. Click it to cancel the rest.
+2. The toolbar sorts the list, reverses the order, hides addresses and names with **Privacy**, and **Clear** empties the results.
+3. The device classes show how many devices of each kind the scan found, and the strongest signal of each.
+4. Each device shows its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
 
 ## How it works
 
@@ -27,7 +27,7 @@ The scan runs until its time ends. To stop it sooner, send `@ALL X`. One scan ru
 
 ## Results
 
-The Results tab shows the scan as it runs. Every device also goes into the device list on the SD card, which the Data tab shows under **All devices**. Over the mesh, the node sends its devices in numbered messages. When the scan ends, it sends a summary in this form: `SCAN_DONE: W=<Wi-Fi networks> B=<Bluetooth devices> U=<unique> ... F=<messages sent>`. The format is in the [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md). When another node started the scan, the devices also show on that node. See [Fleet management](Fleet-management#get-device-results-from-other-nodes), [Data explorer](Data-explorer) and [Results timeline](Results-timeline).
+The Results tab shows the scan as it runs. Every device also goes into the device list on the SD card, which the Data tab shows under **All devices**. Over the mesh, the node sends its devices in numbered messages. When the scan ends, it sends a summary in this form: `SCAN_DONE: W=<Wi-Fi networks> B=<Bluetooth devices> U=<unique> H=<target hits> TX=<messages sent> DUP=<skipped>`. The format is in the [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md). When another node started the scan, the devices also show on that node. See [Fleet management](Fleet-management#device-results-from-other-nodes), [Data explorer](Data-explorer) and [Results timeline](Results-timeline).
 
 ## Settings
 

@@ -35,14 +35,14 @@ While it runs, the node sends `CSI_MOTION: CH=<n> N=<transmitters> S=<score>` wh
 
 A transmitter is a device or access point whose Wi-Fi frames the node measures. The trigger is the score a link must pass. The dwell is how many seconds the change must last.
 
-Set it with `@AH01 CIC sensitivity low` (or `medium`, `high`, or a number). `@AH01 CIR` returns to the default. In the web UI, the sensitivity menu is on the Scan tab → **CSI Motion Detection**. **Advanced** under it holds the trigger level, the dwell, the number of devices that must agree, **Listen only, never transmit** and **Per-packet score to serial**.
+Set it with `@AH01 CIC sensitivity low` (or `medium`, `high`, or a number). `@AH01 CIR` clears the trigger level you set and goes back to the built-in one. In the web UI, the sensitivity menu is on the Scan tab → **CSI Motion Detection**. **Advanced** under it holds the trigger level, the dwell, the number of devices that must agree, **Listen only, never transmit** and **Per-packet score to serial**.
 
 ## If it alerts in an empty room
 
 Turn on **Per-packet score to serial**, note the highest `sig` value with the room empty, and set the trigger level slightly above it. If the empty-room and walking scores overlap, move the node.
 
 > [!WARNING]
-> **Listen only, never transmit** is on by default. If you turn it off, the node sends Wi-Fi probe requests when traffic is low. A C5 also sends null-data frames to stations on its access point and to tracked links. Anyone nearby can see them.
+> **Listen only, never transmit** is on by default. If you turn it off, the node sends Wi-Fi probe requests when traffic is low. When you start the scan with `solicit`, a C5 also sends null-data frames to the stations on its access point, or to tracked links when no station is joined. It sends each target its next frame only after the last one finishes. Anyone nearby can see them.
 
 ## On a C5 board
 
