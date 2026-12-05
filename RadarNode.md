@@ -18,7 +18,7 @@ RadarNode uses a XIAO ESP32-C5 with an HLK-LD2451 radar in place of the real-tim
 
 ## Flashing
 
-Flash `radarnode-c5-v0.1.0-radarexp2.factory.bin` from the **Beta - ESP32-C5 (single-core)** channel of the [Web Flasher](https://lukeswitz.github.io/AntiHunter/): choose RadarNode and check the acknowledgment box.
+Flash `radarnode-c5-v0.1.0-radarexp2.factory.bin` from either channel of the [Web Flasher](https://lukeswitz.github.io/AntiHunter/) with the **XIAO ESP32-C5 (single-core)** board: choose RadarNode and check the acknowledgment box.
 
 ## Full reference
 

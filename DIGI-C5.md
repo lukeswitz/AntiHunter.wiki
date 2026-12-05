@@ -18,7 +18,7 @@ Change the band under System → Settings → **Scanning** → **Band**, or with
 
 ## Flashing
 
-Flash from the **Beta - ESP32-C5 (single-core)** channel of the [Web Flasher](https://lukeswitz.github.io/AntiHunter/), or build the `AntiHunter-c5-full` or `AntiHunter-c5-headless` environment from `main` or `beta`. See [Build from source](Build-from-source).
+Flash from the **Stable** or **Beta** channel of the [Web Flasher](https://lukeswitz.github.io/AntiHunter/) with the **XIAO ESP32-C5 (single-core)** board, or build the `AntiHunter-c5-full` or `AntiHunter-c5-headless` environment from `main` or `beta`. See [Build from source](Build-from-source).
 
 ## Known limits
 
