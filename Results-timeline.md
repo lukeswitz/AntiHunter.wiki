@@ -31,7 +31,7 @@ The **↻** button loads the logs again. The page does this itself when you open
 
 - Each log is read from its newest 32 KB. An old event may fall outside that window. Use the [Data tab](Data-explorer) to read the full log.
 - Device events load 200 at most per range. Pick a shorter range to see older device events.
-- **Privacy** hides MAC addresses and names in the list. See [Web UI tour](Web-UI-tour#privacy-mode).
+- [Privacy mode](Privacy-mode) hides MAC addresses and names in the list.
 - Without an SD card there is no device list, so the card shows only the other events.
 
 ---

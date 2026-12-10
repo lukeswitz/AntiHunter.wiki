@@ -54,7 +54,7 @@ These commands delete what the node has learned. Send one to a node ID, or to `@
 | `@AH01 RRX` | The devices the [MAC tracer](Randomized-MAC-tracer) follows | `RANDOMIZATION_RESET_ACK:OK`, or `:BUSY` while a scan runs |
 | `@AH01 DCX` | The [Sentinel](Sentinel) state and detector logs | `DETECT_CLEAR_ACK:OK` |
 
-In the web UI, the Data tab has a **Clear dataset** button for each dataset, and **Clear all data** for every dataset except **Baseline stats**. See [Data explorer](Data-explorer). The Scan tab has **Reset** for the baseline.
+In the web UI, the Data tab has a **Clear dataset** button for each dataset, and **Clear All Data** for every dataset except **Baseline Stats**. See [Data explorer](Data-explorer). The Scan tab has **Reset** for the baseline.
 
 ## Access point and web login
 

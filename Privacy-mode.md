@@ -2,14 +2,14 @@ Privacy mode is a screen filter in the web UI that hides MAC addresses, device n
 
 ## Turn it on
 
-Press **Privacy** on a tab that has the button. The button changes style while the mode is on. Press it again to turn the mode off.
+Press the eye icon above a list. The eye is crossed out while the mode is on. Press it again to turn the mode off.
 
-| Tab | Where the **Privacy** button is |
+| Tab | Where the eye icon is |
 |---|---|
-| **Results** | In the results header, beside **Sort** and **Clear** |
-| **System** | Beside **Ping Nodes**, in the **Fleet** section |
-| **Data** | On the **Data** tab |
-| **Sentinel** | Beside **Start Sentinel** |
+| **Results** | Above the results list |
+| **System** | Above the node list, in the **Fleet** section |
+| **Data** | Above the data table |
+| **Sentinel** | Above **Sentinel Analysis** and above the incident list |
 
 Turning the mode off reloads the target list, the results and the allowlist from the node.
 
@@ -38,7 +38,7 @@ Review any file before you post it publicly or attach it to a report.
 ## Limits
 
 - The mode is saved in each browser, not on the node. A new browser starts with the mode off.
-- You cannot save the allowlist while the mode is on. The web UI asks you to turn **Privacy** off first.
+- You cannot save the allowlist while the mode is on. The web UI asks you to turn privacy mode off with the eye icon first.
 
 ---
 

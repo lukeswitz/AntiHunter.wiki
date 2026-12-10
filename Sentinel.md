@@ -9,7 +9,7 @@ It reports deauth floods (frames that knock devices off a network), evil twins (
   </picture></a>
 </p>
 
-1. **Privacy** hides addresses on screen. **Stop Sentinel** stops it.
+1. **Stop Sentinel** stops it. The eye icon above **Sentinel Analysis** hides addresses on screen.
 2. **Sections** lists the detectors turned on (14 of 15 here), then **Attack response**, **Mesh & thresholds**, **Activity** and **Incidents** with its count. On a phone this is a menu.
 3. **Radio** picks the channels. **Defend this AP** watches this node's channel. **Scan all channels** covers more, with gaps.
 4. **This session** shows the count for each detector in this session.

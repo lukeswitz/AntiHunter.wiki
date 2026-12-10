@@ -27,7 +27,7 @@ Flash from the **Stable** or **Beta** channel of the [Web Flasher](https://lukes
 - 5 GHz is for scanning only. The node's own Wi-Fi access point stays on channel 6 (2.4 GHz).
 - Changing the band applies a new Wi-Fi country setting, which can drop clients connected to the access point.
 - The C5 has one core, so a scan, detection and the mesh share it. An S3 has two.
-- The **All devices** list has room for about 100,000 devices. With 76,000 saved devices it takes about 13 seconds to open.
+- The **All Devices** list has room for about 100,000 devices. With 76,000 saved devices it takes about 13 seconds to open.
 - [CSI motion](CSI-motion) on a C5 separates movement from background less cleanly than on an S3, and its trigger scale is different. Do not copy a trigger value between the two boards.
 
 ## C5 and S3 compared
@@ -44,7 +44,7 @@ The frame counts come from both boards on channel 6 in the same room, over the s
 | 802.11n frames per 15 s | 3 to 12 | 194 to 666 | This depends on the channel. On channel 1 the S3 decoded 10120. Let the channel survey pick the channel. |
 | CSI samples over the trigger | 21.7% | 1.6% | C5 scores run lower, so the two boards need different trigger values. |
 | Default CSI trigger | 0.140 | 0.020 | Do not copy a value between the boards. |
-| **All devices** list | About 103,000 devices | About 106,000 devices | Estimated from the memory free for the list after boot (6,204,296 bytes on the S3, 6,393,988 on the C5) at about 60 bytes per device. Neither board was filled to its limit. At 76,000 devices the list takes about 13 seconds to open on a C5. |
+| **All Devices** list | About 103,000 devices | About 106,000 devices | Estimated from the memory free for the list after boot (6,204,296 bytes on the S3, 6,393,988 on the C5) at about 60 bytes per device. Neither board was filled to its limit. At 76,000 devices the list takes about 13 seconds to open on a C5. |
 
 Three of these decide where each board goes: the bands it sees, the frames it decodes on your channel, and, on Beta, how cleanly CSI separates movement. The S3 separates movement better, so use an S3 where motion detection matters.
 

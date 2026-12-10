@@ -20,7 +20,7 @@ The web UI is the page the Full build serves on the node's own Wi-Fi access poin
 - **Scan**: pick a scan, the radio, and a duration, then press **Start Scan**. Every detector starts here.
 - **Results** shows the output of the running or last scan, laid out for each scan type. Packet-capture files download from here. An [Events](Results-timeline) card under the results lists every logged event by date and time.
 - **System** holds diagnostics, the fleet, and all settings. See below.
-- **Data** shows the logs stored on the SD card. The menu on the left lists the datasets: **All devices**, **Probe devices**, **Probe events**, **Deauth attacks**, **Drone detections**, **Vibration events**, **Baseline stats**, **System log**, and **Sentinel incidents**. Under **Collect**, **Campaigns** starts and exports [campaigns](Campaigns). Each dataset has a filter box, a time range, **Export**, and **Clear dataset**. A campaign and a From and To time also filter every dataset. **Clear all data** clears every dataset except **Baseline stats**. See [Data explorer](Data-explorer).
+- **Data** shows the logs stored on the SD card. The menu on the left lists the datasets: **All Devices**, **Probe Devices**, **Probe Events**, **Deauth Attacks**, **Drone Detections**, **Vibration Events**, **Baseline Stats**, **System Log**, and **Sentinel Incidents**. Under **Collect**, **Campaigns** starts and exports [campaigns](Campaigns). Each dataset has a filter box, a time range, **Export**, and **Clear dataset**. A campaign and a From and To time also filter every dataset. **Clear All Data** clears every dataset except **Baseline Stats**. See [Data explorer](Data-explorer).
 - **Sentinel** runs attack detection in the background, and holds its detectors, the activity cards, and the incident log. See [Sentinel](Sentinel).
 
 On a phone, the five tabs fit in one row at the top of the screen.
@@ -35,7 +35,7 @@ On a phone, the five tabs fit in one row at the top of the screen.
 </p>
 
 1. **Mesh TX** shows how many results have gone out over the mesh, out of the total. Click it to cancel the rest.
-2. The toolbar sorts the list, reverses the order, hides addresses and names with **Privacy**, and **Clear** empties the results.
+2. The toolbar sorts the list and reverses the order. The trash icon empties the results, and the eye icon above the list hides addresses and names.
 3. The device classes show how many devices of each kind the scan found, and the strongest signal of each.
 4. Each device shows its name, MAC, radio, channel, security, estimated distance, vendor and signal strength.
 
@@ -82,9 +82,9 @@ On a phone, the five tabs fit in one row at the top of the screen.
   </picture></a>
 </p>
 
-1. **Datasets**: every log on the SD card, then **Campaigns** and **Clear all data**. On a phone this is a menu at the top.
+1. **Datasets**: every log on the SD card, then **Campaigns** and **Clear All Data**. On a phone this is a menu at the top.
 2. **Summary**: the row count, the first and last time, and the top vendors.
-3. **Tools**: filter the rows, pick a time range, **Refresh**, **Export**, **Clear dataset** and **Privacy**.
+3. **Tools**: filter the rows, pick a time range, **Refresh**, **Export** and **Clear dataset**. The eye icon above the table turns on privacy mode.
 
 See [Data explorer](Data-explorer).
 
@@ -97,7 +97,7 @@ See [Data explorer](Data-explorer).
   </picture></a>
 </p>
 
-1. **Privacy** hides addresses on screen. **Stop Sentinel** stops it.
+1. **Stop Sentinel** stops it. The eye icon above **Sentinel Analysis** hides addresses on screen.
 2. **Sections**: the detectors turned on (14 of 15 here), **Attack response**, **Mesh & thresholds**, **Activity** and **Incidents** with its count. On a phone this is a menu.
 3. **Radio**: **Defend this AP** watches this node's channel. **Scan all channels** covers more, with gaps.
 4. **This session**: the count for each detector in this session.
@@ -106,7 +106,7 @@ See [Sentinel](Sentinel).
 
 ## Privacy Mode
 
-The **Privacy** button hides MAC addresses, network names, and GPS on screen, for screenshots. Saved files still contain the real values.
+The eye icon above each list hides MAC addresses, network names, and GPS on screen, for screenshots. Saved files still contain the real values.
 
 ## Appearance
 

@@ -35,7 +35,7 @@ The `GPS`, `ALT`, `SPD`, and `OP` fields appear only when the drone sent them.
 
 ## Where to read it
 
-**On the node.** The scan result shows **Total Detections** and **Unique Drones**. Each drone card shows its MAC address, **UAV ID**, **UA Type**, signal, **Location**, **Altitude MSL**, **Height AGL**, **Speed**, **Heading**, **Status**, an **Operator** line, and **Last seen**. A drone not heard for 120 seconds shows a **Stale** badge. Each detection is also saved to `/drones.jsonl` on the SD card and listed under Data tab → **Drone detections**.
+**On the node.** The scan result shows **Total Detections** and **Unique Drones**. Each drone card shows its MAC address, **UAV ID**, **UA Type**, signal, **Location**, **Altitude MSL**, **Height AGL**, **Speed**, **Heading**, **Status**, an **Operator** line, and **Last seen**. A drone not heard for 120 seconds shows a **Stale** badge. Each detection is also saved to `/drones.jsonl` on the SD card and listed under Data tab → **Drone Detections**.
 
 **In the Command Center.** A line with a `GPS` position puts the drone on the Map. The **Drone Tracker & Inventory** drawer lists each drone heard in the last 15 minutes. An ADMIN or OPERATOR can set each drone to **Unknown**, **Friendly**, **Neutral**, or **Hostile**. Config → **FAA Registry** looks up aircraft details. To record every drone in Inventory, set `DRONES_RECORD_INVENTORY=true` in `apps/backend/.env` and restart the backend.
 

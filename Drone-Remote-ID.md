@@ -21,7 +21,7 @@ It listens for Wi-Fi Remote ID on channel 6. It reads Bluetooth 4 broadcasts. Wi
 - **Web UI:** Scan tab → **Drone RID Detection** → **Start Scan**.
 - **Over mesh:** `@ALL DR 5m` listens for 5 minutes. `@ALL DR forever` runs until you send `@ALL X`. One scan runs at a time.
 
-A drone goes over the mesh as `DRONE: <mac> ID:<uavId> R<rssi>`, with its position, altitude, speed and the operator's location when it sends them. `DRONE_LOST: <mac> AGE:<s>` follows when it stops broadcasting. The Data tab keeps them under **Drone detections**. See [Data explorer](Data-explorer).
+A drone goes over the mesh as `DRONE: <mac> ID:<uavId> R<rssi>`, with its position, altitude, speed and the operator's location when it sends them. `DRONE_LOST: <mac> AGE:<s>` follows when it stops broadcasting. The Data tab keeps them under **Drone Detections**. See [Data explorer](Data-explorer).
 
 ## Choosing a scan mode
 

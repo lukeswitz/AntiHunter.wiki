@@ -15,7 +15,7 @@ The scan hops the Wi-Fi channels in your channel list, 1 to 11 by default. See [
 
 ## Results
 
-An alert goes over the mesh as `AH01: ATTACK: DEAUTH [BROADCAST] SRC:<mac> DST:<mac> RSSI:<n>dBm CH:<n> R:<reason>`. `[TARGETED]` replaces `[BROADCAST]` for a frame sent to one device, and `DISASSOC` replaces `DEAUTH` for a disassociation frame. With a GPS fix, the alert ends with the position. The Results tab shows the frames, and the Data tab keeps them under **Deauth attacks**. See [Data explorer](Data-explorer).
+An alert goes over the mesh as `AH01: ATTACK: DEAUTH [BROADCAST] SRC:<mac> DST:<mac> RSSI:<n>dBm CH:<n> R:<reason>`. `[TARGETED]` replaces `[BROADCAST]` for a frame sent to one device, and `DISASSOC` replaces `DEAUTH` for a disassociation frame. With a GPS fix, the alert ends with the position. The Results tab shows the frames, and the Data tab keeps them under **Deauth Attacks**. See [Data explorer](Data-explorer).
 
 ## Deauth detection and Sentinel
 
