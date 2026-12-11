@@ -35,8 +35,8 @@ Add the surroundings after the time, such as `@AH01 TS AA:BB:CC:DD:EE:FF 60s den
 | Word | Environment | Use for |
 |---|---|---|
 | `open` | Open sky | Clear line of sight |
-| `suburban` | Suburban | Light foliage, scattered buildings |
-| `indoor` | Indoor (default) | Typical rooms, some walls |
+| `suburban` | Suburban (default) | Light foliage, scattered buildings |
+| `indoor` | Indoor | Typical rooms, some walls |
 | `dense` | Indoor dense | Offices, many partitions |
 | `industrial` | Industrial | Heavy obstruction, machinery |
 
