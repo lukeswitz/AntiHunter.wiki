@@ -27,8 +27,9 @@ The USB-only commands:
 | `FLEET_DEVICES` | Prints every device other nodes reported, with each node that saw it, its signal strength and its estimated distance | One `FLEET` line per device, then `FLEET_DEVICES:END` |
 | `FLEET_SEND` | Sends one command over the mesh to another node: the node ID, then the command, such as `FLEET_SEND AH02 DS both 5m`. See [Fleet management](Fleet-management) | `FLEET_SEND:200 Sent to AH02` |
 | `MESHCORE_ON`, `MESHCORE_OFF` | Beta firmware. Switches the radio link to a MeshCore radio or back to Meshtastic. See [MeshCore radio setup](MeshCore-radio-setup) | `MESHCORE_ACK:ON` |
+| `MESH_ON`, `MESH_OFF` | Turns mesh sending on or off and saves it, like the mesh switch under **Node & mesh** | `[MESH] Enabled` |
 
-Replies and mesh traffic print on the same port. A line starting with `[MESH TX]` is a message the node sent over the radio. A line starting with `[MESH RX]` is one it received.
+Replies and mesh traffic print on the same port. A line starting with `[MESH TX]` is a message the node sent over the radio. A line starting with `[MESH RX]` is one it received. A line starting with `[MESH OFF]` is one it would have sent, but its mesh is off.
 
 The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md) lists every mesh command.
 
@@ -36,7 +37,7 @@ The [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/d
 
 - If the monitor shows nothing, check that the cable carries data and that no other program holds the port.
 - If a command gets no reply, check that it starts with `@` and a node ID, or `@ALL`. The USB-only commands take no `@`.
-- If `FLEET_SEND` replies `409`, turn the mesh on under System tab → **Settings** → **Node & mesh**. On a Headless node, set **Mesh Enabled** on the [Web Flasher](https://lukeswitz.github.io/AntiHunter/).
+- If `FLEET_SEND` replies `409`, type `MESH_ON`, or turn the mesh on under System tab → **Settings** → **Node & mesh**.
 
 ---
 

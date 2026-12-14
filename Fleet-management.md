@@ -106,7 +106,7 @@ The list holds 1,024 devices, with up to 8 nodes for each device. When it is ful
 
 - If the **Fleet** card shows no other node, click **Ping Nodes**. Then check that every radio carries the same channel and key.
 - If a **Fleet plan** row says **No answer from AH02 yet**, no answer came within 3 minutes. Check that node's schedule later with **Show**.
-- If `FLEET_SEND` replies `409`, turn the mesh on under **Node & mesh**.
+- If `FLEET_SEND` replies `409`, type `MESH_ON` on USB serial, or turn the mesh on under **Node & mesh**.
 
 See [How to run several nodes](How-to-run-several-nodes) for a full exercise, [Scheduled scans](Scheduled-scans) for the schedule fields, and the [mesh command reference](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md) for every command.
 
