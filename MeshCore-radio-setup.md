@@ -8,7 +8,7 @@ A node uses one radio type at a time. MeshCore and Meshtastic radios can't hear 
 
 You need `git`, [PlatformIO](https://platformio.org/install/cli) and Python on your computer.
 
-1. Plug in the Heltec's USB only, not the node's.
+1. Plug in the Heltec's USB only, not the node's. If the node is in its case, you sometimes need a 90-degree USB-C cable to reach the Heltec's port, or you have to remove the switch.
 2. Flash MeshCore with the node link turned on:
 
 ```bash
