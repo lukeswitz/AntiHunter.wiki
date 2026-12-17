@@ -34,7 +34,7 @@ Relaxed saves power and misses brief signals. Aggressive hears more and uses mor
 ## Node and mesh settings
 
 - **Node ID:** 2 to 5 letters or digits. The node starts every message it sends with it. Set it under **Node & mesh**, or with `@AH41 CN AH02`.
-- **Manual position:** a fixed latitude and longitude for a node that has no GPS fix, such as one indoors. The node reports it in alerts, status and triangulation (with HDOP 1.0) whenever it has no live fix; a live fix always takes precedence. Set it under **Node & mesh**, or with `@AH01 CG <lat> <lon>`. `@AH01 CG off` clears it, and `@AH01 CG` reports the saved position and which one is in use.
+- **Manual position:** place the node yourself, for one indoors or with a poor GPS signal. While set, the node reports this latitude and longitude in alerts, status and triangulation (with HDOP 1.0) instead of the GPS position, even when it has a GPS fix. GPS time still sets the clock. It is saved and survives a restart. Set it under **Node & mesh**, or with `@AH01 CG <lat> <lon>`. `@AH01 CG off` clears it and the node goes back to GPS, and `@AH01 CG` reports the saved position and which one is in use.
 - **Mesh:** turns the link to the radio on or off. Fleet commands and the heartbeat need it on.
 - **MeshCore radio (Beta only):** turn it on when the node's radio runs MeshCore, and off for Meshtastic. See [MeshCore radio setup](MeshCore-radio-setup).
 - **Heartbeat:** the node sends a periodic status to the mesh. Set the interval or turn it off under **Node & mesh**, or with `@AH01 HB0`, `@AH01 HB1`, and `@AH01 HBI 10m`. The heartbeat is off by default. The interval is 1 to 60 minutes, and the default is 30. See [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver).
