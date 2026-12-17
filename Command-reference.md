@@ -25,7 +25,7 @@ Every node that receives a command replies with its node ID first, such as `AH01
 | Group | What it covers | Full list |
 |---|---|---|
 | Core | Status, summary, stopping scans, and clearing the mesh queue | [Core](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#core) |
-| Config | Node ID, target list, signal floor, Wi-Fi channels, deduplication, campaigns and database clears | [Config](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#config) |
+| Config | Node ID, manual position, target list, signal floor, Wi-Fi channels, deduplication, campaigns and database clears | [Config](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#config) |
 | Scan | Target, device, baseline, drone, probe and capture scans, SD card repair, and scheduled scans | [Scan](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#scan) |
 | Triangulation | Starting, stopping and reading a location estimate, and calibrating distance | [Triangulation](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#triangulation) |
 | Erase | Erase key, wipe, factory reset and auto-erase | [Erase](https://github.com/lukeswitz/AntiHunter/blob/main/docs/mesh-commands.md#erase) |

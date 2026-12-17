@@ -5,7 +5,7 @@ Settings control how a node scans, talks to the mesh, and uses power. They are u
 | System tab → Settings section | What it holds |
 |---|---|
 | **Scanning** | Scan presets, signal filter, channels, RF environment, and the Wi-Fi band on a C5 |
-| **Node & mesh** | Node ID, mesh on or off, MeshCore radio, heartbeat, repeat filter |
+| **Node & mesh** | Node ID, manual position, mesh on or off, MeshCore radio, heartbeat, repeat filter |
 | **Access point** | The node's own Wi-Fi network and the web login |
 | **Sensors & power** | Vibration alert and scan, Battery Saver |
 | **Storage** | SD card status and repair |
@@ -34,6 +34,7 @@ Relaxed saves power and misses brief signals. Aggressive hears more and uses mor
 ## Node and mesh settings
 
 - **Node ID:** 2 to 5 letters or digits. The node starts every message it sends with it. Set it under **Node & mesh**, or with `@AH41 CN AH02`.
+- **Manual position:** a fixed latitude and longitude for a node that has no GPS fix, such as one indoors. The node reports it in alerts, status and triangulation (with HDOP 1.0) whenever it has no live fix; a live fix always takes precedence. Set it under **Node & mesh**, or with `@AH01 CG <lat> <lon>`. `@AH01 CG off` clears it, and `@AH01 CG` reports the saved position and which one is in use.
 - **Mesh:** turns the link to the radio on or off. Fleet commands and the heartbeat need it on.
 - **MeshCore radio (Beta only):** turn it on when the node's radio runs MeshCore, and off for Meshtastic. See [MeshCore radio setup](MeshCore-radio-setup).
 - **Heartbeat:** the node sends a periodic status to the mesh. Set the interval or turn it off under **Node & mesh**, or with `@AH01 HB0`, `@AH01 HB1`, and `@AH01 HBI 10m`. The heartbeat is off by default. The interval is 1 to 60 minutes, and the default is 30. See [Heartbeat and Battery Saver](Heartbeat-and-Battery-Saver).
