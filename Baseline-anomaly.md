@@ -22,6 +22,17 @@ The scan learns first: for a set time it records every device it hears as the ba
 
 Alerts go over the mesh as `ANOMALY-NEW`, `ANOMALY-RETURN` and `ANOMALY-RSSI` lines. They show on the Results tab. The Data tab shows the baseline's device count and settings under **Baseline Stats**. See [Data explorer](Data-explorer).
 
+## Triangulate new devices
+
+With **Triangulate new devices** on, the node hunts each new device it finds. It sends `ANOMALY-TRILAT: <mac> <secs>s` over the mesh, pauses monitoring, and runs a [triangulation](Triangulation) on the device with every other node. When the triangulation ends, the node goes back to monitoring with the same baseline, without learning again. Devices on the [allow list](Target-scan#allowlist) are never hunted. If several new devices show up at once, the node hunts them one after another, up to 16 waiting.
+
+Other nodes running a baseline with this setting on also join the hunt and go back to monitoring afterwards. `@ALL X` cancels the hunts still waiting and the return to monitoring. `@AH01 TX` ends the running triangulation early.
+
+- **Web UI:** Scan tab → **Baseline Anomaly Sniffer** → tick **Triangulate new devices** and set **Triangulate for (s)**. The setting saves when you change it.
+- **Over mesh:** `@AH01 BLT on` turns it on, `@AH01 BLT on 90s` also sets the time, `@AH01 BLT off` turns it off, and `@AH01 BLT` reports it. The node replies `BASELINE_TRILAT_ACK:ON:<secs>`, `:OFF` or `:INVALID`, and `BASELINE_TRILAT_STATUS: ON 60s` to a status request.
+
+A triangulation needs three or more nodes with a GPS fix for a position. See [Triangulation](Triangulation).
+
 Once learning ends, the **Compare from now** button (or `@ALL BASELINE_WATCH`) splits the results at the moment you press it. Devices heard only after are **New**, devices heard only before are **Gone**, and devices whose signal changed by the variation threshold are **Moving**.
 
 The node replies `BASELINE_ACK:WATCHING` to `BASELINE_WATCH`, or `BASELINE_ACK:NOT_RUNNING` if no baseline scan is monitoring. If you marked a moment, the node sends a summary to the mesh when the baseline scan ends: `BASELINE_WATCH: New=<n> Gone=<n> Moved=<n> Both=<n>`.
@@ -39,6 +50,8 @@ To delete the learned baseline from the node's memory and from the SD card, pres
 | Marked Absent | Seconds unseen before a device counts as gone | 120 | 30 to 600 |
 | Seen Reappear | Seconds after going missing that a return is reported | 300 | 60 to 1800 |
 | RSSI Variation | Signal change that counts as moving | 20 dB | 5 to 50 |
+| Triangulate new devices | Hunts each new device with the mesh, then resumes monitoring | Off | On or off |
+| Triangulate for | How long each hunt runs | 60 s | 10 to 3600 s |
 
 ## If everything shows as new
 
