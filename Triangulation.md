@@ -9,11 +9,10 @@ Several nodes listen for the same device and record its signal strength and thei
   </picture></a>
 </p>
 
-1. **Peer link**: reads **degraded** when fewer than two thirds of the nodes have clocks within 10 ms.
-2. **A node's report**: its filtered signal, hits, quality, estimated distance, and GPS position with HDOP (GPS accuracy, lower is better). Quality rates how steady, strong and frequent the signal is.
-3. **GPS**: the node has a GPS fix. Only nodes with GPS count toward the position.
-4. **GPS-RSSI Validation**: compares the GPS distance between each pair of nodes with their signal-based distances.
-5. **Position Estimated**: latitude, longitude, confidence, uncertainty and the method. **Open in Google Maps** shows it on a map.
+1. **A node's report**: its filtered signal, hits, quality, estimated distance, and GPS position with HDOP (GPS accuracy, lower is better). Quality rates how steady, strong and frequent the signal is.
+2. **GPS**: the node has a GPS fix. Only nodes with GPS count toward the position.
+3. **GPS-RSSI Validation**: compares the GPS distance between each pair of nodes with their signal-based distances.
+4. **Position Estimated**: latitude, longitude, confidence, uncertainty and the method. **Open in Google Maps** shows it on a map.
 
 ## How it works
 
