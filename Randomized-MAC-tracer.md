@@ -16,11 +16,18 @@ Phones and laptops change their Wi-Fi and Bluetooth MAC address on a schedule to
 
 ## How it works
 
-The tracer builds a signature for each device from the parts of its traffic that do not change with the address. A session is one stretch of traffic under one address. The tracer gives a new session a score for how well it matches a known device, and links the new address when the score passes a set level.
+The tracer works the same way for every brand. It links a new address to a device in one of four ways. The first three are for Bluetooth and need at least three signals from each address.
 
-A link needs device evidence: a matching fingerprint, sequence numbers that continue, a shared address prefix, or a leaked global address. A global address is the device's real, permanent MAC address. Signal strength and timing add to the score but never link two addresses on their own. The tracer never links two different global addresses, because each one belongs to a different radio. The fingerprint score counts only the fields a device actually sends, so a device that sends few fields can still match its own earlier address.
+| Link | A new address joins a device when |
+|---|---|
+| Same code | It starts with 5 or more bytes in a row that the older address ended with |
+| Handover | It starts within 20 seconds after an older address stops, sends the same kind of message, and its signal strength and timing make one device likelier than two |
+| Side by side | Both addresses send at once for about a minute, and their signal strength and times on air look like one device |
+| Wi-Fi | Its radio settings, frame counter, signal strength and time fit that device best |
 
-The signals it scores, and the research each one comes from, are listed under [Research](#research) at the end of this page.
+The tracer waits at least 11 seconds before it decides on a handover, because the older address may come back. When a link turns out to be wrong, the tracer takes it back, and the addresses that leave get a new ID.
+
+The research behind each link is listed under [Research](#research) at the end of this page.
 
 ## Start
 
@@ -36,11 +43,21 @@ Each linked device gets an ID of the form `T-xxxx`. `@ALL RANDOMIZATION_RESET` c
 
 ## Reading the results
 
-A device block shows the track ID, vendor, linked addresses, confidence score, and matched signatures. Higher confidence means more signals agreed. A device seen only briefly links with lower confidence than one seen rotating its address several times.
+A device block shows the track ID, vendor, linked addresses, confidence score, and matched signatures. The confidence depends on how the addresses were linked, and a device shows the lowest one:
+
+| Confidence | How the addresses were linked |
+|---|---|
+| 1.00 | Same code, or only one address |
+| 0.95 | Handover |
+| 0.90 | Side by side, or Wi-Fi |
+
+**Real MAC** shows a permanent address that the device leaked. The tracer does not use it to link addresses.
 
 ## If it links the wrong devices
 
-Reduce the number of devices in range, or shorten the trace. Two idle devices from the same vendor in the same spot look alike to the tracer. A device that never leaks its real address and rotates on a long schedule is the hardest to link.
+Two devices with the same signal strength that change address within the same few seconds can be swapped.
+
+A phone that sends from several addresses at once can show as two or more devices for several minutes. Let the trace run until the phone changes its address. When its addresses change together, the tracer has stronger evidence that they are one device.
 
 ## If the trace replies FAILED
 
@@ -48,25 +65,24 @@ The node replies `RANDOMIZATION_ACK:FAILED` after `STARTED` when the trace canno
 
 ## Research
 
-| Signal | What it compares | Research |
+| Link | What it compares | Research |
 |---|---|---|
-| Information-element fingerprint | The capability fields in a probe request: HT and VHT capabilities, supported rates, extended capabilities, and vendor elements | Vanhoef et al., ASIA CCS 2016 |
-| Information-element order | The order those fields appear in | Vanhoef et al., ASIA CCS 2016 |
-| Sequence numbers | The 802.11 sequence counter, which keeps counting across an address change | Vanhoef et al., ASIA CCS 2016 |
-| Inter-frame timing | The gaps between probe bursts as the device scans | Matte et al., WiSec 2016 |
-| Leaked global address | Frames that still carry the device's real, permanent address | Martin et al., PoPETs 2017 |
-| Rotation timing | How often the device changes its address | Fenske et al., PoPETs 2021 |
-| Bluetooth payload | Identifiers in the advertisement that change out of step with the Bluetooth address | Becker et al., PoPETs 2019 |
+| Same code | Bytes in the advertisement that change out of step with the Bluetooth address | Becker et al., PoPETs 2019 |
+| Handover | The pause, how often each address was heard, signal strength, and equal bytes | Akiyama and Taniguchi, IEICE ComEx 2024 |
+| Handover, Wi-Fi | All changes near each other are matched at once, and a new device is one of the choices | Tan and Chan, INFOCOM 2021 |
+| Wi-Fi | The fields in a probe request and their order, and the 802.11 sequence counter, which keeps counting across an address change | Vanhoef et al., ASIA CCS 2016 |
+| All | A wrong link counts as a worse mistake than a missed one | Sadinle, JASA 2017 |
 
-Signal strength distribution adds weight as a heuristic without a single source. Address-prefix similarity counts as device evidence.
+The side by side link has no published source. Its weights, like those of the handover and Wi-Fi links, were learned from labelled recordings of real devices. The leaked permanent address is described in Martin et al., PoPETs 2017.
 
 ## References
 
 - Vanhoef, Matte, Cunche, Cardoso, Piessens. *Why MAC Address Randomization is not Enough: An Analysis of Wi-Fi Network Discovery Mechanisms.* ASIA CCS 2016. [doi:10.1145/2897845.2897883](https://doi.org/10.1145/2897845.2897883)
-- Matte, Cunche, Rousseau, Vanhoef. *Defeating MAC Address Randomization Through Timing Attacks.* WiSec 2016. [doi:10.1145/2939918.2939930](https://doi.org/10.1145/2939918.2939930)
+- Akiyama, Taniguchi. *A device identification method from BLE advertising packets with randomized MAC addresses based on regression of received signal strength.* IEICE Communications Express 2024. [doi:10.23919/comex.2023XBL0157](https://doi.org/10.23919/comex.2023XBL0157)
+- Tan, Chan. *Efficient Association of Wi-Fi Probe Requests under MAC Address Randomization.* IEEE INFOCOM 2021. [doi:10.1109/INFOCOM42981.2021.9488769](https://doi.org/10.1109/INFOCOM42981.2021.9488769)
 - Martin et al. *A Study of MAC Address Randomization in Mobile Devices and When it Fails.* PoPETs 2017(4). [doi:10.1515/popets-2017-0054](https://doi.org/10.1515/popets-2017-0054)
 - Becker, Li, Starobinski. *Tracking Anonymized Bluetooth Devices.* PoPETs 2019(3). [doi:10.2478/popets-2019-0036](https://doi.org/10.2478/popets-2019-0036)
-- Fenske, Brown, Martin, Mayberry, Ryan, Rye. *Three Years Later: A Study of MAC Address Randomization In Mobile Devices And When It Succeeds.* PoPETs 2021(3). [doi:10.2478/popets-2021-0042](https://doi.org/10.2478/popets-2021-0042)
+- Sadinle. *Bayesian Estimation of Bipartite Matchings for Record Linkage.* JASA 2017. [arXiv:1601.06630](https://arxiv.org/abs/1601.06630)
 
 ---
 
